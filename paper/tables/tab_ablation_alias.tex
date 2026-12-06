@@ -1,25 +1,37 @@
 \begin{table*}[t]
-\caption{Isolating the alias-instead-of-delete rule. Replacing the alias operation by
-deletion in the sensitive-and-relevant cell, with everything else held fixed, costs a large
-and significant amount wherever the anchor is itself a sensitive value (multi-entity,
-single-hop, two-hop) and nothing where it is not (topical variants, no anchor). The
-two-hop column is the clearest case: the reference answer is present in the context in
-$96.3\%$ of cases under the delete variant, and F1 is nevertheless $0.0000$, because the
-account that identifies the record has been removed.}
+\caption{Isolating the alias-instead-of-delete rule, with and without a matched privacy rule.
+The delete variant replaces the alias operation by deletion in the sensitive-and-relevant cell
+and holds everything else fixed. As archived, it also forwarded the question unchanged, so on
+every case whose question names a protected account, the account reached the reader through
+the question while the context no longer contained it. The \emph{redacted} columns re-run the
+delete variant with the question passed through the same redaction, which makes it leak-free on
+the complete prompt like \textsc{DARK}. Under that matched rule the alias advantage depends on
+how many protected accounts the compressed prompt keeps (\emph{acc.}, median over the
+multi-entity cases, \texttt{src/analysis\_quad4/entity\_count.py}). With one, a uniform
+placeholder identifies the record at least as well as an alias, $0.02$ to $0.05$ F1 better. With
+three to five, aliasing is worth $+0.57$ to $+0.79$. Needle and topical questions name no protected value, so redaction leaves their
+prompts unchanged. Re-running \textsc{DARK} reproduces its archived F1 on every re-run case
+except one two-hop case ($299$ of $300$; re-run two-hop \textsc{DARK} F1 $0.6700$). The redacted
+$\Delta$ is measured against the re-run \textsc{DARK} where one exists for every changed case, and
+otherwise against the archived one, which the identity control reproduces
+(\texttt{results/latency/redactq\_ablation.md}).}
 \label{tab:ablation_alias}
 \centering\small
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
 \toprule
-Benchmark & \textsc{DARK} & delete variant & $\Delta$ & 95\% CI \\
+ & & & \multicolumn{2}{c}{delete, raw question} & \multicolumn{2}{c}{delete, question redacted} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Benchmark & acc. & \textsc{DARK} & F1 & $\Delta$ [95\% CI] & F1 & $\Delta$ [95\% CI] \\
 \midrule
-extension, all ($2{,}728$)     & 0.4937 & 0.3142 & $+0.1795$ & $[+0.1643,+0.1945]$ \\
-\quad multi-entity ($1{,}500$) & ---    & ---    & $+0.3273$ & $[+0.3040,+0.3513]$ \\
-\quad needle ($1{,}228$)       & ---    & ---    & $-0.0010$ & $[-0.0105,+0.0086]$ (n.s.) \\
-main set ($112$)               & 0.6366 & 0.5205 & $+0.1161$ & $[+0.0446,+0.1875]$ \\
-LongBench topical ($300$)      & 0.3516 & 0.3503 & $+0.0013$ & $[-0.0002,+0.0042]$ (n.s.) \\
-LongBench single-hop ($300$)   & 0.9607 & 0.1674 & $+0.7933$ & $[+0.7430,+0.8426]$ \\
-LongBench two-hop ($300$)      & 0.6733 & 0.0000 & $+0.6733$ & $[+0.6200,+0.7256]$ \\
+main set, all ($112$)                 & --- & 0.6366 & 0.5205 & $+0.1161$ $[+0.0446,+0.1875]$ & 0.6723 & $-0.0357$ $[-0.0804,\phantom{+}0.0000]$ \\
+\quad multi-entity ($40$)            & 1   & 0.3750 & 0.0000 & $+0.3750$ $[+0.2250,+0.5250]$ & 0.4250 & $-0.0500$ $[-0.1500,+0.0250]$ \\
+extension, all ($2{,}728$)            & --- & 0.4937 & 0.3142 & $+0.1795$ $[+0.1643,+0.1945]$ & 0.5055 & $-0.0118$ $[-0.0218,-0.0017]$ \\
+\quad multi-entity ($1{,}500$)       & 1   & 0.3273 & 0.0000 & $+0.3273$ $[+0.3040,+0.3513]$ & 0.3479 & $-0.0206$ $[-0.0379,-0.0046]$ \\
+\quad needle ($1{,}228$)             & --- & ---    & ---    & $-0.0010$ $[-0.0105,+0.0086]$ & \multicolumn{2}{c}{question unchanged} \\
+LongBench topical ($300$)             & --- & 0.3516 & 0.3503 & $+0.0013$ $[-0.0002,+0.0042]$ & \multicolumn{2}{c}{question unchanged} \\
+LongBench single-hop ($300$)          & 4   & 0.9607 & 0.1674 & $+0.7933$ $[+0.7430,+0.8426]$ & 0.1667 & $+0.7941$ $[+0.7407,+0.8415]$ \\
+LongBench two-hop ($300$)             & 4   & 0.6733 & 0.0000 & $+0.6733$ $[+0.6200,+0.7256]$ & 0.0956 & $+0.5744$ $[+0.5133,+0.6367]$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

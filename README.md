@@ -72,6 +72,9 @@ entity.
 | Run this on a Slurm cluster | [Compute](docs/compute.md) |
 | Know what is in the repository | [Status](docs/status.md) |
 | Find a specific script | [Code reference](docs/reference.md) |
+| **COSC 723:** check each condition of the contract review | [Requirements checklist](docs/requirements-checklist.md) |
+| See the contract, threat model, freeze record, AI-tool record | [Contract](docs/research-contract.md) · [Threat model](docs/threat-model.md) · [Freeze](docs/freeze.md) · [AI use](docs/ai-use.md) · [AGENTS.md](AGENTS.md) |
+| See removal, output leak and accuracy separately, with latency | [Leak breakdown](results/reports/leak_breakdown.md) · [Latency, 112-case set](results/latency/main112.md) · [Alias vs delete, privacy-matched](results/latency/redactq_ablation.md) |
 
 <a id="finding"></a>
 
@@ -102,13 +105,18 @@ and the only arm that leaks nothing:
 | CPC | 0.4740 | 88.8% |
 | Provence | 0.4080 | — |
 | LexComp, 2026 rule-based compressor | 0.3696 | 100% |
-| mask + LLMLingua-2 (nearest *leak-free* baseline) | 0.1712 | 0% |
+| mask + LLMLingua-2 (clean context, raw question) | 0.1712 | 55.0% via the question |
 | **DARK (this work)** | **0.4937** | **0%** |
 
 The F1 gap against Quito-X is +0.0107 with a paired bootstrap interval of \[−0.0091, +0.0306\], i.e.
 not significant. The reading is deliberately narrow: a query-aware compressor reaches the same F1 by
-forwarding the very value the question names. Among **leak-free** arms DARK is ahead of the nearest
-competitor by **+0.3226** \[+0.3041, +0.3414\].
+forwarding the very value the question names. The masking baseline clears the context but, like
+every published method, sends the question unaliased, so it forwards the queried account in all
+1,500 multi-entity cases; DARK is ahead of it by **+0.3226** \[+0.3041, +0.3414\]. The nearest arm
+that is leak-free on the complete prompt is our own `alias_budget_link`, at +0.1456 \[+0.1253, +0.1662\].
+Leakage here counts the question as well as the context (corrected 2026-11-29); the separate
+removal / output-leak / accuracy breakdown is in
+[`results/reports/leak_breakdown.md`](results/reports/leak_breakdown.md).
 
 The 2026 rule-based arm is a preprint re-run from its released implementation; its
 reproduction is `src/longctx/run_lexcomp.py` (CPU, no model) followed by
@@ -175,7 +183,7 @@ Verification needs **no GPU, no model weights, no network and no third-party pac
 Python 3.10+:
 
 ```bash
-git clone https://github.com/Yukun-Wen/PrivTrim.git && cd PrivTrim
+git clone https://github.com/firesaku/PrivTrim-IoT.git && cd PrivTrim-IoT
 python src/analysis_quad4/reproduce.py          # re-derive every reported number -> all PASS
 python src/analysis_quad4/validate_fallback.py  # model-free routing / budget / leakage check
 python -m unittest discover -s tests -v         # 34 predicate and router tests

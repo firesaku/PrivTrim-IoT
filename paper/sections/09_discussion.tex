@@ -86,9 +86,21 @@ gracefully: it still returns a prompt inside budget and the loss appears only in
 Prompt construction is lexical and model-free: one pass over the units to label them, one
 pass to score redundancy (quadratic in the number of units in the worst case), and one pass
 to fit the budget. It adds no model call. On the longest excerpt in the extension set
-($19{,}838$ tokens uncompressed) construction completes in under a second on CPU. We did not
-measure end-to-end wall-clock or memory of the reader, so the efficiency we claim concerns
-prompt length rather than latency.
+($19{,}838$ tokens uncompressed) construction completes in under a second on CPU.
+We timed construction as part of total latency (\texttt{results/latency/}). The construction
+time includes tokenizer calls for budget enforcement. On the $2{,}728$ extension cases it is
+$55$\,ms median and $507$\,ms at the 95th percentile for \textsc{DARK}, against $33$\,ms and
+$383$\,ms for passing the full context through the same code path. The slowest case takes
+$815$\,ms. On the main set we also timed the reader: Qwen2.5-7B, fp16, batch size 1, greedy
+decoding, 64 new tokens, on one RTX A6000 under Windows without FlashAttention. On all $112$
+cases, construction for \textsc{DARK} takes $45$\,ms median against $1.77$\,s for the reader,
+which is $3.7\%$ of total time. The other budget arms are within $0.2$\,s of it. The timed
+re-run reproduces the archived F1 of every arm exactly. Without FlashAttention the
+uncompressed prompts do not fit this card. Prompts of up to $18{,}506$ tokens spilled into
+host memory and took minutes each, so the full-context reference is timed on the first $60$
+cases only. There the reader takes $2.75$\,s median on the full context against $0.93$\,s on
+\textsc{DARK}'s prompt, and \textsc{DARK}'s total time is about a third of the uncompressed
+one ($0.96$ against $2.79$\,s). We did not measure reader memory.
 
 The protected values are synthetic canaries injected into public corpora, because those
 corpora cannot carry real personal data. Canary leakage is measurable exactly, but the

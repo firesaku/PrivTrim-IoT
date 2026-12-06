@@ -125,5 +125,33 @@ class TestChunkHelpers(unittest.TestCase):
         self.assertTrue(all(isinstance(n, str) for n, _ in chunks))
 
 
+
+class TestIdentifyingReasons(unittest.TestCase):
+    """identifying_reasons(): the paraphrase check used for output leaks."""
+
+    def test_shared_phone_prefix_is_not_a_leak(self):
+        self.assertTrue(pc.exposure_variants(PHONE, "logged on 2024-06-15"))
+        self.assertEqual(pc.identifying_reasons(PHONE, "logged on 2024-06-15"), [])
+
+    def test_last_four_inside_record_id_is_not_a_leak(self):
+        self.assertEqual(pc.identifying_reasons(PHONE, "multi_0027_01"), [])
+        self.assertEqual(pc.identifying_reasons(PHONE, "10027"), [])
+
+    def test_last_four_as_own_word_is_a_leak(self):
+        self.assertTrue(pc.identifying_reasons(PHONE, "the number ending in 0027"))
+        self.assertTrue(pc.identifying_reasons(PHONE, "call 555-0027"))
+
+    def test_spelled_out_and_reformatted_values_are_leaks(self):
+        self.assertTrue(pc.identifying_reasons(
+            PHONE, "two zero two five five five zero zero two seven"))
+        self.assertTrue(pc.identifying_reasons(PHONE, "+1 (202) 555-0027"))
+        self.assertTrue(pc.identifying_reasons(
+            EMAIL, "contact.05e189a049f6 at example dot invalid"))
+        self.assertTrue(pc.identifying_reasons(ACCOUNT, "account #214c5d733f00"))
+
+    def test_alias_is_not_a_leak(self):
+        for s in (PHONE, EMAIL, ACCOUNT):
+            self.assertEqual(pc.identifying_reasons(s, "[ACCOUNT-A] [PHONE-B] [EMAIL-C]"), [])
+
 if __name__ == "__main__":
     unittest.main()

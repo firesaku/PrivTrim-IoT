@@ -18,7 +18,7 @@ prompt. Intervals are 95% percentile bootstrap over cases, 10,000 resamples, pai
 | `quad4` — **DARK** | **0.4937** | **0.0%** |
 | `alias_budget_link` — alias globally, protect the anchor line | 0.3482 | 0.0% |
 | `budget_cluster_link` — raw text, protect the anchor line | 0.3352 | 55.4% |
-| `quad4_del` — DARK with delete instead of alias | 0.3142 | 0.0% |
+| `quad4_del` — DARK with delete instead of alias (raw question) | 0.3142 | 0.0% in context; 55.0% via the question |
 | `alias_budget` — alias globally, no anchor protection | 0.1469 | 0.0% |
 | `budget_cluster` — redundancy ordering only | 0.0981 | 0.5% |
 
@@ -47,7 +47,7 @@ Paired differences against DARK:
 | Comparison | Δ F1 | 95% CI | Reading |
 | --- | ---: | --- | --- |
 | vs. Quito-X | +0.0107 | \[−0.0091, +0.0306\] | level; not significant |
-| vs. mask + LLMLingua-2 (leak-free) | **+0.3226** | \[+0.3041, +0.3414\] | significant |
+| vs. mask + LLMLingua-2 (clean context; question unaliased, 55.0% leak) | **+0.3226** | \[+0.3041, +0.3414\] | significant |
 
 The reading is deliberately narrow. A query-aware compressor reaches the same F1 **by forwarding the
 value the question names**, which is the one thing this setting forbids. Among arms that keep the
@@ -70,7 +70,7 @@ recoverable from the rewritten question plus the context (see
 | `full` | 0.7189 | 7964 | 112/112 |
 | `alias` (no compression) | 0.6475 | 7824 | 0/112 |
 | **`quad4` — DARK** | **0.6366** | **3869** (48.6%) | **0/112** |
-| `delete` (no compression) | 0.4916 | 7845 | 0/112 |
+| `delete` (no compression) | 0.4916 | 7845 | 0/112 in context; 40/112 via the question |
 | `budget_cluster_link` | 0.4308 | 3683 | 47/112 |
 | `alias_budget_link` | 0.4219 | 3638 | 0/112 |
 | `alias_budget` | 0.2232 | — | 0/112 |
@@ -111,6 +111,17 @@ Two readings matter:
 Retention alone does not explain F1. The `delete` variant keeps the answer record in 100% of cases and
 still scores 0.0000 on multi-entity cases, because the record it keeps no longer says which account it
 belongs to. That dissociation is why task quality and leakage are reported as separate endpoints.
+
+**Correction (2026-11-30).** The 0.0000 is partly an artefact: the archived `delete` / `quad4_del`
+arms forwarded the raw question, which names an account the context no longer contains. With the
+question redacted as well (privacy-matched), `quad4_del` scores 0.4250 vs DARK 0.3750 on the 40
+multi-entity main cases (n.s.) and 0.3479 vs 0.3273 on all 1,500 multi-entity extension cases
+(−0.0206 [−0.0379, −0.0046]),
+because DARK's prompt keeps exactly one protected account in every such case and a uniform
+`[REDACTED]` then identifies it. Aliasing stays decisive on the LongBench variants, which keep
+3–5 accounts per prompt: +0.794 (single-hop) and +0.574 (two-hop). See
+[`results/latency/redactq_ablation.md`](../results/latency/redactq_ablation.md) and
+[`results/latency/entity_count.md`](../results/latency/entity_count.md).
 
 <a id="budget"></a>
 

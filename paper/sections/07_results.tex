@@ -29,9 +29,11 @@ $0.4937$, level with the strongest query-aware compressor (Quito-X, $0.4831$; di
 $+0.0107$, interval $[-0.0091,+0.0304]$) and above CPC ($0.4740$) and Provence ($0.4080$).
 What separates the arms is leakage. Every published compressor leaves protected values in
 the prompt, in $88.8\%$ to $100\%$ of cases, because concealing them is not among its
-objectives. \textsc{DARK} leaves none. Among published baselines the only leak-free one is a
-masking wrapper at $0.1712$, which \textsc{DARK} exceeds by $+0.3226$
-$[+0.3050,+0.3413]$. The nearest arm of any kind that also leaks nothing is our own
+objectives. \textsc{DARK} leaves none. No published baseline is leak-free on the complete prompt.
+The masking wrapper removes every value from the context but, like every published method here,
+sends the question unaliased, so it forwards the queried account in all $1{,}500$ multi-entity
+cases ($55.0\%$); it scores $0.1712$, which \textsc{DARK} exceeds by $+0.3226$
+$[+0.3050,+0.3413]$. The nearest arm of any kind that leaks nothing on the complete prompt is our own
 global-alias ablation at $0.3482$, which \textsc{DARK} exceeds by $+0.1456$
 $[+0.1253,+0.1662]$; those two arms differ only in which region survives, one line or the
 block that contains it, so that margin is the operation and nothing else.
@@ -170,7 +172,7 @@ Table~\ref{tab:split} and Figure~\ref{fig:regimes} separate the two. On the $1{,
 cases, every compressor that beats us on F1 leaks on $89.5$--$100\%$ of those same cases: Quito-X
 gains $+0.1314$ over us and forwards a protected value in all $1{,}500$, and the uncompressed
 prompt gains $+0.2212$. Among the arms that leak nothing we are
-the only one that answers at all, at $0.3273$ against $0.0007$ for the next leak-free arm, a gap of
+the only one that answers at all, at $0.3273$ against $0.0007$ for the next arm whose context is clean, a gap of
 $+0.3267$ $[+0.3040,+0.3500]$. On the $1{,}228$ needle cases the order reverses, and it reverses
 against every arm in the table: we lead the two strongest compressors by $+0.1842$
 $[+0.1558,+0.2124]$ and $+0.1196$ $[+0.0943,+0.1451]$, the 2026 rule-based compressor by $+0.3699$,
@@ -221,8 +223,10 @@ the anchor-protecting arm is closer, and on \texttt{toolmem} all four arms fall 
 $0.04$ of each other. On \texttt{toolmem\_raw} every arm is below $0.45$, so the source
 rather than the operation is the bottleneck. The privacy rows are the part that does not
 vary: the uncompressed prompt exposes a protected value in $100\%$ of cases on every source,
-\textsc{DARK} and the delete variant in none, and the anchor-protecting arm leaks in five of
-six because protecting the block keeps the neighbouring units that carry the value.
+\textsc{DARK} in none, and the anchor-protecting arm leaks in five of six because protecting
+the block keeps the neighbouring units that carry the value. The delete variant's context is
+clean on every source. It forwards the question unchanged, however, so on every multi-entity
+case the account reaches the reader through the question ($1{,}500$ of $2{,}728$ cases).
 
 \begin{figure*}[t]
 \centering
@@ -234,8 +238,9 @@ four of six sources, but the two effects that matter are local: on \texttt{simuh
 delete variant falls to $0.029$ against \textsc{DARK}'s $0.619$, and on \texttt{toolmem\_raw}
 all arms are below $0.45$ because the answers themselves are hard. (b)~Leakage does not vary
 by source: the uncompressed arm exposes a protected value in every case, while \textsc{DARK}
-and the delete variant expose none on any source---an absent bar is a zero, not
-missing data---and the anchor-protecting arm leaks in five of six. (c)~The answer-bearing record survives in $100\%$ of cases for
+exposes none on any source---an absent bar is a zero, not missing data---and the
+anchor-protecting arm leaks in five of six. The bars measure the context. The delete variant's
+context is also clean, but it forwards the account in the question on every multi-entity case. (c)~The answer-bearing record survives in $100\%$ of cases for
 the uncompressed arm, \textsc{DARK} and the delete variant, and in $29$--$83\%$ for the
 anchor-protecting arm; the whole-vs-line distinction of Figure~\ref{fig:pipeline}(c) is what
 separates those three from the fourth.}
@@ -250,8 +255,9 @@ separates those three from the fourth.}
 \caption{Behaviour across the budget sweep on the 112-case benchmark; the same property at full
 scale, with the published compressors on it, is Figure~\ref{fig:budgetall}. (a) F1 at five ratios
 with bootstrap $95\%$ intervals over cases; the dotted line is the uncompressed reference. (b) Fraction of
-cases in which a protected value is recoverable from the prompt. \textsc{DARK}, the
-delete variant and the global-alias arm stay at zero for the whole range, while the arm that
+cases in which a protected value is recoverable from the context. \textsc{DARK}, the
+delete variant and the global-alias arm stay at zero for the whole range (the delete variant
+still forwards the account in the question on the $40$ multi-entity cases), while the arm that
 compresses raw text leaks in $35.7\%$ of cases at tight budgets and $50.0\%$ at $r=0.75$, so
 its apparent parity at loose budgets is paid for with exposure. (c) Composition of case
 outcomes at $r=0.50$: solid is an exact answer, the pale band is a partial match, hatched is

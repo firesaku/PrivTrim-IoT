@@ -47,7 +47,8 @@ extension. The published compressors forward the value in $88.8\%$ to $100\%$ of
 other leak-free arms land between $0.147$ and $0.348$, and only the marked point reaches
 $0.494$ without leaking. (d)~The three policies on the same cases: \textsc{DARK} matches the
 strongest published compressor on F1, but that arm forwards a protected value in $98.1\%$ of
-cases, while the redaction baseline reaches $0\%$ leakage at $0.1712$.}
+cases, while the redaction baseline clears the context at $0.1712$ but still forwards the
+queried account through the unaliased question in $55\%$ of cases.}
 \label{fig:teaser}
 \end{figure*}
 
@@ -78,7 +79,7 @@ The four operations give the method its name, \textsc{DARK}: \textbf{D}elete,
 \textbf{A}lias, \textbf{R}efill, \textbf{K}eep.
 
 \paragraph{Evidence preview.}
-The design is judged against pipelines that keep the same privacy guarantee, because that is
+The design is judged against pipelines that apply the same privacy rule, because that is
 the only comparison in which the privacy operation is held fixed. On a 112-case benchmark
 spanning five public corpora, \textsc{DARK} uses $48.6\%$ of the original tokens, leaves no
 protected value recoverable from the prompt, and scores F1 $0.6366$. Aliasing the whole
@@ -89,10 +90,14 @@ strongest leak-free competitor reaches $0.4308$, and in the multi-entity subset 
 exposes protected values. On a $2{,}728$-case extension, \textsc{DARK} is level with the best
 query-aware compressor ($0.4937$ vs.\ $0.4831$) at $0\%$ leakage against $98.1\%$: the
 compressor reaches the same F1 only by forwarding the value the question names, which is the
-one thing this setting forbids. Removing the alias-instead-of-delete rule costs $0.1795$ F1
-points overall and $0.3273$ on multi-entity cases. On the topical-question variant, where no
-entity can be located, it costs $+0.0013$ and is not significant. The rule acts where it is
-designed to act and is inert elsewhere.
+one thing this setting forbids. Each part of the rule pays exactly where its condition holds.
+Keeping the question and the context consistent is worth $0.18$ F1: a delete variant whose
+question still names the removed account drops from $0.4937$ to $0.3142$. Aliasing instead of
+redacting is worth $+0.57$ to $+0.79$ when several protected entities share the prompt, as on
+the LongBench variants. When routing leaves a single one, as on every multi-entity case of our own
+benchmark, a uniform placeholder already identifies the record and does slightly better
+($-0.02$, Section~\ref{sec:matched}). On the topical-question variant, where no entity can be located,
+the rule changes nothing ($+0.0013$, not significant).
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -117,12 +122,16 @@ $[+0.1253,+0.1662]$ above the strongest leak-free arm, which differs from it onl
 region of the record survives. The privacy claim is checked by attack rather than by pattern
 match alone: a model asked to recover the protected values returns $36.4\%$ of them from the
 uncompressed prompt and none from \textsc{DARK}.
-\item \textbf{A separation of the two design choices.} The rule makes two decisions at once---which
-region survives, and what happens inside it---and it is fair to ask which of them matters. Crossing
-them on the same $2{,}728$ cases answers it: aliasing is worth $+0.157$ and $+0.179$ at the two
-granularities, keeping the whole block $+0.079$ and $+0.057$ under the two operations, and the
-interaction is $+0.0217$ $[+0.0106,+0.0325]$. The operation is worth two to three times the region,
-and the two are close to additive rather than substitutable.
+\item \textbf{A separation of the two design choices, and a rule for when each matters.} The rule
+makes two decisions at once: which region survives, and what happens to the protected values
+inside it. Crossing them under a matched privacy rule, in which every arm hides the account in
+both question and context, assigns each a distinct job. The surviving region carries the answer:
+keeping the whole block is worth $+0.12$ F1 on needle questions. The operation keeps entities
+apart: aliasing is worth $+0.57$ to $+0.79$ when three to five protected entities share the
+prompt. When routing has already reduced the prompt to one entity, a uniform placeholder does as
+well or slightly better ($-0.01$ to $-0.02$). The number of protected
+entities that survive compression is measurable before inference. A deployment can therefore
+read off whether aliasing is needed, rather than assume it.
 \item \textbf{The obvious alternative, tested and ruled out.} If the identifier is aliased anyway,
 does the strongest compressor catch up? Taking the passage \textsc{DARK} would send, running
 Quito-X and CPC over it at the same budget, and evaluating on all $2{,}728$ extension cases:

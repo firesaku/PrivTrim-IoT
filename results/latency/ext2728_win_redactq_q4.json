@@ -1,0 +1,45 @@
+{
+ "env": {
+  "python": "3.12.7",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "alias_key_set": true,
+  "lm": "D:/pt_hpc_20260921/models/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "ratio": 0.5,
+  "arms": [
+   "quad4_win"
+  ],
+  "cases": 50,
+  "gen": true,
+  "redact_question": true,
+  "batch": 1,
+  "kinds": "multi_entity",
+  "sample": 50,
+  "started": "2026-11-30 14:46:36",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "finished": "2026-11-30 14:49:48"
+ },
+ "arms": {
+  "quad4_win": {
+   "cases": 50,
+   "values": 678,
+   "compress_ms_median": 52.25,
+   "compress_ms_p95": 579.469,
+   "ctx_token_share": 0.4923522317018229,
+   "input_exposed_values": 0,
+   "input_para_values": 0,
+   "input_exposed_cases": 0,
+   "question_exposed_cases": 0,
+   "reader_ms_median": 1681.4859999999999,
+   "reader_ms_p95": 8244.551,
+   "total_ms_median": 1706.034,
+   "total_ms_p95": 8299.057,
+   "compress_share_of_total": 0.02868329355082755,
+   "f1": 0.28,
+   "em": 14,
+   "output_leak_cases": 0
+  }
+ }
+}

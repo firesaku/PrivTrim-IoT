@@ -53,6 +53,24 @@ the rewrite. On our benchmark that framing has a measurable cost: a masking pipe
 achieves zero leakage scores $0.1712$ on the $2{,}728$-case extension, because the span it
 removes is the referent the question needs.
 
+\textsc{ALSA}~\cite{ma-alsa-2025} is the closest prior design and already weighs privacy,
+context and task relevance together: it scores every word for privacy-leakage risk,
+contextual importance and task relevance, and clusters the scores to assign one of four
+actions---retain, replace, encrypt or delete. Two differences define our contribution and
+limit it. First, \textsc{ALSA} decides per word on prose prompts and has no token budget, so it
+does not ask which \emph{records} survive compression; our question is narrower: under the
+same privacy rule and the same token budget, does keeping the record block that links the
+queried entity to its attribute improve the answer? Second, its scores come from learned
+models, whereas our routing reads only the question and the operator-supplied value set, so
+the privacy rule is applied before, and independently of, any relevance estimate. We do not
+claim that combining privacy with task relevance is new.
+
+CipherPrune~\cite{zhang-cipherprune-2025} also removes tokens for the sake of private
+inference, but in a different setting: it prunes progressively \emph{inside} a Transformer
+evaluated under homomorphic encryption and multi-party computation, to cut cryptographic
+cost, and the server never sees plaintext. We assume the reader sees plaintext and act
+before the prompt is assembled; the two are complementary rather than competing.
+
 A third body of work asks what a provider can recover from a prompt it receives and retains.
 ProPILE~\cite{kim-propile-2023} probes personally identifiable information directly; Staab et
 al.~\cite{staab-beyond-2024} show that a reader infers attributes that were never stated;

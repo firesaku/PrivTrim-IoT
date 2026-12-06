@@ -6,7 +6,12 @@ same entity. $RI$ is the conjunction, $A_s\cdot E_c\cdot M_r$, because the task 
 and each one alone is not enough. Two configurations zero exactly one factor and both lose the
 task; the row that keeps all three is the only one that also answers it. $RI$ is necessary, not
 sufficient---the uncompressed arm and \textsc{DARK} both score $100$ and still differ in F1,
-which is why the two endpoints are reported separately.}
+which is why the two endpoints are reported separately. Correction: the ``alias replaced by
+delete'' row forwarded the raw question, so its question named an account the context no longer
+contained. Re-run with the question redacted as well, it keeps $E_c=0$ and still matches
+\textsc{DARK} on multi-entity cases (Section~\ref{sec:matched}), because every prompt here keeps
+a single protected account. $E_c$ binds only when several accounts survive, as on the LongBench
+variants.}
 \label{tab:ri}
 \centering\small
 \setlength{\tabcolsep}{4pt}

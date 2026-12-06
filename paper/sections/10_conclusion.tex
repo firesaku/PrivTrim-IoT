@@ -26,11 +26,14 @@ rather than gaining any. The 2026 rule-based compressor we re-run needs no model
 more tokens than we spend and still leaks in every case, because its rules delete the record syntax
 the question depends on.
 
-Crossing the two decisions isolates which of them carries the result. Aliasing is worth $+0.157$
-and $+0.179$ at the two granularities, keeping the whole block $+0.079$ and $+0.057$ under the two
-operations, and the interaction is small and positive. The operation is worth two to three times
-the region. That ratio is the practical summary of this work: getting the surviving region right
-is a precondition, and choosing the operation is what makes the task possible.
+Crossing the two decisions under a matched privacy rule shows that they do different jobs.
+Routing on the record block keeps the answer: it raises retention from $47.5\%$ to $100\%$ and is
+worth $+0.12$ F1 on needle questions. Aliasing keeps entities apart: when three to five protected
+entities share the prompt, it is worth $+0.57$ to $+0.79$ over a uniform placeholder. When routing
+leaves one, the placeholder already suffices. Consistency between question and context is the
+third requirement; breaking it costs $0.18$ F1. The practical rule follows: route on the record
+block to keep the answer, write the same handle into question and context, and alias rather than
+redact whenever more than one protected entity can survive. That count is known before inference.
 
 Two directions follow directly from the evidence. The first is to make the relevant region cover
 the answer instead of relying on the fallback window: the two-hop variant shows that when the answer

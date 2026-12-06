@@ -63,7 +63,40 @@ on multi-entity---because in both the answer lives in the block and not always o
 Switching the operation from deletion to aliasing, by contrast, pays only where the anchor is
 itself the protected value: $0.0000$ to $0.3487$ on multi-entity, and $0.6416$ to $0.6473$ on
 needle, where the record identifier that the question names is not a canary and survives
-either way.
+either way. The multi-entity gain, however, is measured against a delete variant that still
+sends the raw question. Section~\ref{sec:matched} shows that on these cases it disappears once
+both arms hide the account.
+
+\subsection{Alias versus delete under the same privacy rule}
+\label{sec:matched}
+
+As archived, the delete variant applied deletion to the context only. Its question still named
+the account, so on every multi-entity case it sent the reader a value the context no longer
+contained ($40$ of $112$ and $1{,}500$ of $2{,}728$ cases), and it was not leak-free on the
+complete prompt. That comparison mixes two effects: what the operation does to the context, and
+a question that refers to nothing in it. We re-ran the delete variant with the question passed
+through the same redaction (Table~\ref{tab:ablation_alias}, right-hand columns). Re-running
+\textsc{DARK} on the same cases reproduces its archived F1 case by case, on all but one of
+$740$ re-run cases, so the differences are not re-run noise.
+
+Under the matched rule the alias advantage depends on one quantity: how many protected accounts
+the compressed prompt keeps. On the main set and the extension, routing on the record block keeps
+exactly one account in every multi-entity case ($40$ of $40$, $1{,}500$ of $1{,}500$). A uniform
+\texttt{[REDACTED]} placeholder in question and context then points at that one record as
+unambiguously as an alias does. The delete variant matches \textsc{DARK} there or slightly
+exceeds it: $-0.0500$ $[-0.1500,+0.0250]$ on the main set, and $-0.0206$ $[-0.0379,-0.0046]$ on
+all $1{,}500$ extension cases. One plausible reason, which we have not tested, is that the
+placeholder is a familiar token the reader matches directly between question and context, while
+an alias is an unfamiliar string it has to align. The LongBench variants keep three to five accounts in every case, because
+the device log lists several entities inside the block that holds the answer. There a single
+placeholder collapses them, and aliasing remains decisive: $+0.7941$ $[+0.7407,+0.8415]$ on
+single-hop and $+0.5744$ $[+0.5133,+0.6367]$ on two-hop.
+
+This narrows what the paper can claim. On our own benchmark, the gain we attributed to aliasing
+came from keeping the question and the context consistent. Redaction applied to both achieves the
+same, because relevance routing has already reduced the prompt to one protected entity. Aliasing
+is needed when several protected entities survive in the prompt the reader sees: the case of
+$E_c$ in Table~\ref{tab:ri}, which the LongBench variants exercise and our generator does not.
 
 \begin{figure*}[t]
 \centering
@@ -381,8 +414,17 @@ wider surviving region makes aliasing slightly more valuable and vice versa, whi
 would expect if both are acting on the same referential relation rather than on unrelated
 quantities. It is not large enough to argue that the two must be adopted together: each pays on its own.
 
-The operation is worth two to three times what the granularity is worth. Getting the region right
-helps; getting the operation right is what makes the task possible.
+That reading holds only for the archived delete arm, which sends the raw question. Under a
+matched privacy rule, with the delete arm's question redacted too (Table~\ref{tab:factorial},
+bottom), the picture inverts. On all $2{,}728$ cases the operation effect is small and slightly
+negative: $-0.0076$ $[-0.0175,+0.0025]$ inside the window and $-0.0118$ $[-0.0218,-0.0017]$
+inside the block. It is near zero on needle cases and $-0.015$ to $-0.021$ on multi-entity ones.
+The region carries the result: $+0.0793$ under aliasing and $+0.0835$ under deletion, $+0.124$
+and $+0.127$ on needle questions. The interaction, $-0.0042$ $[-0.0166,+0.0085]$, is not
+significant. On this benchmark the archived operation effect came from the inconsistent
+question, and the surviving region is what answers it. The operation is decisive
+only where several protected entities survive the compression, which happens on the LongBench
+variants ($+0.79$ and $+0.57$) and on no case our generator produces.
 
 \begin{figure}[t]
 \centering
@@ -391,8 +433,9 @@ helps; getting the operation right is what makes the task possible.
 effect, the rise of each line is the granularity effect, and both are labelled at the point where
 they are read. The lines are close to parallel, which is the visual form of the additive result:
 the operation is worth $0.157$ or $0.179$ depending on the region, and the region is worth $0.079$
-or $0.057$ depending on the operation. The interaction is stated at the bottom. What the plot is for is
-the ratio: the vertical distances are two to three times the rises.}
+or $0.057$ depending on the operation. The interaction is stated at the bottom. The plot shows
+the archived comparison, in which the delete arm sends the raw question. Under a matched privacy
+rule the vertical gaps close to zero (Table~\ref{tab:factorial}, bottom).}
 \label{fig:interaction}
 \end{figure}
 

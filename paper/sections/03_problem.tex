@@ -77,9 +77,12 @@ the answer span survives ($A_s$), distinct entities do not collapse onto one sur
 ($E_c$), and the handle in the question names the same entity as the handle in the context
 ($M_r$). We write $RI=A_s\cdot E_c\cdot M_r$, a conjunction rather than a score, because the
 task needs all three and none substitutes for another. Table~\ref{tab:ri} measures each factor
-and shows why the conjunction is the right form: two configurations zero exactly one factor and
+and shows why the conjunction is the right form: two configurations zero one factor each and
 both lose the task, while the configuration that keeps all three is the only one that also
-answers it. We report the three factors separately alongside $RI$ so that a zero can be
+answers it. One qualification, established in Section~\ref{sec:matched}: on this benchmark the
+$E_c$ row loses the task because its question still names the raw account. A uniform placeholder
+in both halves suffices whenever a single protected entity survives, so $E_c$ is binding only on
+prompts that keep several, such as the LongBench variants. We report the three factors separately alongside $RI$ so that a zero can be
 attributed; a product that hid which factor failed would be uninformative here, since the
 failures have different remedies.
 \item \textbf{Overshoot}. Indicator that a budget arm exceeded $B$ on a case.

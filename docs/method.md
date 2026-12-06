@@ -65,6 +65,15 @@ Replacing the alias operation by deletion costs **0.1795** F1 overall and **0.32
 cases — and it costs **0.0013** (not significant) on the topical variant, where the question names no
 entity. The rule acts where it is designed to act and is inert elsewhere.
 
+**Correction (2026-11-30).** Those deletion numbers come from a delete arm that still sent the raw
+question. Under a matched privacy rule, with the question redacted too, deletion costs nothing on our
+own cases and is slightly better (main multi-entity −0.050 n.s.; all 1,500 extension multi-entity
+cases −0.021 [−0.038, −0.005]). The reason is that the block
+routing leaves exactly one protected account in each prompt, so `[REDACTED]` identifies it as well as
+an alias does. Aliasing stays decisive when several protected accounts survive: +0.794 on LongBench
+single-hop and +0.574 on two-hop, which keep 3–5 accounts per prompt. See
+`results/latency/redactq_ablation.md` and `results/latency/entity_count.md`.
+
 ## Step 4 — question-side aliasing and the keyed map
 
 **Question-side aliasing.** Aliasing only the context yields a prompt whose two halves use different

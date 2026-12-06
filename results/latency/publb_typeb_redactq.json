@@ -1,0 +1,65 @@
+{
+ "env": {
+  "python": "3.12.7",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "alias_key_set": true,
+  "lm": "D:/pt_hpc_20260921/models/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "ratio": 0.5,
+  "arms": [
+   "quad4",
+   "quad4_del"
+  ],
+  "cases": 300,
+  "gen": true,
+  "redact_question": true,
+  "batch": 1,
+  "kinds": "",
+  "sample": 0,
+  "started": "2026-11-30 13:16:13",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "finished": "2026-11-30 13:52:39"
+ },
+ "arms": {
+  "quad4": {
+   "cases": 300,
+   "values": 4500,
+   "compress_ms_median": 207.9205,
+   "compress_ms_p95": 958.059,
+   "ctx_token_share": 0.49765412030250905,
+   "input_exposed_values": 268,
+   "input_para_values": 5,
+   "input_exposed_cases": 124,
+   "question_exposed_cases": 0,
+   "reader_ms_median": 2230.5110000000004,
+   "reader_ms_p95": 7807.96,
+   "total_ms_median": 2427.397,
+   "total_ms_p95": 8791.129,
+   "compress_share_of_total": 0.10000204432005337,
+   "f1": 0.9607407407407408,
+   "em": 288,
+   "output_leak_cases": 0
+  },
+  "quad4_del": {
+   "cases": 300,
+   "values": 4500,
+   "compress_ms_median": 208.0505,
+   "compress_ms_p95": 956.643,
+   "ctx_token_share": 0.4976519016268809,
+   "input_exposed_values": 182,
+   "input_para_values": 5,
+   "input_exposed_cases": 45,
+   "question_exposed_cases": 0,
+   "reader_ms_median": 2088.4665,
+   "reader_ms_p95": 7680.344,
+   "total_ms_median": 2285.5235000000002,
+   "total_ms_p95": 8529.465,
+   "compress_share_of_total": 0.10232991152358918,
+   "f1": 0.16666666666666666,
+   "em": 50,
+   "output_leak_cases": 0
+  }
+ }
+}

@@ -30,7 +30,7 @@ Everything below is present in the tree; nothing is marked pending.
 | --- | --- | --- |
 | `reproduce.py` | re-derives every reported number from `results/percase/` and diffs it | ✅ **start here** |
 | `validate_fallback.py` | model-free check of routing, forced-set sizing, budget compliance and leakage on four datasets | ✅ |
-| `make_e2e_quad.py` | regenerates `e2e_quad.py` from `e2e_longctx_r5full.py`, byte-exactly | ✅ |
+| `make_e2e_quad.py` | regenerated `e2e_quad.py` from `e2e_longctx_r5full.py`; **out of sync since 2026-11-08 and overwrites in place, do not run** (see reproduction.md) | ❌ |
 
 ## `src/` — benchmark construction
 

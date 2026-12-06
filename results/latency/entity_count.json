@@ -1,0 +1,38 @@
+{
+ "main112": {
+  "cases": 40,
+  "median": 1.0,
+  "more_than_one": 0,
+  "distribution": {
+   "1": 40
+  }
+ },
+ "ext2728": {
+  "cases": 1500,
+  "median": 1.0,
+  "more_than_one": 0,
+  "distribution": {
+   "1": 1500
+  }
+ },
+ "lb_single": {
+  "cases": 300,
+  "median": 4.0,
+  "more_than_one": 300,
+  "distribution": {
+   "3": 114,
+   "4": 130,
+   "5": 56
+  }
+ },
+ "lb_twohop": {
+  "cases": 300,
+  "median": 4.0,
+  "more_than_one": 300,
+  "distribution": {
+   "3": 99,
+   "4": 143,
+   "5": 58
+  }
+ }
+}

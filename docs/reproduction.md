@@ -100,7 +100,7 @@ Needs a 7B reader on one GPU; every case file it reads ships in `data/`. See
 | Every F1 / leakage / token-share number in [Results](results.md) | ✅ re-derived from `results/percase/` on every run |
 | Prompt construction, budget accounting, zero leakage | ✅ re-executed on the shipped benchmarks |
 | Predicates, alias map, quadrant routing | ✅ unit-tested |
-| `e2e_quad.py` is byte-identical to what `make_e2e_quad.py` regenerates | ✅ `python src/analysis_quad4/make_e2e_quad.py`, compare hashes |
+| `e2e_quad.py` is byte-identical to what `make_e2e_quad.py` regenerates | ❌ since 2026-11-08, see "Regenerating `e2e_quad.py`"; the committed file is pinned by hash in `docs/freeze.md` |
 | The manuscript builds from source | ✅ `pdflatex` ×2 + `bibtex`, 25 pages, no undefined references |
 | The F1 values themselves | 🔌 requires a GPU run; all inputs are present |
 | The V1–V3 mechanism results | 🔌 re-running needs the same GPU setup; the archives are in `results/` |
@@ -182,8 +182,17 @@ manuscript prints from these experiments.
 
 ## Regenerating `e2e_quad.py`
 
-`e2e_quad.py` is generated from `e2e_longctx_r5full.py` by a text transform, and the transform is
-byte-exact:
+`e2e_quad.py` was generated from `e2e_longctx_r5full.py` by a text transform.
+
+> **Out of sync since 2026-11-08 (found 2026-11-29).** The committed `e2e_quad.py` carries later
+> hand edits that the transform does not reproduce: the `quad4_win` / `quad4_win_del` arms and the
+> `canaries_eval` / undetected-target hooks of commit `96e4317`. Running the transform today
+> rewrites `e2e_quad.py` into an older version (13 insertions, 39 deletions), so **do not run it in
+> a checkout you care about**. The committed `e2e_quad.py` is authoritative: its SHA-256 is pinned in
+> [`freeze.md`](freeze.md), and `reproduce.py` passes against it. Bringing the transform up to date
+> is open work.
+
+The original check, which held until 2026-11-08:
 
 ```bash
 cp src/longctx/e2e_quad.py /tmp/before.py
