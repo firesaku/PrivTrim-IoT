@@ -33,7 +33,7 @@ multi-entity cases.
 
 Records in these excerpts are grouped into **blocks**: an entity's identifying line together with the
 attributes recorded for it. The block that contains the queried entity also contains the answer in
-**100%** of multi-entity cases and **99.7%** of needle cases. Finding that block needs no answer key —
+**100%** of multi-entity cases and **99.8%** of needle cases. Finding that block needs no answer key —
 the question already names the entity, and the block is whatever contains that mention.
 
 So: keep the block, and replace the protected values inside it with stable aliases. The association

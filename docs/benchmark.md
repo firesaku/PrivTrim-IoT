@@ -30,8 +30,8 @@ The block-level statistics that motivate the method come from this layout:
 
 | Measure | multi_entity | needle |
 | --- | ---: | ---: |
-| answer lies in the *same block* as the anchor mention | 100% | 99.7% |
-| anchor identifier and answer sit on the *same line* | 0% | 34.6% |
+| answer lies in the *same block* as the anchor mention | 100% | 99.8% |
+| anchor identifier and answer sit on the *same line* | 0% | 56.4% |
 
 ## Anchor forms
 

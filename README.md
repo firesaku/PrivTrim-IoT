@@ -36,7 +36,7 @@ and, with it, the handle the reader needs to tell one of two hundred similar rec
 
 PrivTrim shows that in this setting the two goals do not have to be traded. In log-shaped excerpts the
 record that *answers* the question and the record that *stores* the protected value are the **same
-block** — in 100% of multi-entity cases and 99.7% of needle cases. So keep that block and alias the
+block** — in 100% of multi-entity cases and 99.8% of needle cases. So keep that block and alias the
 values inside it.
 
 <p align="center">
@@ -108,7 +108,7 @@ and the only arm that leaks nothing:
 | mask + LLMLingua-2 (clean context, raw question) | 0.1712 | 55.0% via the question |
 | **DARK (this work)** | **0.4937** | **0%** |
 
-The F1 gap against Quito-X is +0.0107 with a paired bootstrap interval of \[−0.0091, +0.0306\], i.e.
+The F1 gap against Quito-X is +0.0107 with a paired bootstrap interval of \[−0.0091, +0.0304\], i.e.
 not significant. The reading is deliberately narrow: a query-aware compressor reaches the same F1 by
 forwarding the very value the question names. The masking baseline clears the context but, like
 every published method, sends the question unaliased, so it forwards the queried account in all

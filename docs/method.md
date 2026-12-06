@@ -40,7 +40,7 @@ The signal takes two forms depending on the layout of the excerpt:
 
 - **Record blocks** (the common case). When the excerpt is segmented into blocks headed by a record
   marker, the whole block containing the anchor mention is relevant. This holds for 100% of
-  multi-entity cases and 99.7% of needle cases.
+  multi-entity cases and 99.8% of needle cases.
 - **Sentence windows** (fallback). LongBench-style passages carry no block markers; there the relevant
   region is the anchor sentence plus one sentence on each side — five units, about 2.3% of the budget
   in our measurements.

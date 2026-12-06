@@ -46,7 +46,7 @@ Paired differences against DARK:
 
 | Comparison | Δ F1 | 95% CI | Reading |
 | --- | ---: | --- | --- |
-| vs. Quito-X | +0.0107 | \[−0.0091, +0.0306\] | level; not significant |
+| vs. Quito-X | +0.0107 | \[−0.0091, +0.0304\] | level; not significant |
 | vs. mask + LLMLingua-2 (clean context; question unaliased, 55.0% leak) | **+0.3226** | \[+0.3041, +0.3414\] | significant |
 
 The reading is deliberately narrow. A query-aware compressor reaches the same F1 **by forwarding the
@@ -99,7 +99,7 @@ What fraction of cases keeps the record that carries the answer, under three sel
 | --- | ---: | ---: | ---: |
 | redundancy ordering only | 47.5% | 56.0% | 37.2% |
 | + protect the anchor **line** | 57.6% | 55.6% | 59.9% |
-| + protect the record **block** (DARK) | **100%** | **100%** | **99.7%** |
+| + protect the record **block** (DARK) | **100%** | **100%** | **100%** |
 
 Two readings matter:
 
