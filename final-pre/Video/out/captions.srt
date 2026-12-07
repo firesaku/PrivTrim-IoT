@@ -1,0 +1,240 @@
+1
+00:00:01,100 --> 00:00:03,483
+Picture an engineer fixing a home network.
+
+2
+00:00:06,000 --> 00:00:08,517
+They paste a long device
+log into a chatbot
+
+3
+00:00:08,567 --> 00:00:10,583
+and ask about one customer's account.
+
+4
+00:00:13,100 --> 00:00:15,383
+That account number must
+not leave the company.
+
+5
+00:00:17,933 --> 00:00:20,683
+Yet it is the only way to
+say which device they mean.
+
+6
+00:00:25,400 --> 00:00:27,250
+There are two standard fixes.
+
+7
+00:00:29,767 --> 00:00:32,717
+Black out the account, and the
+question points at nothing.
+
+8
+00:00:35,233 --> 00:00:38,717
+Or keep only the lines that look
+important, to make the log shorter.
+
+9
+00:00:41,233 --> 00:00:44,883
+But the line holding the answer
+looks ordinary, so it is thrown away.
+
+10
+00:00:47,433 --> 00:00:50,317
+Each fix throws away a different
+half of the same thing.
+
+11
+00:00:52,867 --> 00:00:56,150
+And nothing warns you: every
+method still prints an answer.
+
+12
+00:01:00,900 --> 00:01:04,150
+In these logs, each account has
+its own record, and the answer
+
+13
+00:01:04,200 --> 00:01:08,083
+sits inside it — usually several
+lines below the account itself.
+
+14
+00:01:10,600 --> 00:01:12,683
+A shortening rule that
+does not know this keeps
+
+15
+00:01:12,733 --> 00:01:16,383
+the answer record in
+47.5 percent of cases.
+
+16
+00:01:18,900 --> 00:01:21,883
+Protecting just the line with
+the account helps only a little.
+
+17
+00:01:24,400 --> 00:01:27,350
+Protecting the whole record
+keeps the answer every time.
+
+18
+00:01:32,067 --> 00:01:35,217
+The rule asks two questions
+about each piece of the log:
+
+19
+00:01:35,300 --> 00:01:37,617
+is it sensitive, and does
+the question need it?
+
+20
+00:01:40,133 --> 00:01:42,517
+Sensitive and needed: rename it.
+
+21
+00:01:45,033 --> 00:01:47,583
+Sensitive and not needed: delete it.
+
+22
+00:01:50,133 --> 00:01:52,083
+Needed and harmless: keep it.
+
+23
+00:01:54,633 --> 00:01:57,017
+Anything else fills
+the space that is left.
+
+24
+00:01:59,533 --> 00:02:02,050
+It needs no training and no extra model.
+
+25
+00:02:06,767 --> 00:02:10,983
+The question is renamed with the same
+map, so both still name the same account.
+
+26
+00:02:13,500 --> 00:02:16,117
+And the new names are handed
+out with a secret key.
+
+27
+00:02:18,633 --> 00:02:22,183
+Without it, an attacker who sorts
+the names recovers every one.
+
+28
+00:02:24,733 --> 00:02:29,750
+With it, they recover 19.1 percent —
+about the same as guessing one in five.
+
+29
+00:02:34,467 --> 00:02:39,683
+We ran 2,728 test cases with
+the log cut to half its length.
+
+30
+00:02:42,200 --> 00:02:44,417
+Our answers are as good as
+those from the strongest
+
+31
+00:02:44,467 --> 00:02:47,150
+published compressor — the
+gap is within the noise.
+
+32
+00:02:49,700 --> 00:02:54,083
+But that compressor keeps the hidden
+account in 98.1 percent of cases.
+
+33
+00:02:56,600 --> 00:02:57,917
+Ours keeps it in none.
+
+34
+00:03:00,767 --> 00:03:04,650
+Hiding the account does cost accuracy
+compared with sending it openly;
+
+35
+00:03:04,800 --> 00:03:08,850
+almost all of that cost comes from the
+hiding, very little from the shortening.
+
+36
+00:03:11,400 --> 00:03:15,350
+And the zero was tested directly:
+asked to find the hidden accounts,
+
+37
+00:03:15,400 --> 00:03:20,317
+a model recovers 36.4 percent from
+the original log, and none from ours.
+
+38
+00:03:25,033 --> 00:03:27,350
+Renaming instead of
+deleting matters only when
+
+39
+00:03:27,400 --> 00:03:29,383
+the question points at the hidden account.
+
+40
+00:03:31,900 --> 00:03:34,317
+When it points at an
+ordinary record number,
+
+41
+00:03:34,400 --> 00:03:36,883
+or at nothing, renaming changes nothing.
+
+42
+00:03:39,400 --> 00:03:42,617
+Large records strain the
+rule: past about twenty lines,
+
+43
+00:03:42,667 --> 00:03:45,150
+the answer can fall
+outside the space left.
+
+44
+00:03:47,667 --> 00:03:51,217
+And the zero depends on finding
+every sensitive value first:
+
+45
+00:03:51,333 --> 00:03:53,950
+miss even one in a hundred,
+and some leak through.
+
+46
+00:03:56,467 --> 00:03:58,517
+All of this was tested on built logs,
+
+47
+00:03:58,567 --> 00:04:01,583
+one question at a time —
+not on real customer data.
+
+48
+00:04:06,300 --> 00:04:08,183
+The account name was the obstacle.
+
+49
+00:04:10,700 --> 00:04:12,717
+It was also the pointer to the answer.
+
+50
+00:04:15,267 --> 00:04:17,583
+Rename it, keep its
+record, and the question
+
+51
+00:04:17,633 --> 00:04:19,817
+still works — without the name leaving.

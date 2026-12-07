@@ -1,0 +1,26 @@
+{
+  "_source": "paper/tables/tab_external.tex @ 8355a98 — plotted positions only; values are not printed on screen",
+  "rows": [
+    { "arm": "full", "family": "uncompressed", "f1": 0.6081, "leak": 100.0 },
+    { "arm": "ext_full", "family": "uncompressed", "f1": 0.6078, "leak": 100.0 },
+    { "arm": "DARK", "family": "ours", "f1": 0.4937, "leak": 0.0 },
+    { "arm": "Quito-X", "family": "published", "f1": 0.4831, "leak": 98.1 },
+    { "arm": "Quito-X_native", "family": "published", "f1": 0.4862, "leak": 98.1 },
+    { "arm": "CPC", "family": "published", "f1": 0.4740, "leak": 92.6 },
+    { "arm": "CPC_native", "family": "published", "f1": 0.4523, "leak": 93.4 },
+    { "arm": "LongLLMLingua", "family": "published", "f1": 0.4230, "leak": 100.0 },
+    { "arm": "Provence", "family": "published", "f1": 0.4080, "leak": 90.8 },
+    { "arm": "Provence_native", "family": "published", "f1": 0.4047, "leak": 88.8 },
+    { "arm": "LexComp_preprint", "family": "published", "f1": 0.3696, "leak": 100.0 },
+    { "arm": "alias_budget_link", "family": "ours-variant", "f1": 0.3482, "leak": 0.0 },
+    { "arm": "budget_cluster_link", "family": "ours-variant", "f1": 0.3352, "leak": 55.4 },
+    { "arm": "quad4_del", "family": "ours-variant", "f1": 0.3142, "leak": 0.0 },
+    { "arm": "LLMLingua-2", "family": "published", "f1": 0.2651, "leak": 100.0 },
+    { "arm": "Selective Context", "family": "published", "f1": 0.2588, "leak": 100.0 },
+    { "arm": "LLMLingua-2_native", "family": "published", "f1": 0.2433, "leak": 100.0 },
+    { "arm": "mask_llmlingua2", "family": "masking", "f1": 0.1712, "leak": 0.0 },
+    { "arm": "mask_llmlingua2_native", "family": "masking", "f1": 0.1663, "leak": 0.0 },
+    { "arm": "alias_budget", "family": "ours-variant", "f1": 0.1469, "leak": 0.0 },
+    { "arm": "budget_cluster", "family": "ours-variant", "f1": 0.0981, "leak": 0.5 }
+  ]
+}

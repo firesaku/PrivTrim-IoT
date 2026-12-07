@@ -1,0 +1,28 @@
+{
+  "name": "privtrim-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "tts": "node scripts/tts.mjs",
+    "check": "node scripts/fcheck.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/fonts": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "msedge-tts": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "ts5": "npm:typescript@^5.9.3",
+    "typescript": "^7.0.2"
+  }
+}

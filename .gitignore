@@ -48,3 +48,6 @@ data/recall/
 _netrc
 .env
 .env.*
+
+# leftover local Remotion install (project now lives in final-pre/Video)
+/Video/

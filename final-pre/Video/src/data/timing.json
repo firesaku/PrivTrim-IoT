@@ -1,0 +1,2844 @@
+{
+ "fps": 30,
+ "total": 8017,
+ "beats": [
+  {
+   "id": "B1",
+   "from": 0,
+   "frames": 729,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "Picture an engineer fixing a home network.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 97,
+     "words": [
+      {
+       "text": "Picture",
+       "start": 33,
+       "end": 45
+      },
+      {
+       "text": "an",
+       "start": 45,
+       "end": 48
+      },
+      {
+       "text": "engineer",
+       "start": 48,
+       "end": 60
+      },
+      {
+       "text": "fixing",
+       "start": 60,
+       "end": 71
+      },
+      {
+       "text": "a",
+       "start": 71,
+       "end": 72
+      },
+      {
+       "text": "home",
+       "start": 72,
+       "end": 81
+      },
+      {
+       "text": "network",
+       "start": 82,
+       "end": 97
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "They paste a long device log into a chatbot and ask about one customer's account.",
+     "start": 177,
+     "speechStart": 180,
+     "end": 310,
+     "words": [
+      {
+       "text": "They",
+       "start": 180,
+       "end": 185
+      },
+      {
+       "text": "paste",
+       "start": 186,
+       "end": 195
+      },
+      {
+       "text": "a",
+       "start": 195,
+       "end": 197
+      },
+      {
+       "text": "long",
+       "start": 197,
+       "end": 207
+      },
+      {
+       "text": "device",
+       "start": 207,
+       "end": 219
+      },
+      {
+       "text": "log",
+       "start": 219,
+       "end": 228
+      },
+      {
+       "text": "into",
+       "start": 228,
+       "end": 234
+      },
+      {
+       "text": "a",
+       "start": 235,
+       "end": 237
+      },
+      {
+       "text": "chatbot",
+       "start": 237,
+       "end": 255
+      },
+      {
+       "text": "and",
+       "start": 257,
+       "end": 260
+      },
+      {
+       "text": "ask",
+       "start": 261,
+       "end": 269
+      },
+      {
+       "text": "about",
+       "start": 269,
+       "end": 276
+      },
+      {
+       "text": "one",
+       "start": 277,
+       "end": 282
+      },
+      {
+       "text": "customer's",
+       "start": 282,
+       "end": 297
+      },
+      {
+       "text": "account",
+       "start": 297,
+       "end": 310
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "That account number must not leave the company.",
+     "start": 390,
+     "speechStart": 393,
+     "end": 454,
+     "words": [
+      {
+       "text": "That",
+       "start": 393,
+       "end": 399
+      },
+      {
+       "text": "account",
+       "start": 399,
+       "end": 408
+      },
+      {
+       "text": "number",
+       "start": 408,
+       "end": 417
+      },
+      {
+       "text": "must",
+       "start": 418,
+       "end": 425
+      },
+      {
+       "text": "not",
+       "start": 425,
+       "end": 432
+      },
+      {
+       "text": "leave",
+       "start": 432,
+       "end": 438
+      },
+      {
+       "text": "the",
+       "start": 439,
+       "end": 441
+      },
+      {
+       "text": "company",
+       "start": 441,
+       "end": 454
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Yet it is the only way to say which device they mean.",
+     "start": 535,
+     "speechStart": 538,
+     "end": 613,
+     "words": [
+      {
+       "text": "Yet",
+       "start": 538,
+       "end": 544
+      },
+      {
+       "text": "it",
+       "start": 545,
+       "end": 547
+      },
+      {
+       "text": "is",
+       "start": 547,
+       "end": 550
+      },
+      {
+       "text": "the",
+       "start": 551,
+       "end": 556
+      },
+      {
+       "text": "only",
+       "start": 556,
+       "end": 565
+      },
+      {
+       "text": "way",
+       "start": 565,
+       "end": 570
+      },
+      {
+       "text": "to",
+       "start": 570,
+       "end": 573
+      },
+      {
+       "text": "say",
+       "start": 573,
+       "end": 582
+      },
+      {
+       "text": "which",
+       "start": 582,
+       "end": 588
+      },
+      {
+       "text": "device",
+       "start": 588,
+       "end": 600
+      },
+      {
+       "text": "they",
+       "start": 601,
+       "end": 603
+      },
+      {
+       "text": "mean",
+       "start": 604,
+       "end": 613
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "from": 729,
+   "frames": 1065,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "There are two standard fixes.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 81,
+     "words": [
+      {
+       "text": "There",
+       "start": 33,
+       "end": 39
+      },
+      {
+       "text": "are",
+       "start": 40,
+       "end": 42
+      },
+      {
+       "text": "two",
+       "start": 43,
+       "end": 51
+      },
+      {
+       "text": "standard",
+       "start": 51,
+       "end": 64
+      },
+      {
+       "text": "fixes",
+       "start": 64,
+       "end": 81
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Black out the account, and the question points at nothing.",
+     "start": 161,
+     "speechStart": 164,
+     "end": 245,
+     "words": [
+      {
+       "text": "Black",
+       "start": 164,
+       "end": 174
+      },
+      {
+       "text": "out",
+       "start": 175,
+       "end": 178
+      },
+      {
+       "text": "the",
+       "start": 179,
+       "end": 181
+      },
+      {
+       "text": "account",
+       "start": 182,
+       "end": 195
+      },
+      {
+       "text": "and",
+       "start": 205,
+       "end": 207
+      },
+      {
+       "text": "the",
+       "start": 207,
+       "end": 209
+      },
+      {
+       "text": "question",
+       "start": 210,
+       "end": 221
+      },
+      {
+       "text": "points",
+       "start": 221,
+       "end": 231
+      },
+      {
+       "text": "at",
+       "start": 232,
+       "end": 234
+      },
+      {
+       "text": "nothing",
+       "start": 235,
+       "end": 245
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Or keep only the lines that look important, to make the log shorter.",
+     "start": 325,
+     "speechStart": 328,
+     "end": 425,
+     "words": [
+      {
+       "text": "Or",
+       "start": 328,
+       "end": 334
+      },
+      {
+       "text": "keep",
+       "start": 334,
+       "end": 342
+      },
+      {
+       "text": "only",
+       "start": 342,
+       "end": 348
+      },
+      {
+       "text": "the",
+       "start": 348,
+       "end": 351
+      },
+      {
+       "text": "lines",
+       "start": 351,
+       "end": 362
+      },
+      {
+       "text": "that",
+       "start": 362,
+       "end": 366
+      },
+      {
+       "text": "look",
+       "start": 366,
+       "end": 371
+      },
+      {
+       "text": "important",
+       "start": 371,
+       "end": 386
+      },
+      {
+       "text": "to",
+       "start": 394,
+       "end": 397
+      },
+      {
+       "text": "make",
+       "start": 397,
+       "end": 402
+      },
+      {
+       "text": "the",
+       "start": 402,
+       "end": 404
+      },
+      {
+       "text": "log",
+       "start": 405,
+       "end": 412
+      },
+      {
+       "text": "shorter",
+       "start": 413,
+       "end": 425
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "But the line holding the answer looks ordinary, so it is thrown away.",
+     "start": 505,
+     "speechStart": 508,
+     "end": 610,
+     "words": [
+      {
+       "text": "But",
+       "start": 508,
+       "end": 514
+      },
+      {
+       "text": "the",
+       "start": 514,
+       "end": 517
+      },
+      {
+       "text": "line",
+       "start": 517,
+       "end": 524
+      },
+      {
+       "text": "holding",
+       "start": 525,
+       "end": 535
+      },
+      {
+       "text": "the",
+       "start": 535,
+       "end": 537
+      },
+      {
+       "text": "answer",
+       "start": 538,
+       "end": 549
+      },
+      {
+       "text": "looks",
+       "start": 550,
+       "end": 557
+      },
+      {
+       "text": "ordinary",
+       "start": 557,
+       "end": 573
+      },
+      {
+       "text": "so",
+       "start": 582,
+       "end": 586
+      },
+      {
+       "text": "it",
+       "start": 587,
+       "end": 589
+      },
+      {
+       "text": "is",
+       "start": 589,
+       "end": 593
+      },
+      {
+       "text": "thrown",
+       "start": 593,
+       "end": 600
+      },
+      {
+       "text": "away",
+       "start": 600,
+       "end": 610
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "text": "Each fix throws away a different half of the same thing.",
+     "start": 691,
+     "speechStart": 694,
+     "end": 773,
+     "words": [
+      {
+       "text": "Each",
+       "start": 694,
+       "end": 702
+      },
+      {
+       "text": "fix",
+       "start": 703,
+       "end": 711
+      },
+      {
+       "text": "throws",
+       "start": 712,
+       "end": 720
+      },
+      {
+       "text": "away",
+       "start": 720,
+       "end": 728
+      },
+      {
+       "text": "a",
+       "start": 728,
+       "end": 730
+      },
+      {
+       "text": "different",
+       "start": 731,
+       "end": 741
+      },
+      {
+       "text": "half",
+       "start": 742,
+       "end": 749
+      },
+      {
+       "text": "of",
+       "start": 750,
+       "end": 752
+      },
+      {
+       "text": "the",
+       "start": 752,
+       "end": 754
+      },
+      {
+       "text": "same",
+       "start": 754,
+       "end": 763
+      },
+      {
+       "text": "thing",
+       "start": 764,
+       "end": 773
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "text": "And nothing warns you: every method still prints an answer.",
+     "start": 854,
+     "speechStart": 857,
+     "end": 948,
+     "words": [
+      {
+       "text": "And",
+       "start": 857,
+       "end": 862
+      },
+      {
+       "text": "nothing",
+       "start": 863,
+       "end": 872
+      },
+      {
+       "text": "warns",
+       "start": 872,
+       "end": 881
+      },
+      {
+       "text": "you",
+       "start": 881,
+       "end": 886
+      },
+      {
+       "text": "every",
+       "start": 899,
+       "end": 906
+      },
+      {
+       "text": "method",
+       "start": 907,
+       "end": 916
+      },
+      {
+       "text": "still",
+       "start": 916,
+       "end": 924
+      },
+      {
+       "text": "prints",
+       "start": 924,
+       "end": 932
+      },
+      {
+       "text": "an",
+       "start": 933,
+       "end": 935
+      },
+      {
+       "text": "answer",
+       "start": 935,
+       "end": 948
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "from": 1794,
+   "frames": 935,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "In these logs, each account has its own record, and the answer sits inside it — usually several lines below the account itself.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 241,
+     "words": [
+      {
+       "text": "In",
+       "start": 33,
+       "end": 38
+      },
+      {
+       "text": "these",
+       "start": 39,
+       "end": 44
+      },
+      {
+       "text": "logs",
+       "start": 45,
+       "end": 58
+      },
+      {
+       "text": "each",
+       "start": 65,
+       "end": 68
+      },
+      {
+       "text": "account",
+       "start": 69,
+       "end": 79
+      },
+      {
+       "text": "has",
+       "start": 80,
+       "end": 84
+      },
+      {
+       "text": "its",
+       "start": 84,
+       "end": 89
+      },
+      {
+       "text": "own",
+       "start": 89,
+       "end": 95
+      },
+      {
+       "text": "record",
+       "start": 96,
+       "end": 107
+      },
+      {
+       "text": "and",
+       "start": 115,
+       "end": 118
+      },
+      {
+       "text": "the",
+       "start": 118,
+       "end": 120
+      },
+      {
+       "text": "answer",
+       "start": 121,
+       "end": 131
+      },
+      {
+       "text": "sits",
+       "start": 132,
+       "end": 140
+      },
+      {
+       "text": "inside",
+       "start": 140,
+       "end": 154
+      },
+      {
+       "text": "it",
+       "start": 154,
+       "end": 157
+      },
+      {
+       "text": "usually",
+       "start": 167,
+       "end": 178
+      },
+      {
+       "text": "several",
+       "start": 179,
+       "end": 192
+      },
+      {
+       "text": "lines",
+       "start": 193,
+       "end": 203
+      },
+      {
+       "text": "below",
+       "start": 203,
+       "end": 212
+      },
+      {
+       "text": "the",
+       "start": 213,
+       "end": 216
+      },
+      {
+       "text": "account",
+       "start": 216,
+       "end": 226
+      },
+      {
+       "text": "itself",
+       "start": 227,
+       "end": 241
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "A shortening rule that does not know this keeps the answer record in 47.5 percent of cases.",
+     "start": 321,
+     "speechStart": 324,
+     "end": 490,
+     "words": [
+      {
+       "text": "A",
+       "start": 324,
+       "end": 329
+      },
+      {
+       "text": "shortening",
+       "start": 329,
+       "end": 344
+      },
+      {
+       "text": "rule",
+       "start": 344,
+       "end": 351
+      },
+      {
+       "text": "that",
+       "start": 351,
+       "end": 355
+      },
+      {
+       "text": "does",
+       "start": 355,
+       "end": 360
+      },
+      {
+       "text": "not",
+       "start": 360,
+       "end": 368
+      },
+      {
+       "text": "know",
+       "start": 369,
+       "end": 374
+      },
+      {
+       "text": "this",
+       "start": 374,
+       "end": 380
+      },
+      {
+       "text": "keeps",
+       "start": 380,
+       "end": 388
+      },
+      {
+       "text": "the",
+       "start": 388,
+       "end": 391
+      },
+      {
+       "text": "answer",
+       "start": 392,
+       "end": 404
+      },
+      {
+       "text": "record",
+       "start": 404,
+       "end": 414
+      },
+      {
+       "text": "in",
+       "start": 414,
+       "end": 417
+      },
+      {
+       "text": "forty-seven",
+       "start": 417,
+       "end": 439
+      },
+      {
+       "text": "point",
+       "start": 440,
+       "end": 449
+      },
+      {
+       "text": "five",
+       "start": 449,
+       "end": 458
+      },
+      {
+       "text": "percent",
+       "start": 459,
+       "end": 469
+      },
+      {
+       "text": "of",
+       "start": 470,
+       "end": 472
+      },
+      {
+       "text": "cases",
+       "start": 472,
+       "end": 490
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Protecting just the line with the account helps only a little.",
+     "start": 570,
+     "speechStart": 573,
+     "end": 655,
+     "words": [
+      {
+       "text": "Protecting",
+       "start": 573,
+       "end": 589
+      },
+      {
+       "text": "just",
+       "start": 590,
+       "end": 596
+      },
+      {
+       "text": "the",
+       "start": 596,
+       "end": 599
+      },
+      {
+       "text": "line",
+       "start": 599,
+       "end": 607
+      },
+      {
+       "text": "with",
+       "start": 608,
+       "end": 611
+      },
+      {
+       "text": "the",
+       "start": 611,
+       "end": 614
+      },
+      {
+       "text": "account",
+       "start": 614,
+       "end": 626
+      },
+      {
+       "text": "helps",
+       "start": 626,
+       "end": 635
+      },
+      {
+       "text": "only",
+       "start": 636,
+       "end": 643
+      },
+      {
+       "text": "a",
+       "start": 644,
+       "end": 645
+      },
+      {
+       "text": "little",
+       "start": 646,
+       "end": 655
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Protecting the whole record keeps the answer every time.",
+     "start": 735,
+     "speechStart": 738,
+     "end": 819,
+     "words": [
+      {
+       "text": "Protecting",
+       "start": 738,
+       "end": 753
+      },
+      {
+       "text": "the",
+       "start": 753,
+       "end": 755
+      },
+      {
+       "text": "whole",
+       "start": 756,
+       "end": 765
+      },
+      {
+       "text": "record",
+       "start": 766,
+       "end": 776
+      },
+      {
+       "text": "keeps",
+       "start": 777,
+       "end": 786
+      },
+      {
+       "text": "the",
+       "start": 786,
+       "end": 788
+      },
+      {
+       "text": "answer",
+       "start": 789,
+       "end": 801
+      },
+      {
+       "text": "every",
+       "start": 802,
+       "end": 808
+      },
+      {
+       "text": "time",
+       "start": 808,
+       "end": 819
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "from": 2729,
+   "frames": 1041,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "The rule asks two questions about each piece of the log: is it sensitive, and does the question need it?",
+     "start": 30,
+     "speechStart": 33,
+     "end": 192,
+     "words": [
+      {
+       "text": "The",
+       "start": 33,
+       "end": 38
+      },
+      {
+       "text": "rule",
+       "start": 39,
+       "end": 47
+      },
+      {
+       "text": "asks",
+       "start": 48,
+       "end": 58
+      },
+      {
+       "text": "two",
+       "start": 58,
+       "end": 64
+      },
+      {
+       "text": "questions",
+       "start": 64,
+       "end": 78
+      },
+      {
+       "text": "about",
+       "start": 79,
+       "end": 86
+      },
+      {
+       "text": "each",
+       "start": 86,
+       "end": 92
+      },
+      {
+       "text": "piece",
+       "start": 93,
+       "end": 101
+      },
+      {
+       "text": "of",
+       "start": 101,
+       "end": 104
+      },
+      {
+       "text": "the",
+       "start": 104,
+       "end": 107
+      },
+      {
+       "text": "log",
+       "start": 107,
+       "end": 120
+      },
+      {
+       "text": "is",
+       "start": 130,
+       "end": 133
+      },
+      {
+       "text": "it",
+       "start": 133,
+       "end": 135
+      },
+      {
+       "text": "sensitive",
+       "start": 136,
+       "end": 153
+      },
+      {
+       "text": "and",
+       "start": 159,
+       "end": 161
+      },
+      {
+       "text": "does",
+       "start": 162,
+       "end": 168
+      },
+      {
+       "text": "the",
+       "start": 169,
+       "end": 171
+      },
+      {
+       "text": "question",
+       "start": 171,
+       "end": 182
+      },
+      {
+       "text": "need",
+       "start": 183,
+       "end": 188
+      },
+      {
+       "text": "it",
+       "start": 188,
+       "end": 192
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Sensitive and needed: rename it.",
+     "start": 272,
+     "speechStart": 275,
+     "end": 339,
+     "words": [
+      {
+       "text": "Sensitive",
+       "start": 275,
+       "end": 292
+      },
+      {
+       "text": "and",
+       "start": 299,
+       "end": 302
+      },
+      {
+       "text": "needed",
+       "start": 302,
+       "end": 313
+      },
+      {
+       "text": "rename",
+       "start": 325,
+       "end": 335
+      },
+      {
+       "text": "it",
+       "start": 336,
+       "end": 339
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Sensitive and not needed: delete it.",
+     "start": 419,
+     "speechStart": 422,
+     "end": 491,
+     "words": [
+      {
+       "text": "Sensitive",
+       "start": 422,
+       "end": 440
+      },
+      {
+       "text": "and",
+       "start": 446,
+       "end": 449
+      },
+      {
+       "text": "not",
+       "start": 450,
+       "end": 457
+      },
+      {
+       "text": "needed",
+       "start": 457,
+       "end": 468
+      },
+      {
+       "text": "delete",
+       "start": 478,
+       "end": 487
+      },
+      {
+       "text": "it",
+       "start": 487,
+       "end": 491
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Needed and harmless: keep it.",
+     "start": 572,
+     "speechStart": 575,
+     "end": 626,
+     "words": [
+      {
+       "text": "Needed",
+       "start": 575,
+       "end": 587
+      },
+      {
+       "text": "and",
+       "start": 587,
+       "end": 590
+      },
+      {
+       "text": "harmless",
+       "start": 590,
+       "end": 609
+      },
+      {
+       "text": "keep",
+       "start": 615,
+       "end": 622
+      },
+      {
+       "text": "it",
+       "start": 622,
+       "end": 626
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "text": "Anything else fills the space that is left.",
+     "start": 707,
+     "speechStart": 710,
+     "end": 774,
+     "words": [
+      {
+       "text": "Anything",
+       "start": 710,
+       "end": 724
+      },
+      {
+       "text": "else",
+       "start": 725,
+       "end": 731
+      },
+      {
+       "text": "fills",
+       "start": 731,
+       "end": 739
+      },
+      {
+       "text": "the",
+       "start": 740,
+       "end": 742
+      },
+      {
+       "text": "space",
+       "start": 742,
+       "end": 754
+      },
+      {
+       "text": "that",
+       "start": 755,
+       "end": 758
+      },
+      {
+       "text": "is",
+       "start": 758,
+       "end": 762
+      },
+      {
+       "text": "left",
+       "start": 762,
+       "end": 774
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "text": "It needs no training and no extra model.",
+     "start": 854,
+     "speechStart": 857,
+     "end": 925,
+     "words": [
+      {
+       "text": "It",
+       "start": 857,
+       "end": 863
+      },
+      {
+       "text": "needs",
+       "start": 863,
+       "end": 869
+      },
+      {
+       "text": "no",
+       "start": 869,
+       "end": 874
+      },
+      {
+       "text": "training",
+       "start": 874,
+       "end": 890
+      },
+      {
+       "text": "and",
+       "start": 895,
+       "end": 898
+      },
+      {
+       "text": "no",
+       "start": 899,
+       "end": 904
+      },
+      {
+       "text": "extra",
+       "start": 904,
+       "end": 913
+      },
+      {
+       "text": "model",
+       "start": 914,
+       "end": 925
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "from": 3770,
+   "frames": 831,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "The question is renamed with the same map, so both still name the same account.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 152,
+     "words": [
+      {
+       "text": "The",
+       "start": 33,
+       "end": 39
+      },
+      {
+       "text": "question",
+       "start": 39,
+       "end": 51
+      },
+      {
+       "text": "is",
+       "start": 51,
+       "end": 54
+      },
+      {
+       "text": "renamed",
+       "start": 55,
+       "end": 66
+      },
+      {
+       "text": "with",
+       "start": 67,
+       "end": 70
+      },
+      {
+       "text": "the",
+       "start": 70,
+       "end": 72
+      },
+      {
+       "text": "same",
+       "start": 73,
+       "end": 82
+      },
+      {
+       "text": "map",
+       "start": 83,
+       "end": 92
+      },
+      {
+       "text": "so",
+       "start": 101,
+       "end": 104
+      },
+      {
+       "text": "both",
+       "start": 105,
+       "end": 113
+      },
+      {
+       "text": "still",
+       "start": 113,
+       "end": 121
+      },
+      {
+       "text": "name",
+       "start": 121,
+       "end": 128
+      },
+      {
+       "text": "the",
+       "start": 128,
+       "end": 130
+      },
+      {
+       "text": "same",
+       "start": 130,
+       "end": 138
+      },
+      {
+       "text": "account",
+       "start": 138,
+       "end": 152
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "And the new names are handed out with a secret key.",
+     "start": 232,
+     "speechStart": 235,
+     "end": 306,
+     "words": [
+      {
+       "text": "And",
+       "start": 235,
+       "end": 240
+      },
+      {
+       "text": "the",
+       "start": 241,
+       "end": 243
+      },
+      {
+       "text": "new",
+       "start": 243,
+       "end": 248
+      },
+      {
+       "text": "names",
+       "start": 249,
+       "end": 257
+      },
+      {
+       "text": "are",
+       "start": 258,
+       "end": 261
+      },
+      {
+       "text": "handed",
+       "start": 261,
+       "end": 273
+      },
+      {
+       "text": "out",
+       "start": 274,
+       "end": 279
+      },
+      {
+       "text": "with",
+       "start": 279,
+       "end": 282
+      },
+      {
+       "text": "a",
+       "start": 283,
+       "end": 284
+      },
+      {
+       "text": "secret",
+       "start": 284,
+       "end": 296
+      },
+      {
+       "text": "key",
+       "start": 297,
+       "end": 306
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Without it, an attacker who sorts the names recovers every one.",
+     "start": 386,
+     "speechStart": 389,
+     "end": 488,
+     "words": [
+      {
+       "text": "Without",
+       "start": 389,
+       "end": 401
+      },
+      {
+       "text": "it",
+       "start": 401,
+       "end": 404
+      },
+      {
+       "text": "an",
+       "start": 413,
+       "end": 416
+      },
+      {
+       "text": "attacker",
+       "start": 416,
+       "end": 431
+      },
+      {
+       "text": "who",
+       "start": 431,
+       "end": 434
+      },
+      {
+       "text": "sorts",
+       "start": 435,
+       "end": 446
+      },
+      {
+       "text": "the",
+       "start": 447,
+       "end": 449
+      },
+      {
+       "text": "names",
+       "start": 450,
+       "end": 458
+      },
+      {
+       "text": "recovers",
+       "start": 459,
+       "end": 473
+      },
+      {
+       "text": "every",
+       "start": 474,
+       "end": 480
+      },
+      {
+       "text": "one",
+       "start": 480,
+       "end": 488
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "With it, they recover 19.1 percent — about the same as guessing one in five.",
+     "start": 569,
+     "speechStart": 572,
+     "end": 715,
+     "words": [
+      {
+       "text": "With",
+       "start": 572,
+       "end": 581
+      },
+      {
+       "text": "it",
+       "start": 581,
+       "end": 585
+      },
+      {
+       "text": "they",
+       "start": 594,
+       "end": 597
+      },
+      {
+       "text": "recover",
+       "start": 597,
+       "end": 609
+      },
+      {
+       "text": "nineteen",
+       "start": 609,
+       "end": 624
+      },
+      {
+       "text": "point",
+       "start": 625,
+       "end": 633
+      },
+      {
+       "text": "one",
+       "start": 634,
+       "end": 638
+      },
+      {
+       "text": "percent",
+       "start": 638,
+       "end": 652
+      },
+      {
+       "text": "about",
+       "start": 661,
+       "end": 668
+      },
+      {
+       "text": "the",
+       "start": 668,
+       "end": 671
+      },
+      {
+       "text": "same",
+       "start": 671,
+       "end": 680
+      },
+      {
+       "text": "as",
+       "start": 681,
+       "end": 684
+      },
+      {
+       "text": "guessing",
+       "start": 684,
+       "end": 694
+      },
+      {
+       "text": "one",
+       "start": 695,
+       "end": 698
+      },
+      {
+       "text": "in",
+       "start": 699,
+       "end": 701
+      },
+      {
+       "text": "five",
+       "start": 701,
+       "end": 715
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "from": 4601,
+   "frames": 1517,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "We ran 2,728 test cases with the log cut to half its length.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 182,
+     "words": [
+      {
+       "text": "We",
+       "start": 33,
+       "end": 39
+      },
+      {
+       "text": "ran",
+       "start": 39,
+       "end": 44
+      },
+      {
+       "text": "two",
+       "start": 44,
+       "end": 50
+      },
+      {
+       "text": "thousand",
+       "start": 50,
+       "end": 64
+      },
+      {
+       "text": "seven",
+       "start": 77,
+       "end": 85
+      },
+      {
+       "text": "hundred",
+       "start": 85,
+       "end": 96
+      },
+      {
+       "text": "and",
+       "start": 96,
+       "end": 99
+      },
+      {
+       "text": "twenty-eight",
+       "start": 99,
+       "end": 113
+      },
+      {
+       "text": "test",
+       "start": 113,
+       "end": 122
+      },
+      {
+       "text": "cases",
+       "start": 123,
+       "end": 134
+      },
+      {
+       "text": "with",
+       "start": 135,
+       "end": 138
+      },
+      {
+       "text": "the",
+       "start": 139,
+       "end": 141
+      },
+      {
+       "text": "log",
+       "start": 142,
+       "end": 152
+      },
+      {
+       "text": "cut",
+       "start": 152,
+       "end": 158
+      },
+      {
+       "text": "to",
+       "start": 158,
+       "end": 161
+      },
+      {
+       "text": "half",
+       "start": 161,
+       "end": 167
+      },
+      {
+       "text": "its",
+       "start": 168,
+       "end": 171
+      },
+      {
+       "text": "length",
+       "start": 172,
+       "end": 182
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "Our answers are as good as those from the strongest published compressor — the gap is within the noise.",
+     "start": 262,
+     "speechStart": 265,
+     "end": 406,
+     "words": [
+      {
+       "text": "Our",
+       "start": 265,
+       "end": 272
+      },
+      {
+       "text": "answers",
+       "start": 273,
+       "end": 283
+      },
+      {
+       "text": "are",
+       "start": 283,
+       "end": 287
+      },
+      {
+       "text": "as",
+       "start": 287,
+       "end": 291
+      },
+      {
+       "text": "good",
+       "start": 291,
+       "end": 298
+      },
+      {
+       "text": "as",
+       "start": 298,
+       "end": 301
+      },
+      {
+       "text": "those",
+       "start": 301,
+       "end": 308
+      },
+      {
+       "text": "from",
+       "start": 308,
+       "end": 313
+      },
+      {
+       "text": "the",
+       "start": 313,
+       "end": 315
+      },
+      {
+       "text": "strongest",
+       "start": 316,
+       "end": 332
+      },
+      {
+       "text": "published",
+       "start": 333,
+       "end": 343
+      },
+      {
+       "text": "compressor",
+       "start": 344,
+       "end": 361
+      },
+      {
+       "text": "the",
+       "start": 365,
+       "end": 368
+      },
+      {
+       "text": "gap",
+       "start": 368,
+       "end": 378
+      },
+      {
+       "text": "is",
+       "start": 379,
+       "end": 382
+      },
+      {
+       "text": "within",
+       "start": 383,
+       "end": 391
+      },
+      {
+       "text": "the",
+       "start": 391,
+       "end": 393
+      },
+      {
+       "text": "noise",
+       "start": 394,
+       "end": 406
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "But that compressor keeps the hidden account in 98.1 percent of cases.",
+     "start": 487,
+     "speechStart": 490,
+     "end": 614,
+     "words": [
+      {
+       "text": "But",
+       "start": 490,
+       "end": 495
+      },
+      {
+       "text": "that",
+       "start": 496,
+       "end": 500
+      },
+      {
+       "text": "compressor",
+       "start": 500,
+       "end": 516
+      },
+      {
+       "text": "keeps",
+       "start": 517,
+       "end": 524
+      },
+      {
+       "text": "the",
+       "start": 525,
+       "end": 527
+      },
+      {
+       "text": "hidden",
+       "start": 527,
+       "end": 537
+      },
+      {
+       "text": "account",
+       "start": 537,
+       "end": 549
+      },
+      {
+       "text": "in",
+       "start": 549,
+       "end": 552
+      },
+      {
+       "text": "ninety-eight",
+       "start": 553,
+       "end": 567
+      },
+      {
+       "text": "point",
+       "start": 568,
+       "end": 577
+      },
+      {
+       "text": "one",
+       "start": 577,
+       "end": 581
+      },
+      {
+       "text": "percent",
+       "start": 582,
+       "end": 593
+      },
+      {
+       "text": "of",
+       "start": 593,
+       "end": 595
+      },
+      {
+       "text": "cases",
+       "start": 596,
+       "end": 614
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "Ours keeps it in none.",
+     "start": 694,
+     "speechStart": 697,
+     "end": 729,
+     "words": [
+      {
+       "text": "Ours",
+       "start": 697,
+       "end": 707
+      },
+      {
+       "text": "keeps",
+       "start": 707,
+       "end": 714
+      },
+      {
+       "text": "it",
+       "start": 714,
+       "end": 716
+      },
+      {
+       "text": "in",
+       "start": 717,
+       "end": 720
+      },
+      {
+       "text": "none",
+       "start": 721,
+       "end": 729
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "text": "Hiding the account does cost accuracy compared with sending it openly; almost all of that cost comes from the hiding, very little from the shortening.",
+     "start": 819,
+     "speechStart": 822,
+     "end": 1057,
+     "words": [
+      {
+       "text": "Hiding",
+       "start": 822,
+       "end": 833
+      },
+      {
+       "text": "the",
+       "start": 833,
+       "end": 836
+      },
+      {
+       "text": "account",
+       "start": 836,
+       "end": 849
+      },
+      {
+       "text": "does",
+       "start": 849,
+       "end": 855
+      },
+      {
+       "text": "cost",
+       "start": 855,
+       "end": 867
+      },
+      {
+       "text": "accuracy",
+       "start": 867,
+       "end": 886
+      },
+      {
+       "text": "compared",
+       "start": 886,
+       "end": 900
+      },
+      {
+       "text": "with",
+       "start": 900,
+       "end": 904
+      },
+      {
+       "text": "sending",
+       "start": 904,
+       "end": 915
+      },
+      {
+       "text": "it",
+       "start": 915,
+       "end": 918
+      },
+      {
+       "text": "openly",
+       "start": 918,
+       "end": 931
+      },
+      {
+       "text": "almost",
+       "start": 943,
+       "end": 955
+      },
+      {
+       "text": "all",
+       "start": 956,
+       "end": 961
+      },
+      {
+       "text": "of",
+       "start": 961,
+       "end": 963
+      },
+      {
+       "text": "that",
+       "start": 964,
+       "end": 968
+      },
+      {
+       "text": "cost",
+       "start": 969,
+       "end": 980
+      },
+      {
+       "text": "comes",
+       "start": 980,
+       "end": 989
+      },
+      {
+       "text": "from",
+       "start": 989,
+       "end": 993
+      },
+      {
+       "text": "the",
+       "start": 994,
+       "end": 996
+      },
+      {
+       "text": "hiding",
+       "start": 996,
+       "end": 1010
+      },
+      {
+       "text": "very",
+       "start": 1021,
+       "end": 1028
+      },
+      {
+       "text": "little",
+       "start": 1029,
+       "end": 1036
+      },
+      {
+       "text": "from",
+       "start": 1037,
+       "end": 1041
+      },
+      {
+       "text": "the",
+       "start": 1041,
+       "end": 1043
+      },
+      {
+       "text": "shortening",
+       "start": 1043,
+       "end": 1057
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "text": "And the zero was tested directly: asked to find the hidden accounts, a model recovers 36.4 percent from the original log, and none from ours.",
+     "start": 1138,
+     "speechStart": 1141,
+     "end": 1401,
+     "words": [
+      {
+       "text": "And",
+       "start": 1141,
+       "end": 1146
+      },
+      {
+       "text": "the",
+       "start": 1147,
+       "end": 1149
+      },
+      {
+       "text": "zero",
+       "start": 1149,
+       "end": 1159
+      },
+      {
+       "text": "was",
+       "start": 1159,
+       "end": 1164
+      },
+      {
+       "text": "tested",
+       "start": 1164,
+       "end": 1176
+      },
+      {
+       "text": "directly",
+       "start": 1177,
+       "end": 1195
+      },
+      {
+       "text": "asked",
+       "start": 1207,
+       "end": 1215
+      },
+      {
+       "text": "to",
+       "start": 1215,
+       "end": 1217
+      },
+      {
+       "text": "find",
+       "start": 1217,
+       "end": 1226
+      },
+      {
+       "text": "the",
+       "start": 1226,
+       "end": 1228
+      },
+      {
+       "text": "hidden",
+       "start": 1228,
+       "end": 1237
+      },
+      {
+       "text": "accounts",
+       "start": 1237,
+       "end": 1253
+      },
+      {
+       "text": "a",
+       "start": 1261,
+       "end": 1261
+      },
+      {
+       "text": "model",
+       "start": 1262,
+       "end": 1272
+      },
+      {
+       "text": "recovers",
+       "start": 1273,
+       "end": 1288
+      },
+      {
+       "text": "thirty-six",
+       "start": 1288,
+       "end": 1306
+      },
+      {
+       "text": "point",
+       "start": 1306,
+       "end": 1316
+      },
+      {
+       "text": "four",
+       "start": 1316,
+       "end": 1324
+      },
+      {
+       "text": "percent",
+       "start": 1324,
+       "end": 1337
+      },
+      {
+       "text": "from",
+       "start": 1337,
+       "end": 1341
+      },
+      {
+       "text": "the",
+       "start": 1342,
+       "end": 1345
+      },
+      {
+       "text": "original",
+       "start": 1345,
+       "end": 1359
+      },
+      {
+       "text": "log",
+       "start": 1360,
+       "end": 1370
+      },
+      {
+       "text": "and",
+       "start": 1376,
+       "end": 1379
+      },
+      {
+       "text": "none",
+       "start": 1380,
+       "end": 1385
+      },
+      {
+       "text": "from",
+       "start": 1385,
+       "end": 1390
+      },
+      {
+       "text": "ours",
+       "start": 1390,
+       "end": 1401
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "from": 6118,
+   "frames": 1238,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "Renaming instead of deleting matters only when the question points at the hidden account.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 156,
+     "words": [
+      {
+       "text": "Renaming",
+       "start": 33,
+       "end": 50
+      },
+      {
+       "text": "instead",
+       "start": 51,
+       "end": 62
+      },
+      {
+       "text": "of",
+       "start": 62,
+       "end": 65
+      },
+      {
+       "text": "deleting",
+       "start": 65,
+       "end": 77
+      },
+      {
+       "text": "matters",
+       "start": 78,
+       "end": 90
+      },
+      {
+       "text": "only",
+       "start": 91,
+       "end": 99
+      },
+      {
+       "text": "when",
+       "start": 99,
+       "end": 103
+      },
+      {
+       "text": "the",
+       "start": 104,
+       "end": 106
+      },
+      {
+       "text": "question",
+       "start": 106,
+       "end": 118
+      },
+      {
+       "text": "points",
+       "start": 119,
+       "end": 129
+      },
+      {
+       "text": "at",
+       "start": 129,
+       "end": 132
+      },
+      {
+       "text": "the",
+       "start": 132,
+       "end": 134
+      },
+      {
+       "text": "hidden",
+       "start": 134,
+       "end": 142
+      },
+      {
+       "text": "account",
+       "start": 143,
+       "end": 156
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "When it points at an ordinary record number, or at nothing, renaming changes nothing.",
+     "start": 236,
+     "speechStart": 239,
+     "end": 381,
+     "words": [
+      {
+       "text": "When",
+       "start": 239,
+       "end": 245
+      },
+      {
+       "text": "it",
+       "start": 245,
+       "end": 248
+      },
+      {
+       "text": "points",
+       "start": 248,
+       "end": 260
+      },
+      {
+       "text": "at",
+       "start": 260,
+       "end": 263
+      },
+      {
+       "text": "an",
+       "start": 263,
+       "end": 266
+      },
+      {
+       "text": "ordinary",
+       "start": 266,
+       "end": 281
+      },
+      {
+       "text": "record",
+       "start": 281,
+       "end": 293
+      },
+      {
+       "text": "number",
+       "start": 293,
+       "end": 304
+      },
+      {
+       "text": "or",
+       "start": 314,
+       "end": 317
+      },
+      {
+       "text": "at",
+       "start": 317,
+       "end": 321
+      },
+      {
+       "text": "nothing",
+       "start": 321,
+       "end": 334
+      },
+      {
+       "text": "renaming",
+       "start": 344,
+       "end": 356
+      },
+      {
+       "text": "changes",
+       "start": 356,
+       "end": 369
+      },
+      {
+       "text": "nothing",
+       "start": 369,
+       "end": 381
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Large records strain the rule: past about twenty lines, the answer can fall outside the space left.",
+     "start": 461,
+     "speechStart": 464,
+     "end": 629,
+     "words": [
+      {
+       "text": "Large",
+       "start": 464,
+       "end": 475
+      },
+      {
+       "text": "records",
+       "start": 475,
+       "end": 487
+      },
+      {
+       "text": "strain",
+       "start": 487,
+       "end": 496
+      },
+      {
+       "text": "the",
+       "start": 497,
+       "end": 500
+      },
+      {
+       "text": "rule",
+       "start": 500,
+       "end": 508
+      },
+      {
+       "text": "past",
+       "start": 517,
+       "end": 527
+      },
+      {
+       "text": "about",
+       "start": 527,
+       "end": 534
+      },
+      {
+       "text": "twenty",
+       "start": 534,
+       "end": 542
+      },
+      {
+       "text": "lines",
+       "start": 542,
+       "end": 557
+      },
+      {
+       "text": "the",
+       "start": 562,
+       "end": 565
+      },
+      {
+       "text": "answer",
+       "start": 565,
+       "end": 576
+      },
+      {
+       "text": "can",
+       "start": 577,
+       "end": 581
+      },
+      {
+       "text": "fall",
+       "start": 582,
+       "end": 592
+      },
+      {
+       "text": "outside",
+       "start": 592,
+       "end": 605
+      },
+      {
+       "text": "the",
+       "start": 605,
+       "end": 607
+      },
+      {
+       "text": "space",
+       "start": 607,
+       "end": 619
+      },
+      {
+       "text": "left",
+       "start": 619,
+       "end": 629
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "text": "And the zero depends on finding every sensitive value first: miss even one in a hundred, and some leak through.",
+     "start": 709,
+     "speechStart": 712,
+     "end": 893,
+     "words": [
+      {
+       "text": "And",
+       "start": 712,
+       "end": 717
+      },
+      {
+       "text": "the",
+       "start": 717,
+       "end": 719
+      },
+      {
+       "text": "zero",
+       "start": 720,
+       "end": 730
+      },
+      {
+       "text": "depends",
+       "start": 730,
+       "end": 742
+      },
+      {
+       "text": "on",
+       "start": 743,
+       "end": 747
+      },
+      {
+       "text": "finding",
+       "start": 747,
+       "end": 760
+      },
+      {
+       "text": "every",
+       "start": 761,
+       "end": 768
+      },
+      {
+       "text": "sensitive",
+       "start": 769,
+       "end": 783
+      },
+      {
+       "text": "value",
+       "start": 783,
+       "end": 796
+      },
+      {
+       "text": "first",
+       "start": 796,
+       "end": 811
+      },
+      {
+       "text": "miss",
+       "start": 822,
+       "end": 829
+      },
+      {
+       "text": "even",
+       "start": 829,
+       "end": 836
+      },
+      {
+       "text": "one",
+       "start": 837,
+       "end": 841
+      },
+      {
+       "text": "in",
+       "start": 841,
+       "end": 843
+      },
+      {
+       "text": "a",
+       "start": 844,
+       "end": 844
+      },
+      {
+       "text": "hundred",
+       "start": 845,
+       "end": 859
+      },
+      {
+       "text": "and",
+       "start": 867,
+       "end": 870
+      },
+      {
+       "text": "some",
+       "start": 871,
+       "end": 877
+      },
+      {
+       "text": "leak",
+       "start": 877,
+       "end": 883
+      },
+      {
+       "text": "through",
+       "start": 883,
+       "end": 893
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "text": "All of this was tested on built logs, one question at a time — not on real customer data.",
+     "start": 973,
+     "speechStart": 976,
+     "end": 1122,
+     "words": [
+      {
+       "text": "All",
+       "start": 976,
+       "end": 984
+      },
+      {
+       "text": "of",
+       "start": 984,
+       "end": 987
+      },
+      {
+       "text": "this",
+       "start": 987,
+       "end": 991
+      },
+      {
+       "text": "was",
+       "start": 992,
+       "end": 996
+      },
+      {
+       "text": "tested",
+       "start": 996,
+       "end": 1008
+      },
+      {
+       "text": "on",
+       "start": 1008,
+       "end": 1012
+      },
+      {
+       "text": "built",
+       "start": 1012,
+       "end": 1019
+      },
+      {
+       "text": "logs",
+       "start": 1020,
+       "end": 1033
+      },
+      {
+       "text": "one",
+       "start": 1039,
+       "end": 1044
+      },
+      {
+       "text": "question",
+       "start": 1044,
+       "end": 1057
+      },
+      {
+       "text": "at",
+       "start": 1057,
+       "end": 1059
+      },
+      {
+       "text": "a",
+       "start": 1060,
+       "end": 1061
+      },
+      {
+       "text": "time",
+       "start": 1062,
+       "end": 1073
+      },
+      {
+       "text": "not",
+       "start": 1083,
+       "end": 1087
+      },
+      {
+       "text": "on",
+       "start": 1087,
+       "end": 1091
+      },
+      {
+       "text": "real",
+       "start": 1092,
+       "end": 1099
+      },
+      {
+       "text": "customer",
+       "start": 1099,
+       "end": 1111
+      },
+      {
+       "text": "data",
+       "start": 1111,
+       "end": 1122
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "from": 7356,
+   "frames": 661,
+   "sentences": [
+    {
+     "i": 0,
+     "text": "The account name was the obstacle.",
+     "start": 30,
+     "speechStart": 33,
+     "end": 82,
+     "words": [
+      {
+       "text": "The",
+       "start": 33,
+       "end": 39
+      },
+      {
+       "text": "account",
+       "start": 39,
+       "end": 49
+      },
+      {
+       "text": "name",
+       "start": 50,
+       "end": 56
+      },
+      {
+       "text": "was",
+       "start": 57,
+       "end": 60
+      },
+      {
+       "text": "the",
+       "start": 61,
+       "end": 65
+      },
+      {
+       "text": "obstacle",
+       "start": 65,
+       "end": 82
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "text": "It was also the pointer to the answer.",
+     "start": 162,
+     "speechStart": 165,
+     "end": 218,
+     "words": [
+      {
+       "text": "It",
+       "start": 165,
+       "end": 170
+      },
+      {
+       "text": "was",
+       "start": 170,
+       "end": 175
+      },
+      {
+       "text": "also",
+       "start": 175,
+       "end": 183
+      },
+      {
+       "text": "the",
+       "start": 184,
+       "end": 186
+      },
+      {
+       "text": "pointer",
+       "start": 187,
+       "end": 198
+      },
+      {
+       "text": "to",
+       "start": 198,
+       "end": 200
+      },
+      {
+       "text": "the",
+       "start": 200,
+       "end": 203
+      },
+      {
+       "text": "answer",
+       "start": 203,
+       "end": 218
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "text": "Rename it, keep its record, and the question still works — without the name leaving.",
+     "start": 299,
+     "speechStart": 302,
+     "end": 431,
+     "words": [
+      {
+       "text": "Rename",
+       "start": 302,
+       "end": 316
+      },
+      {
+       "text": "it",
+       "start": 316,
+       "end": 320
+      },
+      {
+       "text": "keep",
+       "start": 326,
+       "end": 332
+      },
+      {
+       "text": "its",
+       "start": 332,
+       "end": 336
+      },
+      {
+       "text": "record",
+       "start": 336,
+       "end": 349
+      },
+      {
+       "text": "and",
+       "start": 356,
+       "end": 358
+      },
+      {
+       "text": "the",
+       "start": 359,
+       "end": 361
+      },
+      {
+       "text": "question",
+       "start": 361,
+       "end": 373
+      },
+      {
+       "text": "still",
+       "start": 373,
+       "end": 381
+      },
+      {
+       "text": "works",
+       "start": 382,
+       "end": 396
+      },
+      {
+       "text": "without",
+       "start": 401,
+       "end": 411
+      },
+      {
+       "text": "the",
+       "start": 411,
+       "end": 413
+      },
+      {
+       "text": "name",
+       "start": 414,
+       "end": 420
+      },
+      {
+       "text": "leaving",
+       "start": 421,
+       "end": 431
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

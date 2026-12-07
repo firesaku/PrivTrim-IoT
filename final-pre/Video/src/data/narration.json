@@ -1,0 +1,59 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "beats": [
+    { "id": "B1", "target_s": 25, "sentences": [
+      { "display_text": "Picture an engineer fixing a home network.", "tts_text": "Picture an engineer fixing a home network." },
+      { "display_text": "They paste a long device log into a chatbot and ask about one customer's account.", "tts_text": "They paste a long device log into a chatbot and ask about one customer's account." },
+      { "display_text": "That account number must not leave the company.", "tts_text": "That account number must not leave the company." },
+      { "display_text": "Yet it is the only way to say which device they mean.", "tts_text": "Yet it is the only way to say which device they mean." }
+    ]},
+    { "id": "B2", "target_s": 55, "sentences": [
+      { "display_text": "There are two standard fixes.", "tts_text": "There are two standard fixes." },
+      { "display_text": "Black out the account, and the question points at nothing.", "tts_text": "Black out the account, and the question points at nothing." },
+      { "display_text": "Or keep only the lines that look important, to make the log shorter.", "tts_text": "Or keep only the lines that look important, to make the log shorter." },
+      { "display_text": "But the line holding the answer looks ordinary, so it is thrown away.", "tts_text": "But the line holding the answer looks ordinary, so it is thrown away." },
+      { "display_text": "Each fix throws away a different half of the same thing.", "tts_text": "Each fix throws away a different half of the same thing." },
+      { "display_text": "And nothing warns you: every method still prints an answer.", "tts_text": "And nothing warns you: every method still prints an answer." }
+    ]},
+    { "id": "B3", "target_s": 55, "sentences": [
+      { "display_text": "In these logs, each account has its own record, and the answer sits inside it — usually several lines below the account itself.", "tts_text": "In these logs, each account has its own record, and the answer sits inside it — usually several lines below the account itself." },
+      { "display_text": "A shortening rule that does not know this keeps the answer record in 47.5 percent of cases.", "tts_text": "A shortening rule that does not know this keeps the answer record in forty-seven point five percent of cases." },
+      { "display_text": "Protecting just the line with the account helps only a little.", "tts_text": "Protecting just the line with the account helps only a little." },
+      { "display_text": "Protecting the whole record keeps the answer every time.", "tts_text": "Protecting the whole record keeps the answer every time." }
+    ]},
+    { "id": "B4", "target_s": 40, "sentences": [
+      { "display_text": "The rule asks two questions about each piece of the log: is it sensitive, and does the question need it?", "tts_text": "The rule asks two questions about each piece of the log: is it sensitive, and does the question need it?" },
+      { "display_text": "Sensitive and needed: rename it.", "tts_text": "Sensitive and needed: rename it." },
+      { "display_text": "Sensitive and not needed: delete it.", "tts_text": "Sensitive and not needed: delete it." },
+      { "display_text": "Needed and harmless: keep it.", "tts_text": "Needed and harmless: keep it." },
+      { "display_text": "Anything else fills the space that is left.", "tts_text": "Anything else fills the space that is left." },
+      { "display_text": "It needs no training and no extra model.", "tts_text": "It needs no training and no extra model." }
+    ]},
+    { "id": "B5", "target_s": 40, "sentences": [
+      { "display_text": "The question is renamed with the same map, so both still name the same account.", "tts_text": "The question is renamed with the same map, so both still name the same account." },
+      { "display_text": "And the new names are handed out with a secret key.", "tts_text": "And the new names are handed out with a secret key." },
+      { "display_text": "Without it, an attacker who sorts the names recovers every one.", "tts_text": "Without it, an attacker who sorts the names recovers every one." },
+      { "display_text": "With it, they recover 19.1 percent — about the same as guessing one in five.", "tts_text": "With it, they recover nineteen point one percent — about the same as guessing one in five." }
+    ]},
+    { "id": "B6", "target_s": 75, "sentences": [
+      { "display_text": "We ran 2,728 test cases with the log cut to half its length.", "tts_text": "We ran two thousand, seven hundred and twenty-eight test cases with the log cut to half its length." },
+      { "display_text": "Our answers are as good as those from the strongest published compressor — the gap is within the noise.", "tts_text": "Our answers are as good as those from the strongest published compressor — the gap is within the noise." },
+      { "display_text": "But that compressor keeps the hidden account in 98.1 percent of cases.", "tts_text": "But that compressor keeps the hidden account in ninety-eight point one percent of cases." },
+      { "display_text": "Ours keeps it in none.", "tts_text": "Ours keeps it in none." },
+      { "display_text": "Hiding the account does cost accuracy compared with sending it openly; almost all of that cost comes from the hiding, very little from the shortening.", "tts_text": "Hiding the account does cost accuracy compared with sending it openly; almost all of that cost comes from the hiding, very little from the shortening." },
+      { "display_text": "And the zero was tested directly: asked to find the hidden accounts, a model recovers 36.4 percent from the original log, and none from ours.", "tts_text": "And the zero was tested directly: asked to find the hidden accounts, a model recovers thirty-six point four percent from the original log, and none from ours." }
+    ]},
+    { "id": "B7", "target_s": 50, "sentences": [
+      { "display_text": "Renaming instead of deleting matters only when the question points at the hidden account.", "tts_text": "Renaming instead of deleting matters only when the question points at the hidden account." },
+      { "display_text": "When it points at an ordinary record number, or at nothing, renaming changes nothing.", "tts_text": "When it points at an ordinary record number, or at nothing, renaming changes nothing." },
+      { "display_text": "Large records strain the rule: past about twenty lines, the answer can fall outside the space left.", "tts_text": "Large records strain the rule: past about twenty lines, the answer can fall outside the space left." },
+      { "display_text": "And the zero depends on finding every sensitive value first: miss even one in a hundred, and some leak through.", "tts_text": "And the zero depends on finding every sensitive value first: miss even one in a hundred, and some leak through." },
+      { "display_text": "All of this was tested on built logs, one question at a time — not on real customer data.", "tts_text": "All of this was tested on built logs, one question at a time — not on real customer data." }
+    ]},
+    { "id": "B8", "target_s": 20, "sentences": [
+      { "display_text": "The account name was the obstacle.", "tts_text": "The account name was the obstacle." },
+      { "display_text": "It was also the pointer to the answer.", "tts_text": "It was also the pointer to the answer." },
+      { "display_text": "Rename it, keep its record, and the question still works — without the name leaving.", "tts_text": "Rename it, keep its record, and the question still works — without the name leaving." }
+    ]}
+  ]
+}

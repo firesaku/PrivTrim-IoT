@@ -1,0 +1,6 @@
+# regenerable / large build artefacts
+node_modules/
+Video/build/
+Video/public/audio/*.wav
+Video/out/review.mp4
+__pycache__/
