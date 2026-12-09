@@ -71,7 +71,7 @@ survive. The headline event-link comparison (`quad4` vs `alias_budget_link`, +0.
 
 | Condition | Evidence | Status |
 | --- | --- | --- |
-| Running system on GitHub, with access for the instructor | repository `firesaku/PrivTrim-IoT` | ⏳ a student must add the instructor as a collaborator (Settings → Collaborators) |
+| Running system on GitHub, with access for the instructor | repository `firesaku/PrivTrim-IoT` is public | ✅ the instructor confirmed that no collaborator invitation is needed (2026-12-09) |
 | Full development and commit history | 158 commits; iterations kept (`e2e*.py`, `e2e_longctx_r*.py`, `archive/manuscript-v0/`, `results/logs/` with failures) | ✅ |
 | All AI tools, model versions, techniques, prompts, conversations, outputs | `docs/ai-use.md` (tools, models, sessions); the redacted export script `src/tools/export_ai_logs.py` | ⏳ a student must run the export, review it and commit `ai-logs/` |
 | Generated code and your revisions | git history; `docs/ai-use.md` §3 | ✅ |
@@ -80,4 +80,24 @@ survive. The headline event-link comparison (`quad4` vs `alias_budget_link`, +0.
 | Data, results | `data/` (MANIFEST verified 20/20), `results/` | ✅ |
 | Setup, run and reproduction instructions | `README.md`, `docs/reproduction.md`, `docs/evaluation.md`, `AGENTS.md` | ✅ |
 | Exclude credentials and secrets | `.gitignore`; `AGENTS.md` rules; the export script redacts secrets | ✅ check `git diff --cached` before each push |
-| Course repository minimum: `docs/research-contract.md`, `docs/threat-model.md`, `AGENTS.md` | added 2026-11-29 | ✅ (attach the signed contract PDF) |
+| Course repository minimum: `docs/research-contract.md`, `docs/threat-model.md`, `AGENTS.md` | added 2026-11-29; threat model expanded 2026-12-09 (assets, trust assumptions, six adversaries, evidence, residual risks, safety) | ✅ (attach the signed contract PDF) |
+
+## Final submission (announcement of 2026-12-09, due Fri 11 December 2026, 11:59 PM UAE)
+
+Both members upload the same files. Two-member team; the instructor confirmed that a report may be
+submitted, in IEEE S&P format.
+
+| Item | Where | Status |
+| --- | --- | --- |
+| Presentation 3 slides as PDF, `COSC723_P3_PrivTrim-IoT_<LastNames>.pdf` (+ optional PPTX, demo link or run note) | `final-pre/PPT/DARK_PrivTrim_talk.pptx`; demo: `final-pre/Video/out/master.mp4`, `final-pre/Dashboard/index.html` | ⏳ export to PDF in PowerPoint; threat-model slide added (slide 8) |
+| Slides cover research question, threat model, system design, evaluation against baselines, results, limitations | slides 5–7 and 9, 8, 10–14, 17, 15–19, 20–23 (numbering after the threat-model slide was inserted) | ✅ |
+| ZIP `COSC723_Final_PrivTrim-IoT_<LastNames>.zip` | — | ⏳ build after the final commit |
+| ① `project.bundle` (`git bundle create project.bundle --all`) | — | ⏳ after the final commit (about 155 MB) |
+| ② `submission.txt`: names and IDs, repository URL, `git rev-parse HEAD`, instructor access | draft kept outside the repository (it records the final hash): `../submission/submission.txt` | ⏳ student IDs and final hash |
+| ③ approved research contract (PDF) | `docs/research-contract.pdf` | ⏳ a student adds the signed PDF |
+| ④ AI-use record | `docs/ai-use.md`, `ai-logs/` | ⏳ export, review, commit; Yukun's sessions too |
+| ⑤ slides PDF (same file as above) | — | ⏳ |
+| ⑥ report, IEEE S&P format, PDF + LaTeX source | `paper/` (currently IEEEtran conference, 27 pages of body) | ⏳ reformat and shorten |
+| No secrets in the repository or its history | full-history scan 2026-12-09: no API keys, tokens, private keys or secret files | ✅ re-check before bundling |
+| Large files | largest blobs: PPTX 23 MB, video 21 MB, `data/longctx_max.jsonl.gz` 14 MB | ✅ keep, unless the ZIP exceeds the Blackboard limit |
+

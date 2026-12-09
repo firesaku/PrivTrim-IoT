@@ -381,6 +381,10 @@ stat(s, sx + 2.75, 3.85, 2.5, "100%", "answers co-located with the queried accou
 text(s, sx, 5.65, 5.3, 0.9, "Constructed example in the benchmark's format; the identifier the question needs is the one that must not leave.", size=13, color=GREY)
 source(s, "Source: Wen & Zeng, Table tab_dataset (overall row).")
 
+# threat model (shared with patch_threat_slide.py)
+import threat_slide
+threat_slide.draw(title_only(threat_slide.TITLE, threat_slide.NOTES))
+
 # both fixes fail
 s = title_only("Both fixes fail, for opposite reasons", (
     "[3:55–5:20] Masking: delete or black out the account. Nothing leaks, but the question now points at nothing. "
@@ -596,9 +600,9 @@ source(s, "All photographs from Wikimedia Commons under the licences listed; cro
 
 # ------------------------------------------------------------------ talk timing: rewrite the [mm:ss–mm:ss] prefix of every note
 import re as _re
-# seconds per slide, in deck order (after the template's five sample slides): ~20 min in total
+# seconds per slide, in deck order (after the template's five sample slides): ~21 min in total
 DUR = [35, 50, 50, 30,            # cover, background ×2, roadmap
-       10, 65, 50, 80,            # Part 1: divider, video 1, setting, both fixes fail
+       10, 65, 50, 60, 80,        # Part 1: divider, video 1, setting, threat model, both fixes fail
        10, 70, 65, 75, 65,        # Part 2: divider, video 2, record, rule, keyed map
        10, 85, 75, 75, 60,        # Part 3: divider, video 3, scatter, cost, split
        10, 70, 65, 55,            # Part 4: divider, video 4, rename, not tested

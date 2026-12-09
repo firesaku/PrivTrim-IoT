@@ -1,0 +1,82 @@
+{
+ "main112": {
+  "cases": 112,
+  "values_per_type": {
+   "3": 69,
+   "4": 135,
+   "5": 129,
+   "6": 3
+  },
+  "chance_per_alias": 0.23829787234042554,
+  "a2": {
+   "no key": [
+    1410,
+    1410
+   ],
+   "secret key": [
+    293,
+    1410
+   ],
+   "published key, known to the attacker": [
+    1410,
+    1410
+   ]
+  },
+  "a3": {
+   "prompts": 40,
+   "skipped": {},
+   "accounts": 31,
+   "answer_in_fingerprint": 32,
+   "accounts_with_one_answer": 31,
+   "accounts_seen_more_than_once": 6,
+   "max_prompts_per_account": 3,
+   "true_pairs": 12,
+   "linked_pairs": 12,
+   "correct_links": 12,
+   "precision": 1.0,
+   "recall": 1.0,
+   "mean_fields": 36.9
+  }
+ },
+ "ext2728": {
+  "cases": 2728,
+  "values_per_type": {
+   "3": 1809,
+   "4": 2397,
+   "5": 3966,
+   "6": 12
+  },
+  "chance_per_alias": 0.2343843972849901,
+  "a2": {
+   "no key": [
+    34917,
+    34917
+   ],
+   "secret key": [
+    7436,
+    34917
+   ],
+   "published key, known to the attacker": [
+    34917,
+    34917
+   ]
+  },
+  "a3": {
+   "prompts": 1482,
+   "skipped": {
+    "toolmem_raw": 18
+   },
+   "accounts": 337,
+   "answer_in_fingerprint": 1200,
+   "accounts_with_one_answer": 337,
+   "accounts_seen_more_than_once": 236,
+   "max_prompts_per_account": 123,
+   "true_pairs": 23080,
+   "linked_pairs": 23080,
+   "correct_links": 23080,
+   "precision": 1.0,
+   "recall": 1.0,
+   "mean_fields": 35.422402159244264
+  }
+ }
+}

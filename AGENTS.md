@@ -39,6 +39,7 @@ python -m unittest discover -s tests -v          # predicate and router tests
 python src/analysis_quad4/reproduce.py           # re-derive every reported number -> all PASS
 python src/analysis_quad4/validate_fallback.py   # routing / budget / leakage, model-free
 python src/analysis_quad4/leak_report.py         # removal / output leak / accuracy, separately
+python src/analysis_quad4/threat_model_checks.py # rank attacker (A2) and cross-prompt linkage (A3)
 ```
 
 ## Forbidden actions

@@ -44,7 +44,10 @@ anchor line (`alias_budget_link`) and than redundancy-only compression (`alias_b
 
 ## Threat model
 
-See [`threat-model.md`](threat-model.md).
+The adversary is a passive observer of the prompt (the LLM provider, its logs and caches). A rank
+attacker who knows the value set is also measured; cross-prompt linking, attribute inference and
+holders of the alias map are out of scope. Assets, trust assumptions, the leak definition, the
+evidence and the residual risks are in [`threat-model.md`](threat-model.md).
 
 ## Baselines, controls and ablations
 
@@ -83,6 +86,17 @@ Mistral-7B-Instruct-v0.3.
 In scope: single-turn questions naming one entity over IoT log excerpts, with synthetic canary
 values. Out of scope: real personal data, multi-turn histories, attribute inference, adversaries
 holding the alias map, encrypted inference, training.
+
+## Safety, ethics, data and cost
+
+* Data: public corpora with injected synthetic canaries only; no real personal data, home devices
+  or accounts ([`threat-model.md`](threat-model.md) §9, `AGENTS.md`).
+* Attacks run only against prompts we built; no deployed system is targeted, so nothing needs
+  disclosure.
+* Cost: one GPU at a time, on a local card or the university HPC ([`compute.md`](compute.md)); the
+  experiment code under `src/` calls no paid model API.
+* AI assistance is disclosed in [`ai-use.md`](ai-use.md); the assistants are never reader, judge or
+  ground truth.
 
 ## Freeze
 
