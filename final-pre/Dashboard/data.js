@@ -245,6 +245,7 @@ const SECTIONS = [
   { id: "recall",   title: "Detection limit",        min: 1.25, group: "Scope" },
   { id: "limits",   title: "Other limits",            min: 1.0,  group: "Scope" },
   { id: "wrap",     title: "Take-aways",              min: 1.0,  group: "" },
+  { id: "play",     title: "Play the three roles",    min: 0,    group: "Bonus · play" },
 ];
 
 // Speaker notes: short, plain sentences that are easy to read aloud (about 2,300 words in total).
@@ -440,5 +441,12 @@ const NOTES = {
     "The account was the obstacle. But it was also the pointer to the answer.",
     "The paper, the video and the demo are linked on this page.",
     "Thank you. We are happy to take your questions.",
+  ],
+  play: [
+    "Bonus page, for after the talk or for anyone reading the dashboard alone.",
+    "Level one: you are the rule. Sort twelve pieces of the log into rename, delete, keep or fill, against the clock.",
+    "Then the prompt is sent, and you see if the secret stayed in, the question still points to the record, the answer survived, and it fits the budget.",
+    "Level two: you are the attacker. Match aliases to real accounts. Without a key, sorting wins every time. With a key, you are back to guessing, about one in five.",
+    "Level three: you are the detector. Click every secret before its log line reaches the chatbot. Each one you miss is a leak, and the answer score would not warn you.",
   ],
 };

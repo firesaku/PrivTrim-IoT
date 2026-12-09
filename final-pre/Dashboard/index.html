@@ -39,6 +39,7 @@
   </div>
   <div class="progress" aria-hidden="true"><i id="pageBar"></i></div>
   <div class="tools">
+    <button class="icon-btn play-btn" id="btnPlay" title="Play the three roles">🎮 Play</button>
     <span class="pg" id="pgNum">1 / 20</span>
     <button class="icon-btn" id="btnNotes" aria-pressed="false" title="Speaker notes (N)">Notes</button>
     <button class="icon-btn" id="btnTheme" aria-pressed="false" title="Dark mode (D)">◐</button>
@@ -76,7 +77,7 @@
       <div class="hk"><div class="v blue" data-from="47.5" data-to="100" data-fmt="pct0">100%</div><div class="k">answer record kept</div><div class="s">ranking only: 47.5%</div></div>
       <div class="hk"><div class="v" data-from="0" data-to="2728" data-fmt="int">2,728</div><div class="k">test cases</div><div class="s">6 IoT log sources</div></div>
     </div>
-    <button class="icon-btn big" id="startTalk">▶ Start the talk</button>
+    <div class="cover-btns"><button class="icon-btn big" id="startTalk">▶ Start the talk</button><button class="icon-btn big ghost" id="startPlay">🎮 Learn by playing</button></div>
   </div>
 </section>
 
@@ -416,6 +417,73 @@
   </div>
 </section>
 
+<!-- 21 · PLAY -->
+<section class="page" id="play">
+  <div class="page-head"><div><div class="kick">Bonus · play</div><h2>Your turn: play the three roles</h2></div>
+    <div class="act"><div class="xp" id="xp"></div></div></div>
+  <div class="lvls" id="lvls" role="tablist" aria-label="Game levels">
+    <button class="lvl" role="tab" data-g="rule" aria-selected="true"><span class="lv-n">1</span><span class="lv-t"><b>Be the rule</b><span>Sort 12 log pieces before the prompt is sent</span></span><span class="lv-b" data-b="rule"></span></button>
+    <button class="lvl" role="tab" data-g="crack" aria-selected="false"><span class="lv-n">2</span><span class="lv-t"><b>Be the attacker</b><span>Undo the aliases — with and without a key</span></span><span class="lv-b" data-b="crack"></span></button>
+    <button class="lvl" role="tab" data-g="catch" aria-selected="false"><span class="lv-n">3</span><span class="lv-t"><b>Be the detector</b><span>Catch every secret before it reaches the chatbot</span></span><span class="lv-b" data-b="catch"></span></button>
+  </div>
+
+  <!-- level 1 -->
+  <div class="game" id="gRule">
+    <div class="grid">
+      <div class="card s7 g-main">
+        <div class="g-hud"><span>Piece <b id="r1n">0 / 12</b></span><span>Score <b id="r1s">0</b></span><span>Streak <b id="r1c">×0</b></span><span class="g-sp"></span><button class="icon-btn accent" id="r1go">▶ Start</button></div>
+        <div class="qbox r1q">Which device is the primary for account <span class="v secret" id="r1qa"></span>?</div>
+        <div class="r1card" id="r1card"></div>
+        <div class="r1clock"><i id="r1clock"></i></div>
+        <div class="r1mx" id="r1mx">
+          <div></div><div class="hd">Needed by the question</div><div class="hd">Not needed</div>
+          <div class="hd row">Sensitive</div>
+          <button class="r1b c-rename" data-op="rename"><kbd>1</kbd><span class="tag c-rename">R</span>Rename</button>
+          <button class="r1b c-delete" data-op="delete"><kbd>2</kbd><span class="tag c-delete">D</span>Delete</button>
+          <div class="hd row">Harmless</div>
+          <button class="r1b c-keep" data-op="keep"><kbd>3</kbd><span class="tag c-keep">K</span>Keep</button>
+          <button class="r1b c-fill" data-op="fill"><kbd>4</kbd><span class="tag c-fill">F</span>Fill if space</button>
+        </div>
+        <div class="r1fb" id="r1fb" aria-live="polite"></div>
+      </div>
+      <div class="card s5">
+        <div class="card-h"><h3>The prompt you are building</h3><span class="leakc" id="r1leak"></span></div>
+        <div class="log r1log" id="r1log"></div>
+        <div id="r1end"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 2 -->
+  <div class="game" id="gCrack" hidden>
+    <div class="grid">
+      <div class="card s8">
+        <div class="g-hud"><div class="seg" id="c2seg"><button data-k="0" aria-pressed="true">Round A · no key</button><button data-k="1" aria-pressed="false">Round B · secret key</button></div><span class="g-sp"></span>
+          <button class="icon-btn" id="c2sort" title="Pair each alias with the account at the same sorted position">🔧 Sorting attack</button><button class="icon-btn accent" id="c2lock">🔒 Lock in</button></div>
+        <div class="c2board" id="c2board"></div>
+        <div class="r1fb" id="c2fb" aria-live="polite"></div>
+      </div>
+      <div class="card s4">
+        <div class="card-h"><h3>Your mission</h3></div>
+        <div class="c2brief" id="c2brief"></div>
+        <div class="c2res" id="c2res"></div>
+        <button class="icon-btn" id="c2run" style="width:100%;margin-top:10px">▶ Run the sorting attack on 1,000 keys</button>
+        <div id="c2sim"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 3 -->
+  <div class="game" id="gCatch" hidden>
+    <div class="card">
+      <div class="g-hud"><span>Time <b id="c3t">45</b>s</span><span>Caught <b id="c3c">0</b></span><span>False alarms <b id="c3f">0</b></span><span class="vm">Leaked <b id="c3l">0</b></span><span class="g-sp"></span>
+        <span class="muted" style="font-size:12.5px">Click account numbers and names. Leave everything else.</span><button class="icon-btn accent" id="c3go">▶ Start</button></div>
+      <div class="belt" id="belt"><div class="belt-wall"><span>☁ Chatbot<br><small>outside</small></span></div><div class="belt-in">🏢 Inside the company</div><div class="belt-over" id="c3over"></div></div>
+      <div class="r1fb" id="c3fb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <aside class="notes" id="notes" aria-label="Speaker notes"><h5 id="notesH">Speaker notes</h5><ol id="notesList"></ol></aside>
@@ -426,5 +494,6 @@
 <script src="data.js"></script>
 <script src="credits.js"></script>
 <script src="app.js"></script>
+<script src="play.js"></script>
 </body>
 </html>
