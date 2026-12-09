@@ -4,6 +4,7 @@ One block per dashboard page. Each line is one short breath; read it as written.
 The same lines are in the dashboard under **Notes** (press N).
 
 Total: about 2255 words. At a calm 100–110 words per minute that is 21–23 minutes of speaking; the rest is for clicking the demos and pausing on the charts.
+The three games are part of the talk: press G on pages 7, 9 and 18 to open them, and Esc to go back to the slide. Each takes about 1 minute.
 
 ## 1. Title  ·  0:00–0:45
 
@@ -88,6 +89,15 @@ Total: about 2255 words. At a calm 100–110 words per minute that is 21–23 mi
 - Everything else fills the space that is left, until we reach the budget.
 - The rule needs no training and no extra model. It runs before the prompt is sent.
 - *(Optional: press V for the 1-minute clip, only if you are ahead of time.)*
+- Now press G, and let us play the rule together.
+
+> **Live · Be the rule** (G opens, Esc returns to the slide; no clock)
+> - Let us try the rule together. I play the rule, and you tell me what to do.
+> - I press Start. A piece of the log appears. Two questions: is it sensitive? Does the question need it?
+> - Call it out: rename, delete, keep, or fill. I press 1, 2, 3 or 4.
+> - If someone says delete for the account: no leak, but the question points nowhere. That is why we rename.
+> - After four or five pieces, I press "Let the rule finish" to save time.
+> - Now the four checks. The secret stays in. The question still points. The answer is kept. The prompt fits the budget.
 
 ## 8. Whole record  ·  9:15–10:30  ·  Method
 
@@ -109,6 +119,13 @@ Total: about 2255 words. At a calm 100–110 words per minute that is 21–23 mi
 - Let me run 1,000 keys. The attacker now gets about 20 percent right.
 - That is the same as a random guess, one in five.
 - On the real benchmark, we measured 19.1 percent.
+- Now press G. Your turn to be the attacker.
+
+> **Live · Be the attacker**
+> - Now you are the attacker. You know the list of customers, and you caught one alias with its real account.
+> - Round A, no key. I press the sorting attack. Every line is straight: 100 percent.
+> - Now I switch to the secret key and try the same attack. We get about one in five, the same as guessing.
+> - I press "Run 1,000 keys". It settles near 20 percent. On the benchmark we measured 19.1 percent.
 
 ## 10. How we test  ·  11:45–13:15  ·  Evidence
 
@@ -200,6 +217,13 @@ Total: about 2255 words. At a calm 100–110 words per minute that is 21–23 mi
 - If it misses one in twenty, 36 cases leak. One in ten, 58 cases leak.
 - And the answer quality barely changes, from 0.49 to 0.51. So you would not notice it from the score.
 - The message: in a real system, the detector must be very good.
+- Now press G. Can I have a volunteer to be the detector?
+
+> **Live · Be the detector** (25-second run)
+> - Can I have a volunteer? Or call out the secrets, and I will click.
+> - Click every account number and every name before its line reaches the chatbot. Record IDs and devices are not secret.
+> - The miss rate turns into cases that leak. Missing even a few secrets leaks many cases.
+> - And the answer score does not change. That is why the detector must be very good.
 
 ## 19. Other limits  ·  23:00–24:00  ·  Scope
 

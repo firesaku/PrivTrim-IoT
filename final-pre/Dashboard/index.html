@@ -39,7 +39,6 @@
   </div>
   <div class="progress" aria-hidden="true"><i id="pageBar"></i></div>
   <div class="tools">
-    <button class="icon-btn play-btn" id="btnPlay" title="Play the three roles">🎮 Play</button>
     <span class="pg" id="pgNum">1 / 20</span>
     <button class="icon-btn" id="btnNotes" aria-pressed="false" title="Speaker notes (N)">Notes</button>
     <button class="icon-btn" id="btnTheme" aria-pressed="false" title="Dark mode (D)">◐</button>
@@ -49,16 +48,7 @@
 
 <nav class="rail" aria-label="Talk sections">
   <div id="navList"></div>
-  <div class="timer" aria-live="off">
-    <div class="row"><span class="clock" id="clock">00:00</span><span class="of">of 25:00</span></div>
-    <div class="bar"><i id="clockBar"></i><b id="clockPlan"></b></div>
-    <div class="pace" id="pace">Press <kbd>T</kbd> to start</div>
-    <div class="btns">
-      <button class="icon-btn" id="btnTimer">▶ Start</button>
-      <button class="icon-btn" id="btnReset" title="Reset timer">↺</button>
-    </div>
-  </div>
-  <div class="keys"><kbd>←</kbd><kbd>→</kbd> page · <kbd>T</kbd> timer · <kbd>N</kbd> notes<br><kbd>V</kbd> video · <kbd>D</kbd> dark · <kbd>F</kbd> full screen</div>
+  <div class="keys"><kbd>←</kbd><kbd>→</kbd> page · <kbd>N</kbd> notes<br><kbd>G</kbd> play the game on this page<br><kbd>V</kbd> video · <kbd>D</kbd> dark · <kbd>F</kbd> full screen</div>
 </nav>
 
 <main id="main">
@@ -77,7 +67,7 @@
       <div class="hk"><div class="v blue" data-from="47.5" data-to="100" data-fmt="pct0">100%</div><div class="k">answer record kept</div><div class="s">ranking only: 47.5%</div></div>
       <div class="hk"><div class="v" data-from="0" data-to="2728" data-fmt="int">2,728</div><div class="k">test cases</div><div class="s">6 IoT log sources</div></div>
     </div>
-    <div class="cover-btns"><button class="icon-btn big" id="startTalk">▶ Start the talk</button><button class="icon-btn big ghost" id="startPlay">🎮 Learn by playing</button></div>
+    <div class="cover-btns"><button class="icon-btn big" id="startTalk">▶ Start the talk</button></div>
   </div>
 </section>
 
@@ -161,7 +151,7 @@
 <!-- 7 · RULE -->
 <section class="page" id="rule">
   <div class="page-head"><div><div class="kick">Method</div><h2>Two questions per piece of the log</h2></div>
-    <div class="act"><button class="icon-btn accent" id="rulePlay">▶ Play</button><button class="icon-btn clip-btn" data-clip="clip2_method">▶ Video · 1 min</button></div></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="rule" title="Play this step live with the room (G)">🎮 Try it live</button><button class="icon-btn accent" id="rulePlay">▶ Play</button><button class="icon-btn clip-btn" data-clip="clip2_method">▶ Video · 1 min</button></div></div>
   <div class="card">
     <div class="rule">
       <div class="mx" id="matrix">
@@ -215,6 +205,7 @@
       <div class="seg" id="rankSeg"><button data-k="0" aria-pressed="true">No key</button><button data-k="1" aria-pressed="false">Secret key</button></div>
       <button class="icon-btn" id="rankNew">↻ New key</button>
       <button class="icon-btn accent" id="rankRun">▶ Run 1,000 keys</button>
+      <button class="icon-btn live-btn" data-live="crack" title="Play this step live with the room (G)">🎮 Try it live</button>
     </div></div>
   <div class="grid">
     <div class="card s8"><div class="chart" data-chart="bipartite" style="height:430px"></div></div>
@@ -360,7 +351,8 @@
 
 <!-- 18 · RECALL -->
 <section class="page" id="recall">
-  <div class="page-head"><div><div class="kick">Scope</div><h2>Zero leak needs perfect detection</h2></div></div>
+  <div class="page-head"><div><div class="kick">Scope</div><h2>Zero leak needs perfect detection</h2></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="catch" title="Play this step live with the room (G)">🎮 Try it live</button></div></div>
   <div class="grid">
     <div class="card s8" data-table="recall">
       <div class="slider-row">
@@ -418,7 +410,8 @@
 </section>
 
 <!-- 21 · PLAY -->
-<section class="page" id="play">
+<!-- game home: not a page; each game moves into its talk page when opened -->
+<div id="play" hidden>
   <div class="page-head"><div><div class="kick">Bonus · play</div><h2>Your turn: play the three roles</h2></div>
     <div class="act"><div class="xp" id="xp"></div></div></div>
   <div class="lvls" id="lvls" role="tablist" aria-label="Game levels">
@@ -431,7 +424,7 @@
   <div class="game" id="gRule">
     <div class="grid">
       <div class="card s7 g-main">
-        <div class="g-hud"><span>Piece <b id="r1n">0 / 12</b></span><span>Score <b id="r1s">0</b></span><span>Streak <b id="r1c">×0</b></span><span class="g-sp"></span><button class="icon-btn accent" id="r1go">▶ Start</button></div>
+        <div class="g-hud"><span>Piece <b id="r1n">0 / 12</b></span><span>Score <b id="r1s">0</b></span><span>Streak <b id="r1c">×0</b></span><span class="g-sp"></span><button class="icon-btn" id="r1auto" hidden>⏩ Let the rule finish</button><button class="icon-btn accent" id="r1go">▶ Start</button></div>
         <div class="qbox r1q">Which device is the primary for account <span class="v secret" id="r1qa"></span>?</div>
         <div class="r1card" id="r1card"></div>
         <div class="r1clock"><i id="r1clock"></i></div>
@@ -482,7 +475,7 @@
       <div class="r1fb" id="c3fb" aria-live="polite"></div>
     </div>
   </div>
-</section>
+</div>
 
 </main>
 

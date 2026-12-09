@@ -245,8 +245,34 @@ const SECTIONS = [
   { id: "recall",   title: "Detection limit",        min: 1.25, group: "Scope" },
   { id: "limits",   title: "Other limits",            min: 1.0,  group: "Scope" },
   { id: "wrap",     title: "Take-aways",              min: 1.0,  group: "" },
-  { id: "play",     title: "Play the three roles",    min: 0,    group: "Bonus · play" },
 ];
+
+// Speaker notes while a game is open inside its talk page (G opens it, Esc returns to the slide).
+const LIVE_NOTES = {
+  rule: [
+    "Let us try the rule together. I play the rule, and you tell me what to do.",
+    "I press Start. A piece of the log appears. Two questions: is it sensitive? Does the question need it?",
+    "Call it out: rename, delete, keep, or fill. I press 1, 2, 3 or 4. There is no clock in live mode.",
+    "If someone says delete for the account: see the result. No leak, but the question points nowhere. That is why we rename.",
+    "After four or five pieces, I press 'Let the rule finish' to save time.",
+    "Now the four checks. The secret stays in. The question still points. The answer is kept. The prompt fits the budget.",
+  ],
+  crack: [
+    "Now you are the attacker. You know the list of customers, and you caught one alias with its real account.",
+    "Round A, no key. I press the sorting attack. Every line is straight. All accounts are recovered: 100 percent.",
+    "Now I switch to the secret key and try the same attack.",
+    "The clue does not help any more. We get about one in five right, the same as guessing.",
+    "I press 'Run 1,000 keys'. It settles near 20 percent. On the real benchmark we measured 19.1 percent.",
+  ],
+  catch: [
+    "Now you are the detector. Can I have a volunteer? Or call out the secrets, and I will click.",
+    "Log lines move to the chatbot on the right. Click every account number and every name before it crosses the wall.",
+    "Record IDs, devices and readings are not secret. Clicking them is a false alarm.",
+    "Live mode is 25 seconds.",
+    "Here is the result. The miss rate turns into cases that leak. Missing even a few secrets leaks many cases.",
+    "And the answer score does not change. That is why the detector must be very good.",
+  ],
+};
 
 // Speaker notes: short, plain sentences that are easy to read aloud (about 2,300 words in total).
 const NOTES = {
@@ -324,6 +350,7 @@ const NOTES = {
     "Needed and harmless: keep it. That is the whole record of the account, where the answer is.",
     "Everything else fills the space that is left, until we reach the budget.",
     "The rule needs no training and no extra model. It runs before the prompt is sent.",
+    "Now press G, and let us play the rule together.",
   ],
   record: [
     "Why do we keep the whole record, and not just one line?",
@@ -343,6 +370,7 @@ const NOTES = {
     "Let me run 1,000 keys. The attacker now gets about 20 percent right.",
     "That is the same as a random guess, one in five.",
     "On the real benchmark, we measured 19.1 percent.",
+    "Now press G. Your turn to be the attacker.",
   ],
   setup: [
     "Now let us look at the experiments. Here is how one test works. You can click each box.",
@@ -423,6 +451,7 @@ const NOTES = {
     "If it misses one in twenty, 36 cases leak. One in ten, 58 cases leak.",
     "And the answer quality barely changes, from 0.49 to 0.51. So you would not notice it from the score.",
     "The message: in a real system, the detector must be very good.",
+    "Now press G. Can I have a volunteer to be the detector?",
   ],
   limits: [
     "The second limit is large records.",
@@ -443,7 +472,7 @@ const NOTES = {
     "Thank you. We are happy to take your questions.",
   ],
   play: [
-    "Bonus page, for after the talk or for anyone reading the dashboard alone.",
+    "Bonus page, for after the talk or for anyone reading the dashboard alone. During the talk, press G on slides 7, 9 and 18 to play the same games live.",
     "Level one: you are the rule. Sort twelve pieces of the log into rename, delete, keep or fill, against the clock.",
     "Then the prompt is sent, and you see if the secret stayed in, the question still points to the record, the answer survived, and it fits the budget.",
     "Level two: you are the attacker. Match aliases to real accounts. Without a key, sorting wins every time. With a key, you are back to guessing, about one in five.",

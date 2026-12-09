@@ -5,7 +5,8 @@
    Loaded after app.js and reuses its helpers ($, $$, esc, clamp, go, ON_ENTER, ACC, OWN, RANK_ACC, recallFit). */
 (() => {
   const PG = $("#play");
-  const onPage = () => PG.classList.contains("on") && !document.hidden;
+  let live = null; // { g, page, anchor, box } while a game is embedded in a talk page
+  const onPage = () => !document.hidden && (PG.classList.contains("on") || !!live);
   const rnd = (n) => Math.floor(Math.random() * n);
   const pick = (a) => a[rnd(a.length)];
 
@@ -138,9 +139,10 @@
     $("#r1c").textContent = `×${r1.streak}`;
     $("#r1c").parentElement.classList.toggle("hot", r1.streak >= 3);
     $$(".r1b").forEach((b) => (b.disabled = !r1.on));
+    $("#r1auto").hidden = !r1.on;
     if (!r1.on) {
       $("#r1card").innerHTML = r1.done ? `<div class="r1idle"><b>Prompt sent.</b> See the result on the right →</div>`
-        : `<div class="r1idle"><b>You are DARK's rule.</b> Twelve pieces of a device log arrive one by one. For each, ask two questions — <i>is it sensitive?</i> and <i>does the question need it?</i> — then pick the cell. <span class="muted">${LIMIT} s per piece · keys 1–4 · no choice = sent as it is.</span></div>`;
+        : `<div class="r1idle"><b>${live ? "Ask the room." : "You are DARK's rule."}</b> Twelve pieces of a device log arrive one by one. For each, ask two questions — <i>is it sensitive?</i> and <i>does the question need it?</i> — then pick the cell. <span class="muted">${live ? "Live mode: no clock — vote, then press 1–4 · ⏩ lets the rule finish the rest." : LIMIT + " s per piece · keys 1–4 · no choice = sent as it is."}</span></div>`;
       return;
     }
     const p = PIECES[r1.i];
@@ -149,7 +151,7 @@
   }
   function r1tick(now) {
     if (!r1.on) return;
-    if (!onPage() || level !== "rule") { r1.t0 = now - (LIMIT - r1.left) * 1000; r1.raf = requestAnimationFrame(r1tick); return; }
+    if (!onPage() || level !== "rule" || r1.untimed) { r1.t0 = now - (LIMIT - r1.left) * 1000; r1.raf = requestAnimationFrame(r1tick); return; }
     r1.left = Math.max(0, LIMIT - (now - r1.t0) / 1000);
     const bar = $("#r1clock");
     bar.style.width = (r1.left / LIMIT) * 100 + "%";
@@ -159,7 +161,8 @@
   }
   function r1start() {
     cancelAnimationFrame(r1.raf);
-    Object.assign(r1, { on: true, i: 0, ch: [], score: 0, streak: 0, done: false });
+    Object.assign(r1, { on: true, i: 0, ch: [], score: 0, streak: 0, done: false, autoFrom: null, untimed: live?.g === "rule" });
+    $("#gRule").classList.toggle("untimed", r1.untimed);
     $("#r1end").innerHTML = ""; $("#r1fb").innerHTML = ""; $("#r1go").textContent = "↻ Restart";
     r1next();
   }
@@ -193,6 +196,15 @@
     if (r1.i >= PIECES.length) { r1.on = false; r1finish(); return; }
     r1next();
   }
+  function r1auto() {
+    if (!r1.on) return;
+    cancelAnimationFrame(r1.raf);
+    r1.autoFrom = r1.i;
+    for (let i = r1.i; i < PIECES.length; i++) r1.ch[i] = PIECES[i].ok; // the rule decides; no points for these
+    const n = PIECES.length - r1.i;
+    $("#r1fb").innerHTML = `<div class="gfb good"><span class="gfb-i">⏩</span><span>The rule sorted the last ${n} piece${n === 1 ? "" : "s"} for you (no points for those).</span></div>`;
+    r1.i = PIECES.length; r1.on = false; r1renderCard(); r1finish();
+  }
   function r1finish() {
     r1.done = true;
     const bud = r1budget();
@@ -204,15 +216,16 @@
     const VL = [["Secret stays in", "Secret leaks"], ["Points to the record", "Points nowhere"], ["Answer kept", "Answer cut"], ["Fits 50% budget", "Over budget"]];
     const reply = !pointer ? ["speaker-S1", false, "a guess — three records look the same"] : !answer ? ["thermostat-T2", false, "the answer line was cut"] : ["camera-C4", true, leaked.length ? "right — but a secret left the company" : "right — and nothing sensitive left"];
     const right = PIECES.filter((p, i) => r1.ch[i] === p.ok).length;
+    const byYou = r1.autoFrom ?? PIECES.length; // pieces sorted by the player before ⏩
     const nOk = tiles.filter(Boolean).length;
-    const st = nOk === 4 && right >= 11 ? 3 : nOk === 4 ? 2 : nOk >= 2 ? 1 : 0;
-    if (!best.rule || r1.score > best.rule.score || st > best.rule.stars) best.rule = { score: Math.max(r1.score, best.rule?.score || 0), stars: Math.max(st, best.rule?.stars || 0) };
+    const st = r1.autoFrom != null ? 0 : nOk === 4 && right >= 11 ? 3 : nOk === 4 ? 2 : nOk >= 2 ? 1 : 0;
+    if (r1.autoFrom == null) if (!best.rule || r1.score > best.rule.score || st > best.rule.stars) best.rule = { score: Math.max(r1.score, best.rule?.score || 0), stars: Math.max(st, best.rule?.stars || 0) };
     save(); renderXP();
     r1renderCard(); r1renderLog();
     $("#r1end").innerHTML = `<div class="r1send"><span>📤 Prompt sent to the chatbot</span></div>
       <div class="vtiles four">${tiles.map((ok, i) => `<div class="vt ${ok ? "ok" : "no"}"><div class="ic">${ok ? "✓" : "✕"}</div><div>${VL[i][ok ? 0 : 1]}</div></div>`).join("")}</div>
       <div class="reply"><div class="k">Chatbot answers (illustrative)</div><div style="font-weight:800;font-size:18px;margin:2px 0" class="${reply[1] ? "blue" : "vm"}">${reply[0]} ${reply[1] ? "✓" : "✕"}</div><div class="muted" style="font-size:12.5px">${reply[2]}</div></div>
-      <div class="r1score"><span class="stars s${st}">${stars(st)}</span><span><b>${r1.score.toLocaleString("en-US")}</b> points · ${right}/12 by the rule</span></div>
+      <div class="r1score">${byYou < PIECES.length ? "" : `<span class="stars s${st}">${stars(st)}</span>`}<span><b>${r1.score.toLocaleString("en-US")}</b> points · ${byYou < PIECES.length ? `${byYou} sorted by you, ${PIECES.length - byYou} by the rule` : `${right}/12 by the rule`}</span></div>
       <div class="muted" style="font-size:12.5px">${st === 3 ? "That is exactly what DARK does on every test case — 0.0% leak at the same F1 as the best compressor." : "All four green is what DARK gets on every case. Press Restart to try again."}</div>`;
     $("#r1end").scrollIntoView({ block: "nearest", behavior: REDUCE ? "auto" : "smooth" });
   }
@@ -334,9 +347,11 @@
     num: "just a reading — not secret.",
   };
   const c3 = { on: false, raf: 0, last: 0, t: 0, spawnIn: 0, lines: [], caught: 0, missed: 0, fa: 0, alias: 0, laneFree: [] };
-  const DUR = 45, LANES = 6;
+  const LANES = 6;
+  let DUR = 45; // 25 s when played live inside the talk
   function c3start() {
     c3stop(false);
+    DUR = live?.g === "catch" ? 25 : 45;
     $$("#belt .bl").forEach((e) => e.remove());
     Object.assign(c3, { on: true, t: 0, spawnIn: 0, lines: [], caught: 0, missed: 0, fa: 0, alias: 0, laneFree: Array(LANES).fill(0) });
     $("#c3over").innerHTML = ""; $("#c3over").classList.remove("on");
@@ -446,7 +461,7 @@
         <div class="muted">secrets · ${miss.toFixed(1)}% · ${c3.fa} false alarm${c3.fa === 1 ? "" : "s"}</div>
         <div class="stars s${st}">${stars(st)}</div></div>
       <div class="c3m"><div class="k">With that miss rate, cases that leak (out of 100)</div><div class="waffle w10">${waf}</div></div>
-      <div class="c3r"><div class="big ${cases ? "vm" : "blue"}">${cases}</div><p>${c3.missed === 0 ? "A perfect detector — this is the only way DARK reaches <b>0.0% leak</b>." : `Each case has many secrets, so missing ${miss < 1 ? "even a few" : "1 in " + Math.max(1, Math.round(100 / miss))} leaks far more <i>cases</i>.`}</p>
+      <div class="c3r"><div class="big ${cases ? "vm" : "blue"}">${cases}</div><p>${c3.missed === 0 ? "A perfect detector — this is the only way DARK reaches <b>0.0% leak</b>." : `Each case has many secrets, so missing ${miss < 1 ? "even a few" : miss >= 50 ? "this many" : "1 in " + Math.round(100 / miss)} leaks far more <i>cases</i>.`}</p>
         <p class="muted">And the answer score stays 0.49–0.51 either way — the F1 would not warn you.</p>
         <button class="icon-btn accent" id="c3again">↻ Play again</button></div></div>`;
     o.classList.add("on");
@@ -458,18 +473,77 @@
   $("#r1qa").textContent = QA;
   $$(".lvl", PG).forEach((b) => b.addEventListener("click", () => setLevel(b.dataset.g)));
   $("#r1go").addEventListener("click", r1start);
+  $("#r1auto").addEventListener("click", r1auto);
   $$(".r1b").forEach((b) => b.addEventListener("click", () => r1choose(b.dataset.op)));
   $$("#c2seg button").forEach((b) => b.addEventListener("click", () => { c2.keyed = +b.dataset.k; c2newRound(); }));
   $("#c2sort").addEventListener("click", c2sortAttack);
   $("#c2lock").addEventListener("click", c2lock);
   $("#c2run").addEventListener("click", c2run);
   $("#c3go").addEventListener("click", c3start);
-  const playIdx = () => SECTIONS.findIndex((s) => s.id === "play");
-  $("#btnPlay").addEventListener("click", () => go(playIdx()));
-  $("#startPlay").addEventListener("click", () => go(playIdx()));
+  /* ---------------------------------------------------------------- live: play a level inside its talk page */
+  const GAME = { rule: "#gRule", crack: "#gCrack", catch: "#gCatch" };
+  const LIVE_PAGE = { rule: "rule", crack: "alias", catch: "recall" };
+  const LIVE_TITLE = { rule: "Be the rule", crack: "Be the attacker", catch: "Be the detector" };
+  const LIVE_HINT = {
+    rule: "Ask the room for each piece — sensitive? needed? — then press <kbd>1</kbd>–<kbd>4</kbd>. No clock in live mode.",
+    crack: "Round A: press the sorting attack. Then switch to the secret key and try again.",
+    catch: "25-second run. Click account numbers and names before they reach the chatbot.",
+  };
+  const notesFor = (id, extra) => {
+    const i = SECTIONS.findIndex((s) => s.id === id);
+    $("#notesH").textContent = `${i + 1}. ${SECTIONS[i].title} · ${extra}`;
+  };
+  function openLive(g) {
+    if (live) closeLive();
+    const page = $("#" + LIVE_PAGE[g]), game = $(GAME[g]);
+    if (g === "rule" && timers.rule) toggleRulePlay();
+    const anchor = document.createComment("game-" + g);
+    game.before(anchor);
+    const box = document.createElement("div");
+    box.className = "live-box";
+    box.innerHTML = `<div class="live-bar"><span class="live-dot">LIVE</span><b>${LIVE_TITLE[g]}</b><span class="live-hint">${LIVE_HINT[g]}</span><span class="live-esc"><kbd>Esc</kbd> back to the slide</span></div>`;
+    $(".page-head", page).after(box);
+    box.appendChild(game);
+    live = { g, page, anchor, box };
+    setLevel(g);
+    page.classList.add("live-on");
+    $("#gRule").classList.toggle("untimed", g === "rule");
+    $$(".live-btn", page).forEach((b) => { b.textContent = "← Back to slide"; b.setAttribute("aria-pressed", "true"); });
+    notesFor(page.id, "live game");
+    $("#notesList").innerHTML = (LIVE_NOTES[g] || []).map((n) => `<li>${esc(n)}</li>`).join("");
+    if (g === "crack") c2render();
+    if (g === "rule") r1renderCard();
+    $("#main").scrollTop = 0;
+  }
+  function closeLive() {
+    if (!live) return;
+    const { g, page, anchor, box } = live;
+    r1stop(); c3stop(false);
+    live = null;
+    $("#gRule").classList.remove("untimed");
+    anchor.replaceWith($(GAME[g]));
+    box.replaceWith();
+    page.classList.remove("live-on");
+    $$(".live-btn", page).forEach((b) => { b.textContent = "🎮 Try it live"; b.setAttribute("aria-pressed", "false"); });
+    $("#notesH").textContent = `${SECTIONS.findIndex((s) => s.id === page.id) + 1}. ${SECTIONS.find((s) => s.id === page.id).title}`;
+    $("#notesList").innerHTML = (NOTES[page.id] || []).map((n) => `<li>${esc(n)}</li>`).join("");
+    r1renderCard();
+    if (page.classList.contains("on")) requestAnimationFrame(() => { drawPage(page); ON_ENTER[page.id]?.(); });
+  }
+  BEFORE_GO = closeLive;
+  $$(".live-btn").forEach((b) => b.addEventListener("click", () => (live ? closeLive() : openLive(b.dataset.live))));
+
   document.addEventListener("keydown", (e) => {
-    if (!PG.classList.contains("on") || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (level === "rule" && r1.on && /^[1-4]$/.test(e.key)) { e.preventDefault(); r1choose(["rename", "delete", "keep", "fill"][+e.key - 1]); }
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.matches("input, textarea"))) return;
+    if ($("#vid").open) return;
+    if (live && e.key === "Escape") { e.preventDefault(); closeLive(); return; }
+    if (e.key === "g" || e.key === "G") {
+      const id = SECTIONS[state.page].id, g = Object.keys(LIVE_PAGE).find((k) => LIVE_PAGE[k] === id);
+      if (g) { e.preventDefault(); live ? closeLive() : openLive(g); }
+      return;
+    }
+    const active = PG.classList.contains("on") || live?.g === "rule";
+    if (active && level === "rule" && r1.on && /^[1-4]$/.test(e.key)) { e.preventDefault(); r1choose(["rename", "delete", "keep", "fill"][+e.key - 1]); }
   });
   ON_ENTER.play = () => { renderXP(); if (level === "crack") c2render(); };
 

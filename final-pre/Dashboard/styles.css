@@ -892,3 +892,20 @@ table.heat tr.sel td.nm { box-shadow: none; }
 @media (max-width: 1100px) { .lvls { grid-template-columns: 1fr; } .c3card { grid-template-columns: 1fr; } .vtiles.four { grid-template-columns: 1fr 1fr; } }
 .gfb b { font-weight: 700; }
 .r1log .ln { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ================================================================== v5: live games inside talk pages (G / Esc) */
+.live-btn { border-color: color-mix(in srgb, var(--dark) 55%, var(--line)); color: var(--dark-ink); font-weight: 650; }
+.live-btn[aria-pressed="true"] { background: var(--dark); color: #fff; border-color: transparent; }
+.page.live-on > :not(.page-head):not(.live-box) { display: none !important; }
+.page.live-on .page-head .act > :not(.live-btn) { display: none; }
+.live-box { animation: liveIn .28s ease-out; }
+@keyframes liveIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.live-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 14px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dark) 35%, var(--line)); background: linear-gradient(90deg, var(--dark-soft), var(--card)); }
+.live-bar b { font-size: 15.5px; }
+.live-hint { font-size: 13px; color: var(--muted); flex: 1 1 320px; }
+.live-esc { margin-left: auto; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.live-dot { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: #fff; background: #d6336c; border-radius: 6px; padding: 3px 8px 3px 18px; position: relative; }
+.live-dot::before { content: ""; position: absolute; left: 7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #fff; animation: gblink 1.2s infinite; }
+#gRule.untimed .r1clock { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .live-box, .live-dot::before { animation: none; } }

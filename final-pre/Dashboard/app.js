@@ -1169,16 +1169,14 @@ function renderCredits() {
     ". Cropped only. Brands visible in photos do not imply endorsement.";
 }
 
-/* ================================================================== navigation, timer, notes */
-const TOTAL_MIN = SECTIONS.reduce((s, x) => s + x.min, 0);
-const starts = SECTIONS.reduce((a, s, i) => (a.push(i ? a[i - 1] + SECTIONS[i - 1].min : 0), a), []);
+/* ================================================================== navigation, notes */
 const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 function renderNav() {
   let last = null, html = "";
   SECTIONS.forEach((s, i) => {
     if (s.group !== last && s.group) html += `<div class="grp">${s.group}</div>`;
     last = s.group;
-    html += `<button class="nav-item" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${s.title}</span><span class="m">${mmss(starts[i] * 60)}</span></button>`;
+    html += `<button class="nav-item" data-i="${i}"><span class="n">${i + 1}</span><span class="t">${s.title}</span></button>`;
   });
   $("#navList").innerHTML = html;
   $$(".nav-item").forEach((b) => b.addEventListener("click", () => go(+b.dataset.i)));
@@ -1199,8 +1197,10 @@ const ON_ENTER = {
   when: () => renderWhen(),
   recall: () => renderRecall(),
 };
+let BEFORE_GO = null; // set by play.js: closes a live game before the page changes
 function go(i) {
   i = clamp(i, 0, SECTIONS.length - 1);
+  BEFORE_GO?.();
   state.page = i;
   const id = SECTIONS[i].id;
   $$(".page").forEach((p) => p.classList.toggle("on", p.id === id));
@@ -1210,35 +1210,13 @@ function go(i) {
   $("#main").scrollTop = 0;
   $("#pgNum").textContent = `${i + 1} / ${SECTIONS.length}`;
   $("#pageBar").style.width = ((i + 1) / SECTIONS.length) * 100 + "%";
-  $("#notesH").textContent = `${i + 1}. ${SECTIONS[i].title} · about ${mmss(SECTIONS[i].min * 60)}`;
+  $("#notesH").textContent = `${i + 1}. ${SECTIONS[i].title}`;
   $("#notesList").innerHTML = (NOTES[id] || []).map((n) => `<li>${esc(n)}</li>`).join("");
   hideTip();
   if (timers.rule) toggleRulePlay();
   stopDemo();
   requestAnimationFrame(() => { drawPage($("#" + id), true); ON_ENTER[id]?.(); });
-  tickTimer();
 }
-const timer = { run: false, t0: 0, acc: 0, iv: 0 };
-const elapsed = () => timer.acc + (timer.run ? (performance.now() - timer.t0) / 1000 : 0);
-function tickTimer() {
-  const e = elapsed(), i = state.page;
-  $("#clock").textContent = mmss(e).padStart(5, "0");
-  $("#clockBar").style.width = clamp((e / (TOTAL_MIN * 60)) * 100, 0, 100) + "%";
-  const planEnd = (starts[i] + SECTIONS[i].min) * 60;
-  $("#clockPlan").style.left = `calc(${(planEnd / (TOTAL_MIN * 60)) * 100}% - 1px)`;
-  const pace = $("#pace");
-  if (!timer.run && e === 0) { pace.innerHTML = "Press <kbd>T</kbd> to start"; pace.classList.remove("over"); return; }
-  const left = planEnd - e;
-  pace.classList.toggle("over", left < 0);
-  pace.textContent = left >= 0 ? `${mmss(left)} left on this page` : `${mmss(-left)} over plan`;
-}
-function toggleTimer() {
-  if (timer.run) { timer.acc = elapsed(); timer.run = false; clearInterval(timer.iv); }
-  else { timer.t0 = performance.now(); timer.run = true; timer.iv = setInterval(tickTimer, 250); }
-  $("#btnTimer").textContent = timer.run ? "❚❚ Pause" : "▶ Start";
-  tickTimer();
-}
-function resetTimer() { timer.run = false; timer.acc = 0; clearInterval(timer.iv); $("#btnTimer").textContent = "▶ Start"; tickTimer(); }
 function toggleNotes() { const on = $("#notes").classList.toggle("on"); $("#btnNotes").setAttribute("aria-pressed", on); setTimeout(() => drawPage($(".page.on")), 280); }
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
@@ -1255,7 +1233,7 @@ function init() {
   $("#btnTheme").setAttribute("aria-pressed", isDark());
   renderNav(); renderDevices(); renderDemo(); renderFixes(); renderPrior(); renderRule(); renderSetup(); renderHeat(); renderDetail(); renderScope(); renderCredits(); initWaffles();
 
-  $("#startTalk").addEventListener("click", () => { if (!timer.run) toggleTimer(); go(1); });
+  $("#startTalk").addEventListener("click", () => go(1));
   $$("#threatSeg button").forEach((b) => b.addEventListener("click", () => { state.threat = +b.dataset.t; $$("#threatSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw("threat"); }));
   $$(".atk").forEach((c) => c.addEventListener("click", () => go(SECTIONS.findIndex((s) => s.id === c.dataset.go))));
   $$("#demoSeg button").forEach((b) => b.addEventListener("click", () => { stopDemo(); state.demo = b.dataset.m; state.step = 5; renderDemo(); }));
@@ -1287,8 +1265,6 @@ function init() {
   $("#btnNotes").addEventListener("click", toggleNotes);
   $("#btnTheme").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
   $("#btnFull").addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
-  $("#btnTimer").addEventListener("click", toggleTimer);
-  $("#btnReset").addEventListener("click", resetTimer);
   document.addEventListener("keydown", (e) => {
     if ((e.target instanceof Element && e.target.matches("input, textarea")) || e.ctrlKey || e.metaKey || e.altKey) return;
     if ($("#vid").open) { if (e.key === "Escape") closeClip(); return; }
@@ -1297,7 +1273,6 @@ function init() {
     else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(state.page - 1); }
     else if (k === "Home") go(0);
     else if (k === "End") go(SECTIONS.length - 1);
-    else if (k === "t" || k === "T") toggleTimer();
     else if (k === "n" || k === "N") toggleNotes();
     else if (k === "d" || k === "D") setTheme(isDark() ? "light" : "dark");
     else if (k === "f" || k === "F") $("#btnFull").click();
