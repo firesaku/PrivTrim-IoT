@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DARK · Keeping the Referent in the DARK — talk dashboard</title>
+<meta name="claude:search" content="An interactive talk dashboard for a research presentation on privacy-aware compression of smart-home device logs before they are sent to a chatbot. Viewers step through 22 pages with arrow keys, toggle examples, play animated step-by-step demos, drag sliders and play short quiz games. Light cards, blue and orange charts, a slide-deck style with a side navigation rail.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -73,7 +74,7 @@
 
 <!-- 2 · DEVICES -->
 <section class="page" id="devices">
-  <div class="page-head"><div><div class="kick">Problem</div><h2>Every device log carries an account</h2></div></div>
+  <div class="page-head"><div><div class="kick">Problem</div><h2>Every device log names its customer</h2></div></div>
   <div class="grid">
     <div class="card s5">
       <div class="card-h"><h3>Click a device</h3></div>
@@ -100,12 +101,33 @@
     <div class="act"><div class="seg" id="threatSeg"><button data-t="0" aria-pressed="true">Without DARK</button><button data-t="1" aria-pressed="false">With DARK</button></div></div></div>
   <div class="grid">
     <div class="card s12">
-      <div class="chart" data-chart="threat" style="height:400px"></div>
+      <div class="chart" data-chart="threat" style="height:330px"></div>
     </div>
-    <button class="card s4 atk" data-go="frontier"><span class="atk-i">👁</span><span><b>Read the prompt</b><span class="muted">Is any secret still there?</span></span><span class="go">→</span></button>
-    <button class="card s4 atk" data-go="alias"><span class="atk-i">⇅</span><span><b>Sort the aliases</b><span class="muted">Undo the renaming</span></span><span class="go">→</span></button>
-    <button class="card s4 atk" data-go="extract"><span class="atk-i">⌕</span><span><b>Ask a model to extract</b><span class="muted">Recover hidden accounts</span></span><span class="go">→</span></button>
+    <div class="card s12 standin" id="standin">
+      <div class="si-swap" aria-hidden="true"><span class="v secret si-real">Alan</span><span class="si-arr">→</span><span class="v alias si-ali">User A</span></div>
+      <div><b>What is “User A”?</b> A stand-in name. DARK swaps the real name out <i>before</i> the prompt leaves, so the chatbot only ever sees User A. The map back to Alan never leaves the company.</div>
+    </div>
+    <button class="card s3 atk" data-go="extract"><span class="atk-i">👁</span><span><b>Prompt reader</b><span class="muted">Reads every prompt and looks for secrets, even with a model's help</span><em class="atk-tag main">our main attacker →</em></span></button>
+    <button class="card s3 atk" data-go="alias"><span class="atk-i">⇅</span><span><b>Rank attacker</b><span class="muted">Knows the real names and tries to work out who each stand-in is</span><em class="atk-tag test">tested on page 11 →</em></span></button>
+    <div class="card s3 atk off"><span class="atk-i">🔗</span><span><b>Linker</b><span class="muted">Collects many prompts and links the ones about the same person</span><em class="atk-tag">out of scope</em></span></div>
+    <div class="card s3 atk off"><span class="atk-i">🗝</span><span><b>Map thief</b><span class="muted">Steals the Alan → User A map from inside the company</span><em class="atk-tag">out of scope</em></span></div>
   </div>
+</section>
+
+<!-- 3b · TWO JOBS -->
+<section class="page" id="jobs">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>One value, two jobs</h2></div>
+    <div class="act"><div class="seg" id="jobSeg"><button data-j="0" aria-pressed="true">Send it as is</button><button data-j="1" aria-pressed="false">Black it out</button><button data-j="2" aria-pressed="false">DARK: rename it</button></div>
+      <button class="icon-btn accent" id="jobPlay">▶ Play all three</button></div></div>
+  <div class="grid">
+    <div class="card s7"><div class="chart" data-chart="jobs" style="height:360px"></div></div>
+    <div class="card s5 jobs">
+      <div class="job" id="job1"><span class="job-i">🔒</span><div><b>Job 1 · a secret</b><span>“Alan” must not leave the company</span></div><span class="job-st"></span></div>
+      <div class="job" id="job2"><span class="job-i">📍</span><div><b>Job 2 · a pointer</b><span>the question needs it to find Alan's record</span></div><span class="job-st"></span></div>
+      <div class="job-out" id="jobOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Made-up example. In our test set the secrets are account IDs, e-mails and phone numbers; the problem is the same.</div>
 </section>
 
 <!-- 4 · DEMO -->
@@ -157,12 +179,12 @@
       <div class="mx" id="matrix">
         <div></div><div class="hd">Needed</div><div class="hd">Not needed</div>
         <div class="hd row">Sensitive</div>
-        <button class="cell c-rename" data-c="rename" aria-pressed="false"><span class="op"><span class="tag c-rename">R</span>Rename</span><span class="ex">4417-2290-8831 → ACCT_3</span></button>
-        <button class="cell c-delete" data-c="delete" aria-pressed="false"><span class="op"><span class="tag c-delete">D</span>Delete</span><span class="ex">M. Haddad → [removed]</span></button>
+        <button class="cell c-rename" data-c="rename" aria-pressed="false"><span class="op"><span class="tag c-rename">R</span>Rename</span><span class="ex"><span class="v secret">Alan</span> → <span class="v alias">User A</span><small>the person we ask about</small></span></button>
+        <button class="cell c-delete" data-c="delete" aria-pressed="false"><span class="op"><span class="tag c-delete">D</span>Delete</span><span class="ex"><span class="v secret">Bob</span> → <span class="v removed">[removed]</span><small>another person, not asked about</small></span></button>
         <div class="hd row">Harmless</div>
-        <button class="cell c-keep" data-c="keep" aria-pressed="false"><span class="op"><span class="tag c-keep">K</span>Keep</span><span class="ex">the account's whole record</span></button>
-        <button class="cell c-fill" data-c="fill" aria-pressed="false"><span class="op"><span class="tag c-fill">F</span>Fill</span><span class="ex">whatever space is left</span></button>
-        <div></div><div class="mx-note" style="grid-column:span 2">No training · no extra model</div>
+        <button class="cell c-keep" data-c="keep" aria-pressed="false"><span class="op"><span class="tag c-keep">K</span>Keep</span><span class="ex">device: porch camera<small>Alan's whole record: the answer lives here</small></span></button>
+        <button class="cell c-fill" data-c="fill" aria-pressed="false"><span class="op"><span class="tag c-fill">F</span>Fill</span><span class="ex">status: online<small>harmless, not needed: only if space is left</small></span></button>
+        <div></div><div class="mx-note" style="grid-column:span 2">No training · no extra model · <button class="link-btn" data-goto="fit">How “fill” works →</button></div>
       </div>
       <div>
         <div class="qbox"><div id="ruleQ"></div></div>
@@ -170,6 +192,31 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- 7b · FIT -->
+<section class="page" id="fit">
+  <div class="page-head"><div><div class="kick">Method</div><h2>What “fill” means: pack the budget</h2></div>
+    <div class="act"><button class="icon-btn accent" id="fitPlay">▶ Pack it</button></div></div>
+  <div class="grid">
+    <div class="card s6">
+      <div class="card-h"><h3>Step 4 · Act marks every line</h3></div>
+      <div class="fit-key"><span><span class="tag c-rename">R</span>rename</span><span><span class="tag c-delete">D</span>delete</span><span><span class="tag c-keep">K</span>keep</span><span><span class="tag c-fill">F</span>fill = harmless, not needed</span></div>
+      <div class="fitlist" id="fitList"></div>
+    </div>
+    <div class="card s6">
+      <div class="card-h"><h3>Step 5 · Fit packs the budget</h3></div>
+      <div class="slider-row"><label for="fitB" style="font-size:14px;font-weight:650">Budget</label><input type="range" id="fitB" min="20" max="80" step="5" value="50"><span class="readout" id="fitOut"></span></div>
+      <div class="fitbar" id="fitBar"></div>
+      <ol class="fit-steps" id="fitSteps">
+        <li><span class="n rec">1</span><span><b>Alan's record goes in first,</b> before anything else.</span></li>
+        <li><span class="n fill">2</span><span><b>Fill lines go in</b> one by one, until the budget is full.</span></li>
+        <li><span class="n out">3</span><span><b>The rest is left out.</b></span></li>
+      </ol>
+      <div class="fit-sum" id="fitSum" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Made-up example log · numbers on the right are tokens per line · the bar is the whole original log</div>
 </section>
 
 <!-- 8 · RECORD -->
@@ -180,7 +227,7 @@
       <div class="card-h"><h3>What is protected</h3></div>
       <div class="opts" id="recOpts">
         <button data-r="0" aria-pressed="false"><b>Nothing</b><span>rank lines only</span></button>
-        <button data-r="1" aria-pressed="false"><b>Account line</b><span>one line</span></button>
+        <button data-r="1" aria-pressed="false"><b>Name line</b><span>one line</span></button>
         <button data-r="2" aria-pressed="true"><b>Whole record</b><span>DARK</span></button>
       </div>
     </div>
@@ -208,9 +255,10 @@
       <button class="icon-btn live-btn" data-live="crack" title="Play this step live with the room (G)">🎮 Try it live</button>
     </div></div>
   <div class="grid">
-    <div class="card s8"><div class="chart" data-chart="bipartite" style="height:430px"></div></div>
+    <div class="card s12 mapflow" id="mapFlow"></div>
+    <div class="card s8"><div class="chart" data-chart="bipartite" style="height:330px"></div></div>
     <div class="card s4 hero-card">
-      <div class="k">Accounts recovered by sorting</div>
+      <div class="k">Names recovered by sorting</div>
       <div class="big" id="rankBig">100%</div>
       <div class="chart" data-chart="rank" style="height:90px"></div>
       <div class="meas"><span>Measured, no key</span><b class="vm">100.0%</b><span>Measured, secret key</span><b class="blue">19.1%</b><span>Pure guessing</span><b>20%</b></div>
@@ -326,7 +374,7 @@
 
 <!-- 16 · WHEN -->
 <section class="page" id="when">
-  <div class="page-head"><div><div class="kick">Scope</div><h2>Renaming pays off for account questions</h2></div>
+  <div class="page-head"><div><div class="kick">Scope</div><h2>Renaming pays off when the question names a secret</h2></div>
     <div class="act">
       <div class="seg" id="whenSeg"><button data-w="split" aria-pressed="true">By question type</button><button data-w="rename" aria-pressed="false">Rename vs delete</button></div>
       <button class="icon-btn clip-btn" data-clip="clip4_scope">▶ Video · 1 min</button>

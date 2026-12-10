@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARK · talk (web version)</title>
+<meta name="claude:search" content="The web version of a research talk on keeping private values out of smart-home log prompts sent to a chatbot. It follows the slide deck page by page, with animated examples, step-through demos, sliders, interactive charts and three short games. White pages with KU blue titles, coral, amber and teal accents, photos of smart-home devices, and a side navigation rail.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!-- shared chart paint: gradients, patterns and filters used by every chart -->
+<svg class="fx-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-dark-hi"/><stop offset="1" class="st-dark"/></linearGradient>
+    <linearGradient id="gLeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-leak-hi"/><stop offset="1" class="st-leak"/></linearGradient>
+    <linearGradient id="gInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-ink-hi"/><stop offset="1" class="st-ink"/></linearGradient>
+    <linearGradient id="gG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-g1-hi"/><stop offset="1" class="st-g1"/></linearGradient>
+    <linearGradient id="hDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-dark-lo"/><stop offset="1" class="st-dark"/></linearGradient>
+    <linearGradient id="hLeak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-leak-lo"/><stop offset="1" class="st-leak"/></linearGradient>
+    <linearGradient id="hG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-g1-lo"/><stop offset="1" class="st-g1"/></linearGradient>
+    <linearGradient id="hInk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-ink-lo"/><stop offset="1" class="st-ink"/></linearGradient>
+    <linearGradient id="aDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-dark a-hi"/><stop offset="1" class="st-dark a-lo"/></linearGradient>
+    <linearGradient id="aLeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-leak a-hi"/><stop offset="1" class="st-leak a-lo"/></linearGradient>
+    <linearGradient id="zLeak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-leak a-lo"/><stop offset="1" class="st-leak a-zone"/></linearGradient>
+    <radialGradient id="haloDark"><stop offset="0" class="st-dark a-halo"/><stop offset="1" class="st-dark a-lo"/></radialGradient>
+    <radialGradient id="haloLeak"><stop offset="0" class="st-leak a-halo"/><stop offset="1" class="st-leak a-lo"/></radialGradient>
+    <pattern id="hatchLeak" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" class="pt-leak-bg"/><line x1="0" y1="0" x2="0" y2="6" class="pt-leak-ln"/>
+    </pattern>
+    <filter id="lift" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0b1530" flood-opacity=".25"/></filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5,1.5L8.5,5L1.5,8.5" class="mk-ink"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <img class="logo-c" src="assets/ku_logo.png" alt="Khalifa University">
+    <img class="logo-w" src="assets/ku_logo_white.png" alt="Khalifa University">
+    <div class="ttl"><h1>Keeping the Referent in the <b>DARK</b></h1></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="pageBar"></i></div>
+  <div class="tools">
+    <span class="pg" id="pgNum">1 / 20</span>
+    <button class="icon-btn" id="btnNotes" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+    <button class="icon-btn" id="btnTheme" aria-pressed="false" title="Dark mode (D)">◐</button>
+    <button class="icon-btn" id="btnFull" title="Full screen (F)">⛶</button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Talk sections">
+  <div id="navList"></div>
+  <div class="keys"><kbd>←</kbd><kbd>→</kbd> page · <kbd>N</kbd> notes<br><kbd>G</kbd> play the game on this page<br><kbd>V</kbd> video · <kbd>D</kbd> dark · <kbd>F</kbd> full screen</div>
+</nav>
+
+<main id="main">
+
+<section class="page" id="title">
+  <div class="cover">
+    <img class="cover-logo logo-c" src="assets/ku_logo.png" alt="Khalifa University">
+    <img class="cover-logo logo-w" src="assets/ku_logo_white.png" alt="Khalifa University">
+    <h1 class="cover-t">Keeping the Referent in the <b>DARK</b></h1>
+    <div class="cover-s">Anchor-preserving prompt compression for privacy-aware inference on IoT logs</div>
+    <div class="cover-a">Yukun Wen · Shijie Zeng</div>
+    <div class="cover-demo" aria-hidden="true"><span>Which device belongs to</span><span class="swap"><span class="v secret">Alan</span><span class="v alias">User A</span></span><span>?</span></div>
+    <div class="cover-btns"><button class="icon-btn big" id="startTalk">▶ Start the talk</button></div>
+  </div>
+</section>
+
+<section class="page" id="sources">
+  <div class="page-head"><div><div class="kick p0">Introduction</div><h2>Where these logs come from</h2></div></div>
+  <div class="photo-grid" id="srcGrid"><button class="ptile" data-d="speaker" style="--i:0"><img src="assets/photos/speaker.jpg" alt="" style="object-position:25% 55%"><span>Smart speaker</span></button><button class="ptile" data-d="camera" style="--i:1"><img src="assets/photos/camera.jpg" alt="" style="object-position:60% 40%"><span>Camera</span></button><button class="ptile" data-d="doorbell" style="--i:2"><img src="assets/photos/doorbell.jpg" alt="" style="object-position:62% 50%"><span>Doorbell</span></button><button class="ptile" data-d="lock" style="--i:3"><img src="assets/photos/lock.jpg" alt="" style="object-position:50% 40%"><span>Smart lock</span></button><button class="ptile" data-d="thermostat" style="--i:4"><img src="assets/photos/thermostat.jpg" alt="" style="object-position:55% 35%"><span>Thermostat</span></button><button class="ptile" data-d="lights" style="--i:5"><img src="assets/photos/lights.jpg" alt="" style="object-position:45% 50%"><span>Hub &amp; lights</span></button><button class="ptile" data-d="plug" style="--i:6"><img src="assets/photos/plug.jpg" alt="" style="object-position:50% 50%"><span>Smart plug</span></button><button class="ptile" data-d="router" style="--i:7"><img src="assets/photos/router.jpg" alt="" style="object-position:50% 60%"><span>Wi-Fi router</span></button></div>
+  <div class="src-line" id="srcLine" aria-live="polite"><span class="muted">Click a device to see one line of its log.</span></div>
+  <div class="src-row">
+    <span class="src-k">Every record holds</span>
+    <span class="v secret src-chip" data-k="acc">accounts</span><span class="v secret src-chip" data-k="ser">serials</span><span class="v secret src-chip" data-k="mail">e-mails</span><span class="v secret src-chip" data-k="phone">phones</span>
+    <span class="src-stat">up to <b data-count="19838">19,838</b> tokens per log</span>
+  </div>
+  <div class="figcap"><b>Fig. 1.</b> Smart-home devices and the private values their logs hold (photos: Wikimedia Commons, see Image credits). Our test logs [1] come from PEC-Home [2], SimuHome [3], SmartBench [4], PrivacyLens [5] and ToolMem [6].</div>
+</section>
+
+<section class="page" id="devices">
+  <div class="page-head"><div><div class="kick p0">Introduction</div><h2>How a log reaches a chatbot</h2></div></div>
+  <div class="grid">
+    <div class="card s5">
+      <div class="card-h"><h3>Pick a device</h3></div>
+      <div class="devgrid" id="devGrid"></div>
+    </div>
+    <div class="card s7">
+      <div class="card-h"><h3>Where its log goes · inside the company, then outside</h3></div>
+      <div class="pipe" id="pipe">
+        <div class="stg" data-s="0"><img id="pipeDev" src="assets/crop_thermostat.jpg" alt=""><span>Home devices</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="1"><img src="assets/crop_cloud.jpg" alt=""><span>Cloud server</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="2"><div class="screen" id="pipeScreen"></div><span>Operation logs</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="3"><img src="assets/crop_operator.jpg" alt=""><span>Engineer</span></div><i class="arr out"><b></b></i>
+        <div class="stg out" data-s="4"><div class="chatbox"><div class="bub" id="pipeQ">Which device …?</div></div><span>LLM · outside</span></div>
+      </div>
+      <div class="logline" id="logLine" aria-live="polite"></div>
+    </div>
+  </div>
+    <div class="card s12 need">
+      <div class="qbubble">Which device belongs to <span class="v secret">Alan</span>?</div>
+      <div class="need-ic" aria-hidden="true">🛡</div>
+      <div class="need-t">The question needs the name, <b>but the name must not leave.</b></div>
+    </div>
+  <div class="figcap"><b>Fig. 2.</b> How a device log reaches an outside chatbot; an illustration of the setting in [1]. Photos: Wikimedia Commons.</div>
+</section>
+
+<section class="page" id="roadmap">
+  <div class="page-head"><div><div class="kick p0">Introduction</div><h2>Roadmap</h2></div></div>
+  <div class="rmap"><button class="card rm" data-goto="sec1" style="--pc:#E5484D;--i:1"><span class="rm-n">01</span><span class="rm-t"><b>The problem</b><span>The secret is also the pointer</span></span><span class="rm-go">→</span></button><button class="card rm" data-goto="sec2" style="--pc:#F2A007;--i:2"><span class="rm-n">02</span><span class="rm-t"><b>The method</b><span>Keep the record, rename the secret</span></span><span class="rm-go">→</span></button><button class="card rm" data-goto="sec3" style="--pc:#0E9F9A;--i:3"><span class="rm-n">03</span><span class="rm-t"><b>The evidence</b><span>Same accuracy, no leaks</span></span><span class="rm-go">→</span></button><button class="card rm" data-goto="sec4" style="--pc:#6C5CE7;--i:4"><span class="rm-n">04</span><span class="rm-t"><b>Scope &amp; limits</b><span>What can break it</span></span><span class="rm-go">→</span></button></div>
+</section>
+
+<section class="page divider" id="sec1">
+  <div class="dv" style="--pc:#E5484D">
+    <div class="dv-txt"><div class="dv-n">01</div><h2>The problem</h2><p>The secret value is also what the question points to</p><button class="icon-btn dv-go" data-next>Continue →</button></div>
+    <figure class="dv-fig"><img src="assets/stills/part1.jpg" alt="Still from the explainer video: a device log and the chatbot outside the company"></figure>
+  </div>
+</section>
+
+<section class="page" id="jobs">
+  <div class="page-head"><div><div class="kick p1">The problem</div><h2>One value, two jobs</h2></div>
+    <div class="act"><div class="seg" id="jobSeg"><button data-j="0" aria-pressed="true">Send it as is</button><button data-j="1" aria-pressed="false">Black it out</button><button data-j="2" aria-pressed="false">DARK: rename it</button></div>
+      <button class="icon-btn accent" id="jobPlay">▶ Play all three</button></div></div>
+  <div class="grid">
+    <div class="card s7"><div class="chart" data-chart="jobs" style="height:360px"></div></div>
+    <div class="card s5 jobs">
+      <div class="job" id="job1"><span class="job-i">🔒</span><div><b>Job 1 · a secret</b><span>“Alan” must not leave the company</span></div><span class="job-st"></span></div>
+      <div class="job" id="job2"><span class="job-i">📍</span><div><b>Job 2 · a pointer</b><span>the question needs it to find Alan's record</span></div><span class="job-st"></span></div>
+      <div class="job-out" id="jobOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 3.</b> One value, two jobs. Simplified example: the name stands for the secrets in our test set (account IDs, e-mails, phone numbers) [1].</div>
+</section>
+
+<section class="page" id="fixes2">
+  <div class="page-head"><div><div class="kick p1">The problem</div><h2>Both usual fixes fail</h2></div>
+    <div class="act"><button class="icon-btn accent" id="fx2Play">▶ Show what happens</button></div></div>
+  <div class="grid">
+    <div class="card s6 fx2 mask">
+      <h3>Masking: black it out</h3>
+      <div class="qbubble">Which device belongs to <span class="fx2-name"><span class="v secret">Alan</span><span class="v masked">XXXXX</span></span>?</div>
+      <div class="fx2-k">the log after masking</div>
+      <div class="fx2-body">
+        <div class="lcard"><div class="lr"><span>customer</span><span class="fx2-name"><span class="v secret">Alan</span><span class="v masked">XXXXX</span></span></div><div class="lr"><span>device</span><b>porch camera</b></div></div>
+        <div class="fx2-q" aria-hidden="true">?</div>
+      </div>
+      <div class="fx2-num"><b class="vm">F1 <span data-count="0.17" data-dec="2">0.17</span></b><span>the question points at nothing</span></div>
+    </div>
+    <div class="card s6 fx2 comp">
+      <h3 class="violet">Compression: keep “important” lines</h3>
+      <div class="qbubble">Which device belongs to <span class="v secret">Alan</span>?</div>
+      <div class="fx2-k">the log after compression</div>
+      <div class="fx2-body">
+        <div class="lcard"><div class="lr"><span>customer</span><span class="v secret">Alan</span></div><div class="lr"><span>status</span><span>online</span></div><div class="lr fx2-drop"><span>device</span><span class="fx2-dev"><b>porch camera</b><span class="v removed">dropped</span></span></div></div>
+        <div class="fx2-side"><b>answer lost</b><b>name leaks</b></div>
+      </div>
+      <div class="fx2-nums"><div><b class="violet"><span data-count="11">11</span>–<span data-count="54">54</span>%</b><span>answer record lost</span></div><div><b class="vm"><span data-count="92.6" data-dec="1">92.6</span>–100%</b><span>cases that leak</span></div></div>
+    </div>
+  </div>
+  <div class="fx2-sum"><b>Masking loses the pointer</b> · <b class="violet">compression loses the answer</b> · <span class="muted">neither one warns you</span></div>
+  <div class="figcap"><b>Fig. 4.</b> The same example under masking (+ LLMLingua-2 [7]) and under published compressors [7]–[13]; rates over 2,728 cases, 50% budget [1].</div>
+</section>
+
+<section class="page" id="threat">
+  <div class="page-head"><div><div class="kick p1">The problem</div><h2>Threat model: who sees the prompt</h2></div>
+    <div class="act"><div class="seg" id="sceneSeg" aria-label="Example"><button data-sc="1" aria-pressed="true">Home router</button><button data-sc="0" aria-pressed="false">Company support</button></div><div class="seg" id="threatSeg"><button data-t="0" aria-pressed="true">Without DARK</button><button data-t="1" aria-pressed="false">With DARK</button></div></div></div>
+  <div class="grid">
+    <div class="card s12 flowc">
+      <div class="card-h"><h3>Where the log goes, and where DARK sits</h3><div class="fl-leg"><span><i class="v secret">Alan</i> real name</span><span><i class="v alias">User A</i> stand-in</span><span><i class="dz"></i> trusted side</span><span><i class="oz"></i> outside</span></div></div>
+      <div class="chart" data-chart="threat" style="height:340px"></div>
+    </div>
+    <div class="card s12 plug" data-scene="1">
+      <div class="pl-h"><b>Example 1 · home router: where DARK plugs in</b><span class="muted">the router is the local processor; it only builds the prompt and sends it to the LLM</span></div>
+      <div class="pl-steps">
+        <div class="pl-s"><span class="pl-n">1</span><b>Router collects the log</b><span>the home's devices report to the router; the home assistant asks “Which device belongs to <span class="v secret">Alan</span>?”</span></div>
+        <div class="pl-s on"><span class="pl-n">2</span><b>DARK runs on the router</b><span>the same five steps; swaps <span class="v secret">Alan</span> → <span class="v alias">User A</span> and <span class="v secret">Bob</span> → <span class="v alias">User B</span>; the map + key stay at home</span></div>
+        <div class="pl-s"><span class="pl-n">3</span><b>Only the short prompt leaves the home</b><span>“Which device belongs to <span class="v alias">User A</span>?” + half the log</span></div>
+        <div class="pl-s"><span class="pl-n">4</span><b>LLM answers</b><span>porch camera, back to the router. The LLM provider never sees the family's names.</span></div>
+      </div>
+      <div class="pl-tag no">— Same rule, but not tested in this work: our test set models the company setting</div>
+    </div>
+    <div class="card s12 plug" data-scene="0" hidden>
+      <div class="pl-h"><b>Example 2 · company support: where DARK plugs in</b><span class="muted">a filter between the engineer's chat tool and the LLM: no change to the LLM, no training</span></div>
+      <div class="pl-steps">
+        <div class="pl-s"><span class="pl-n">1</span><b>Engineer asks</b><span>a support engineer pastes the operation log and asks “Which device belongs to <span class="v secret">Alan</span>?”</span></div>
+        <div class="pl-s on"><span class="pl-n">2</span><b>DARK runs, inside the company</b><span>split · find · label · act · fit; swaps <span class="v secret">Alan</span> → <span class="v alias">User A</span> and keeps the map + key</span></div>
+        <div class="pl-s"><span class="pl-n">3</span><b>Only the short prompt leaves</b><span>“Which device belongs to <span class="v alias">User A</span>?” + half the log. User A is a stand-in name.</span></div>
+        <div class="pl-s"><span class="pl-n">4</span><b>LLM answers</b><span>porch camera, back to the engineer. The LLM provider never sees Alan.</span></div>
+      </div>
+      <div class="pl-tag ok">✓ This is the setting we tested: 2,728 cases</div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 5.</b> Threat model [1]. A leak means a secret value appears in the prompt or the answer: whole, as a piece (6 characters; 8 for phones), or reworded.</div>
+</section>
+
+<section class="page divider" id="sec2">
+  <div class="dv" style="--pc:#F2A007">
+    <div class="dv-txt"><div class="dv-n">02</div><h2>The method</h2><p>Keep the whole record, rename the secret, use the same name in the question</p><button class="icon-btn dv-go" data-next>Continue →</button></div>
+    <figure class="dv-fig"><img src="assets/stills/part2.jpg" alt="Still from the explainer video: the renamed question and log"></figure>
+  </div>
+</section>
+
+<section class="page" id="record2">
+  <div class="page-head"><div><div class="kick p2">The method</div><h2>Keep the whole record, not just one line</h2></div>
+    <div class="act"><button class="icon-btn accent" id="r3Play">▶ Play</button></div></div>
+  <div class="grid">
+    <button class="card s4 r3 c-g" data-k="0" style="--k:0">
+      <h3>Keep lines that look important</h3>
+      <div class="lcard"><div class="lr" style="--j:0"><span>customer</span><span><span class="v secret">Alan</span></span></div><div class="lr drop" style="--j:1"><span>plan</span><span>basic</span></div><div class="lr" style="--j:2"><span>status</span><span>online</span></div><div class="lr drop" style="--j:3"><span>device</span><span><b class="ans">porch camera</b></span></div></div>
+      <div class="r3-mark no">✕</div>
+      <div class="r3-bar"><i style="--w:47.5%"></i></div>
+      <div class="r3-pct"><b data-count="47.5" data-dec="1">47.5</b><b>%</b> <span>answer kept</span></div>
+    </button>
+    <button class="card s4 r3 c-b" data-k="1" style="--k:1">
+      <h3>Always keep the name line</h3>
+      <div class="lcard"><div class="lr" style="--j:0"><span>customer</span><span><span class="v secret">Alan</span></span></div><div class="lr" style="--j:1"><span>plan</span><span>basic</span></div><div class="lr drop" style="--j:2"><span>status</span><span>online</span></div><div class="lr drop" style="--j:3"><span>device</span><span><b class="ans">porch camera</b></span></div></div>
+      <div class="r3-mark no">✕</div>
+      <div class="r3-bar"><i style="--w:57.6%"></i></div>
+      <div class="r3-pct"><b data-count="57.6" data-dec="1">57.6</b><b>%</b> <span>answer kept</span></div>
+    </button>
+    <button class="card s4 r3 c-t" data-k="2" style="--k:2">
+      <h3>Keep the whole record</h3>
+      <div class="lcard"><div class="lr" style="--j:0"><span>customer</span><span><span class="v secret">Alan</span></span></div><div class="lr" style="--j:1"><span>plan</span><span>basic</span></div><div class="lr" style="--j:2"><span>status</span><span>online</span></div><div class="lr" style="--j:3"><span>device</span><span><b class="ans">porch camera</b></span></div></div>
+      <div class="r3-mark ok">✓</div>
+      <div class="r3-bar"><i style="--w:100%"></i></div>
+      <div class="r3-pct"><b data-count="100" data-dec="0">100</b><b>%</b> <span>answer kept</span></div>
+    </button>
+  </div>
+  <div class="figcap"><b>Fig. 6.</b> Three ways to shorten the same record; the share of cases whose answer record survives (n = 2,728) [1].</div>
+</section>
+
+<section class="page" id="rule">
+  <div class="page-head"><div><div class="kick p2">The method</div><h2>DARK asks two questions about every line</h2></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="rule" title="Play this step live with the room (G)">🎮 Try it live</button><button class="icon-btn accent" id="rulePlay">▶ Play</button><button class="icon-btn clip-btn" data-clip="clip2_method">▶ Video · 1 min</button></div></div>
+  <div class="grid q2">
+    <div class="card s4 qq"><span class="qq-n c1">1</span><div><b>Is it sensitive?</b><span>Does the line hold a value from the secret list?</span></div></div>
+    <div class="card s4 qq"><span class="qq-n c2">2</span><div><b>Is it needed?</b><span>Is the line inside the record the question asks about?</span></div></div>
+    <div class="card s4 qq checks"><span>✓ no training</span><span>✓ no extra model</span><span>✓ never looks at the answer</span></div>
+  </div>
+  <div class="card">
+    <div class="rule">
+      <div class="mx" id="matrix">
+        <div></div><div class="hd">Needed</div><div class="hd">Not needed</div>
+        <div class="hd row">Sensitive</div>
+        <button class="cell c-rename" data-c="rename" aria-pressed="false"><span class="op"><span class="tag c-rename">R</span>Rename</span><span class="ex"><span class="v secret">Alan</span> → <span class="v alias">User A</span><small>the person we ask about</small></span></button>
+        <button class="cell c-delete" data-c="delete" aria-pressed="false"><span class="op"><span class="tag c-delete">D</span>Delete</span><span class="ex"><span class="v secret">Bob</span> → <span class="v removed">[removed]</span><small>another person, not asked about</small></span></button>
+        <div class="hd row">Harmless</div>
+        <button class="cell c-keep" data-c="keep" aria-pressed="false"><span class="op"><span class="tag c-keep">K</span>Keep</span><span class="ex">device: porch camera<small>Alan's whole record: the answer lives here</small></span></button>
+        <button class="cell c-fill" data-c="fill" aria-pressed="false"><span class="op"><span class="tag c-fill">F</span>Fill</span><span class="ex">status: online<small>harmless, not needed: only if space is left</small></span></button>
+        <div></div><div class="mx-note" style="grid-column:span 2">No training · no extra model · <button class="link-btn" data-goto="fit">How “fill” works →</button></div>
+      </div>
+      <div>
+        <div class="qbox"><div id="ruleQ"></div></div>
+        <div class="log" id="ruleLog"></div>
+      </div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 7.</b> The two questions DARK asks about every line, and the action each pair of answers selects [1].</div>
+</section>
+
+<section class="page" id="steps">
+  <div class="page-head"><div><div class="kick p2">The method</div><h2>DARK step by step: one example</h2></div>
+    <div class="act"><button class="icon-btn" id="stPrev">← Back</button><button class="icon-btn accent" id="stPlay">▶ Play</button><button class="icon-btn" id="stNext">Next →</button></div></div>
+  <div class="stcards" id="stCards"><button class="stc" data-s="1"><span class="stc-n">1</span><b>Split</b><span>cut the log into lines, group them into records</span></button><button class="stc" data-s="2"><span class="stc-n">2</span><b>Find</b><span>find the record the question asks about</span></button><button class="stc" data-s="3"><span class="stc-n">3</span><b>Label</b><span>ask the two questions for every line</span></button><button class="stc" data-s="4"><span class="stc-n">4</span><b>Act</b><span>rename, delete, keep or fill</span></button><button class="stc" data-s="5"><span class="stc-n">5</span><b>Fit</b><span>rename the question too; fit the budget</span></button></div>
+  <div class="grid">
+    <div class="card s8">
+      <div class="qbox"><div id="stQ"></div></div>
+      <div class="log" id="stLog" aria-live="polite"></div>
+    </div>
+    <div class="card s4 st-side">
+      <div class="st-now" id="stNow"></div>
+      <div class="st-legend" id="stLegend"></div>
+      <div class="st-bud" id="stBud"></div>
+      <button class="link-btn" data-goto="fit">Packing the budget in detail →</button>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 8.</b> The five steps of DARK on the running example; each step is a fixed rule, no model is called [1].</div>
+</section>
+
+<section class="page" id="alias">
+  <div class="page-head"><div><div class="kick p2">The method</div><h2>How the map works, and why it needs a key</h2></div>
+    <div class="act">
+      <div class="seg" id="rankSeg"><button data-k="0" aria-pressed="true">No key</button><button data-k="1" aria-pressed="false">Secret key</button></div>
+      <button class="icon-btn" id="rankNew">↻ New key</button>
+      <button class="icon-btn accent" id="rankRun">▶ Run 1,000 keys</button>
+      <button class="icon-btn live-btn" data-live="crack" title="Play this step live with the room (G)">🎮 Try it live</button>
+    </div></div>
+  <div class="grid">
+    <div class="card s12 mapflow" id="mapFlow"></div>
+    <div class="card s8"><div class="chart" data-chart="bipartite" style="height:330px"></div></div>
+    <div class="card s4 hero-card">
+      <div class="k">Names recovered by sorting</div>
+      <div class="big" id="rankBig">100%</div>
+      <div class="chart" data-chart="rank" style="height:90px"></div>
+      <div class="meas"><span>Measured, no key</span><b class="vm">100.0%</b><span>Measured, secret key</span><b class="blue">19.1%</b><span>Pure guessing</span><b>20%</b></div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 9.</b> How the stand-in map is made and why it needs a key; names are a made-up example. Rank attack on 300 cases (4,512 names): 100% recovered without the key, 19.1% with it [1].</div>
+</section>
+
+<section class="page" id="renamewhy">
+  <div class="page-head"><div><div class="kick p2">The method</div><h2>Why rename instead of blanking out</h2></div>
+    <div class="act"><span class="muted ask-l">Ask about:</span><div class="seg" id="nbSeg"><button data-i="0" aria-pressed="false">Alan</button><button data-i="1" aria-pressed="true">Bob</button><button data-i="2" aria-pressed="false">Carol</button></div></div></div>
+  <div class="grid">
+    <div class="card s6">
+      <div class="card-h"><h3 class="teal">3–5 secret accounts in every prompt</h3><span class="muted">LongBench, n = 300</span></div>
+      <div class="chart" data-chart="renamebars" style="height:330px"></div>
+    </div>
+    <div class="card s6 nb">
+      <div class="nb-p blank"><h3>One blank for all</h3><div class="nb-r" data-i="0"><span class="v gone">[REDACTED]</span><b>porch camera</b></div><div class="nb-r" data-i="1"><span class="v gone">[REDACTED]</span><b>hall lamp</b></div><div class="nb-r" data-i="2"><span class="v gone">[REDACTED]</span><b>desk plug</b></div><div class="nb-q">device of <code>[REDACTED]</code>? → <b class="vm" id="nbA">which one?</b></div></div>
+      <div class="nb-p names"><h3>A different name each</h3><div class="nb-r" data-i="0"><span class="v alias">User A</span><b>porch camera</b></div><div class="nb-r" data-i="1"><span class="v alias">User B</span><b>hall lamp</b></div><div class="nb-r" data-i="2"><span class="v alias">User C</span><b>desk plug</b></div><div class="nb-q">device of <code id="nbQ">User B</code>? → <b class="teal" id="nbB">hall lamp</b></div></div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 10.</b> Left: F1 with names vs. one blank; both hide every account in question and log; LongBench variants [16], 300 cases each [1]. Right: made-up example (Alan = User A, Bob = User B, Carol = User C).</div>
+</section>
+
+<section class="page divider" id="sec3">
+  <div class="dv" style="--pc:#0E9F9A">
+    <div class="dv-txt"><div class="dv-n">03</div><h2>The evidence</h2><p>2,728 test cases, every log cut to half its length</p><button class="icon-btn dv-go" data-next>Continue →</button></div>
+    <figure class="dv-fig"><img src="assets/stills/part3.jpg" alt="Still from the explainer video: answer quality against leaks"></figure>
+  </div>
+</section>
+
+<section class="page" id="data">
+  <div class="page-head"><div><div class="kick p3">The evidence</div><h2>Test data</h2></div></div>
+  <div class="grid">
+    <div class="card s7">
+      <div class="tabcap">TABLE I<br><span>Datasets in the test set [1]</span></div>
+      <table class="ptab t1"><thead><tr><th>Dataset</th><th>Type</th><th class="num">Cases</th><th></th></tr></thead><tbody><tr style="--i:0"><td>PEC-Home [2]</td><td>smart-home commands</td><td class="num">426</td><td class="barc"><i style="--w:47.3%"></i></td></tr><tr style="--i:1"><td>SimuHome [3]</td><td>smart-home agent tasks</td><td class="num">312</td><td class="barc"><i style="--w:34.7%"></i></td></tr><tr style="--i:2"><td>SmartBench [4]</td><td>smart-home device states</td><td class="num">490</td><td class="barc"><i style="--w:54.4%"></i></td></tr><tr style="--i:3"><td>PrivacyLens [5]</td><td>privacy in LLM agents</td><td class="num">600</td><td class="barc"><i style="--w:66.7%"></i></td></tr><tr style="--i:4"><td>ToolMem [6]</td><td>LLM agent tool use</td><td class="num">900</td><td class="barc"><i style="--w:100.0%"></i></td></tr>
+        <tr class="tot"><td>Total</td><td></td><td class="num"><b data-count="2728">2,728</b></td><td></td></tr></tbody></table>
+    </div>
+    <div class="card s5 facts"><div class="fact" style="--i:0"><img src="assets/icons/log.png" alt=""><div><b>12.8 secrets per case</b><span>made-up accounts, e-mails, phones</span></div></div><div class="fact" style="--i:1"><img src="assets/icons/plug.png" alt=""><div><b>Budget: 50% of the log</b><span>median log 7,005 tokens</span></div></div><div class="fact" style="--i:2"><img src="assets/icons/bot.png" alt=""><div><b>Reader: Qwen2.5-7B [14]</b><span>Mistral-7B [15] as a check</span></div></div><div class="fact" style="--i:3"><img src="assets/icons/alert.png" alt=""><div><b>Reported separately</b><span>F1 · leaks · answer record kept</span></div></div></div>
+  </div>
+</section>
+
+<section class="page" id="prior">
+  <div class="page-head"><div><div class="kick p3">The evidence</div><h2>Methods we compare with</h2></div>
+    <div class="act"><div class="seg" id="t2seg"><button data-v="t" aria-pressed="true">Table</button><button data-v="m" aria-pressed="false">Map</button></div></div></div>
+  <div class="grid">
+    <div class="card s12" id="t2t">
+      <div class="tabcap">TABLE II<br><span>Compared methods, all run on the same 2,728 cases [1] · click a row to see it on the map</span></div>
+      <table class="ptab t2" id="t2"><thead><tr><th>Method</th><th>Year</th><th>Venue</th><th>Main idea</th></tr></thead><tbody><tr data-id="Selective Context" tabindex="0" style="--i:0"><td><b>Selective Context</b> [8]</td><td>2023</td><td>EMNLP</td><td>drops words that carry little information</td></tr><tr data-id="LLMLingua-2" tabindex="0" style="--i:1"><td><b>LLMLingua-2</b> [7]</td><td>2024</td><td>Findings of ACL</td><td>a trained classifier decides which words to keep</td></tr><tr data-id="LongLLMLingua" tabindex="0" style="--i:2"><td><b>LongLLMLingua</b> [9]</td><td>2024</td><td>ACL</td><td>a small model scores words, guided by the question</td></tr><tr data-id="CPC" tabindex="0" style="--i:3"><td><b>CPC</b> [10]</td><td>2025</td><td>AAAI</td><td>scores each sentence for relevance to the question</td></tr><tr data-id="Provence" tabindex="0" style="--i:4"><td><b>Provence</b> [11]</td><td>2025</td><td>ICLR</td><td>removes sentences that do not help answer the question</td></tr><tr data-id="Quito-X" tabindex="0" style="--i:5"><td><b>Quito-X</b> [12]</td><td>2025</td><td>Findings of EMNLP</td><td>keeps the words most related to the question</td></tr><tr data-id="LexComp_preprint" tabindex="0" style="--i:6"><td><b>LexComp</b> [13]</td><td>2026</td><td>arXiv preprint</td><td>fixed word rules, no model</td></tr><tr data-id="mask_llmlingua2" tabindex="0" style="--i:7"><td><b>Masking + LLMLingua-2</b> </td><td>—</td><td>our baseline</td><td>blacks out every secret, then compresses</td></tr></tbody></table>
+    </div>
+    <div class="card s8 t2m" hidden><div class="chart" data-chart="prior" style="height:470px"></div></div>
+    <div class="card s4 t2m" id="priorCard" hidden></div>
+  </div>
+</section>
+
+<section class="page" id="frontier">
+  <div class="page-head"><div><div class="kick p3">The evidence</div><h2>All methods on one chart</h2></div>
+    <div class="act"><button class="icon-btn clip-btn" data-clip="clip3_evidence">▶ Video · 1 min</button></div></div>
+  <div class="filters" role="group" aria-label="Chart controls">
+    <div class="seg" id="buildSeg">
+      <button data-b="1" aria-pressed="false">1 · Send all</button><button data-b="2" aria-pressed="false">2 · Compressors</button>
+      <button data-b="3" aria-pressed="false">3 · Masking</button><button data-b="4" aria-pressed="true">4 · DARK</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" id="qtSeg">
+      <button data-q="all" aria-pressed="true">All</button><button data-q="multi" aria-pressed="false">Names a secret</button><button data-q="needle" aria-pressed="false">Names a record ID</button>
+    </div>
+    <span class="sep"></span>
+    <button class="chip" data-f="native" aria-pressed="false"><span class="box"></span>Own-length runs</button>
+    <button class="chip" data-f="abl" aria-pressed="false"><span class="box"></span>Ablations</button>
+  </div>
+  <div class="grid">
+    <div class="card s8" data-table="frontier">
+      <div class="card-h"><div class="legend" id="frontierLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="frontier" style="height:360px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="s4 stack">
+      <div class="card stat t"><div class="k">Same answer quality</div><div class="big2"><span data-count="0.494" data-dec="3">0.494</span> <small>vs</small> <span class="violet">0.483</span></div><div class="muted">F1, DARK vs Quito-X: the gap is within the noise, at <b>48.9%</b> vs <b>50.0%</b> of the log length</div></div>
+      <div class="card stat c"><div class="k">No leaks</div><div class="big2"><span class="teal">0%</span> <small>vs</small> <span class="vm"><span data-count="98.1" data-dec="1">98.1</span>%</span></div><div class="muted">cases with a secret value in the prompt</div></div>
+      <div class="card"><div class="card-h"><h3>DARK vs Quito-X</h3></div><div id="duel"></div></div>
+    </div>
+      <div class="card s12 lenc">
+      <div class="card-h"><h3>Prompt length: share of the original log</h3><span class="muted">mean context tokens · the full log averages 8,482</span></div>
+      <div class="lnbars"><div class="lnb g" style="--i:0"><span class="lnb-n">Send everything</span><span class="lnb-t"><i style="--w:100.0%"></i></span><b>100.0%</b><span class="lnb-k">8,482</span></div><div class="lnb v" style="--i:1"><span class="lnb-n">LexComp</span><span class="lnb-t"><i style="--w:68.6%"></i></span><b>68.6%</b><span class="lnb-k">5,817</span></div><div class="lnb v" style="--i:2"><span class="lnb-n">Quito-X</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,242</span></div><div class="lnb v" style="--i:3"><span class="lnb-n">CPC</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,242</span></div><div class="lnb v" style="--i:4"><span class="lnb-n">Provence</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,242</span></div><div class="lnb v" style="--i:5"><span class="lnb-n">LongLLMLingua</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,241</span></div><div class="lnb v" style="--i:6"><span class="lnb-n">LLMLingua-2</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,242</span></div><div class="lnb g" style="--i:7"><span class="lnb-n">Masking + LLMLingua-2</span><span class="lnb-t"><i style="--w:50.0%"></i></span><b>50.0%</b><span class="lnb-k">4,242</span></div><div class="lnb v" style="--i:8"><span class="lnb-n">Selective Context</span><span class="lnb-t"><i style="--w:47.8%"></i></span><b>47.8%</b><span class="lnb-k">4,055</span></div><div class="lnb t" style="--i:9"><span class="lnb-n">DARK</span><span class="lnb-t"><i style="--w:48.9%"></i></span><b>48.9%</b><span class="lnb-k">4,146</span></div></div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 11.</b> Answer quality vs. leaks for every method; Qwen2.5-7B [14], 50% budget, 2,728 cases. DARK vs. Quito-X [12]: Δ F1 +0.0107 [−0.0091, +0.0304] [1]. Prompt length = mean context tokens over the original log [1].</div>
+</section>
+
+<section class="page" id="cost">
+  <div class="page-head"><div><div class="kick p3">The evidence</div><h2>What hiding costs, and a direct leak test</h2></div>
+    <div class="act"><div class="seg" id="readerSeg"><button data-r="0" aria-pressed="true">Reader: Qwen2.5-7B</button></div></div></div>
+  <div class="grid">
+    <div class="card s7" data-table="waterfall">
+      <div class="card-h"><h3>Where the F1 goes</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="cost-tot">F1 lost against sending everything: <b id="costBig">−0.1144</b> <span class="muted num" id="costCi">95% CI [−0.1319, −0.0971]</span></div>
+      <div class="chart" data-chart="waterfall" style="height:330px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s5 xt">
+      <div class="card-h"><h3>Ask a model to find the secret values</h3><button class="icon-btn accent" id="atkRun" style="margin-left:auto">▶ Run the attack</button></div>
+      <div class="xt2">
+        <div><div class="waffle w10" id="wafA"></div><div class="big vm" id="wafAn">?</div><div class="muted">found in the original log</div></div>
+        <div><div class="waffle w10" id="wafB"></div><div class="big blue" id="wafBn">?</div><div class="muted">found in DARK's prompt<br>95% upper bound 0.1%</div></div>
+      </div>
+      <div class="muted xt-n">each square = 1% of secret values</div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 12.</b> Left: F1 lost against sending everything (−0.1144 = −0.0931 hiding −0.0213 cutting). Right: extraction test; DARK 0.0%, 95% upper bound 0.1% [1].</div>
+</section>
+
+<section class="page" id="when">
+  <div class="page-head"><div><div class="kick p3">The evidence</div><h2>Results depend on the question</h2></div>
+    <div class="act">
+      <div class="seg" id="whenSeg"><button data-w="split" aria-pressed="true">By question type</button><button data-w="rename" aria-pressed="false">Rename vs delete</button></div>
+      
+    </div></div>
+  <div class="grid qt2">
+    <div class="card s6 qt id"><div class="qt-h"><img src="assets/icons/log_white.png" alt=""><div><b>Question names a record ID</b><span><span data-count="1228">1,228</span> cases</span></div></div>
+      <div class="qbubble">e.g. Which device is in record <b class="teal">#0266</b>?</div><div class="qt-why teal">the record number is not secret</div>
+      <div class="qt-big teal">+0.12 to +0.42</div><div>F1 ahead of every published method</div>
+      <div class="qt-len"><span>Prompt length</span><b class="teal">DARK 49.5%</b><span>vs published methods 50.0%</span><span class="muted">of an 8,010-token log</span></div></div>
+    <div class="card s6 qt sc"><div class="qt-h"><img src="assets/icons/lock_white.png" alt=""><div><b>Question names a secret</b><span><span data-count="1500">1,500</span> cases</span></div></div>
+      <div class="qbubble">e.g. Which device belongs to <b class="vm">Alan</b>?</div><div class="qt-why vm">the name is secret</div>
+      <div class="qt-big vm">89.5–100%</div><div>leak rate of every method that scores higher</div>
+      <div class="qt-len"><span>Prompt length</span><b class="teal">DARK 48.4%</b><span>vs published methods 50.0%</span><span class="muted">of an 8,868-token log</span></div></div>
+  </div>
+  <div class="qt-note"><b>Renaming alone does not fix a compressor:</b> Quito-X on the renamed log loses 0.040 F1</div>
+  <div class="card" data-table="split" id="whenCard">
+    <div class="card-h"><div class="legend" id="whenLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+    <div class="chart" data-chart="split" style="height:330px"></div>
+    <div class="chart" data-chart="rename" style="height:330px" hidden></div>
+    <div class="tbl-view"></div>
+  </div>
+  <div class="figcap">Results split by what the question names (1,228 and 1,500 cases); example questions simplified [1]. Prompt length = mean context tokens over the original log; every method gets a 50% budget, and LexComp, which sets its own length, keeps 67.6% and 69.4%.</div>
+</section>
+
+<section class="page divider" id="sec4">
+  <div class="dv" style="--pc:#6C5CE7">
+    <div class="dv-txt"><div class="dv-n">04</div><h2>Scope &amp; limits</h2><p>What can break it, and what comes next</p><button class="icon-btn dv-go" data-next>Continue →</button></div>
+    <figure class="dv-fig"><img src="assets/stills/part4.jpg" alt="Still from the explainer video: the two failure modes"></figure>
+  </div>
+</section>
+
+<section class="page" id="recall">
+  <div class="page-head"><div><div class="kick p4">Scope &amp; limits</div><h2>Two things can break it</h2></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="catch" title="Play this step live with the room (G)">🎮 Try it live</button></div></div>
+  <div class="grid">
+    <div class="card s5 brk long">
+      <div class="brk-h"><img src="assets/icons/log_white.png" alt=""><h3>1 · Very long records</h3></div>
+      <div class="lr-wrap">
+        <div class="lr-stack"><div class="lr-bud"><span>budget</span></div><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i><i style="--j:7"></i><i style="--j:8"></i><i style="--j:9"></i><i style="--j:10"></i><i style="--j:11"></i><i style="--j:12"></i><i style="--j:13"></i><i style="--j:14"></i><i class="ans"></i><span class="lr-ans">the answer</span></div>
+        <div class="lr-txt"><b class="lr-big">&gt; 20 lines</b><span class="muted">F1 when the question names a secret</span><b class="vm lr-f1">0.370 → 0.257</b><span>the answer falls outside the budget</span></div>
+      </div>
+    </div>
+    <div class="card s7 brk miss">
+      <div class="brk-h"><img src="assets/icons/alert_white.png" alt=""><h3>2 · A missed value</h3></div>
+      <div class="muted">example: Alan's phone number is not on the secret list</div>
+      <div class="mrows">
+        <div class="mr"><span>name</span><span class="v alias">[User A]</span><b class="teal">✓ on the list</b></div>
+        <div class="mr"><span>e-mail</span><span class="v alias">[Email A]</span><b class="teal">✓ on the list</b></div>
+        <div class="mr bad"><span>phone</span><span class="v secret">+1-202-555-0185</span><b class="vm">✕ missed</b></div>
+      </div>
+      <div class="slider-row">
+        <label for="recallP" style="font-size:14px;font-weight:650">Detector misses</label>
+        <input type="range" id="recallP" min="0" max="10" step="0.5" value="1">
+        <span class="readout" id="recallOut"></span>
+      </div>
+      <div class="miss-out"><div class="waffle w10" id="waffle"></div><div><div class="big vm" id="recallBig">8</div><div class="muted">cases out of 100 leak<br>1 in 100 missed → 7.8% · 1 in 10 → 58.4%</div></div></div>
+    </div>
+  </div>
+  <div class="figcap"><b>Fig. 13.</b> Two failure modes: a record longer than the budget, and a secret value the detector misses (500 cases); made-up example [1].</div>
+</section>
+
+<section class="page" id="future">
+  <div class="page-head"><div><div class="kick p4">Scope &amp; limits</div><h2>Future work</h2></div></div>
+  <div class="grid fw">
+    <div class="card s6 fwc" style="--i:0"><span class="fw-n">1</span><b>For very long records</b><p>Keep only the part of the record the question needs, so the answer always fits in the budget.</p><div class="fw-pic long" aria-hidden="true"><i></i><i></i><i class="a"></i></div></div>
+    <div class="card s6 fwc" style="--i:1"><span class="fw-n">2</span><b>For missed values</b><p>Scan the outgoing prompt one last time for anything that still looks like an account, e-mail or phone, and hide it.</p><div class="fw-pic scan" aria-hidden="true"><span class="v secret">+1-202-555-0185</span><span class="v alias">[Phone A]</span></div></div>
+  </div>
+  <div class="figcap">All results so far are on constructed logs, one question at a time [1].</div>
+</section>
+
+<section class="page" id="conclusion">
+  <div class="page-head"><div><div class="kick p0">Conclusion</div><h2>Conclusion</h2></div></div>
+  <div class="ccl"><div class="card cc" style="--pc:#E5484D;--i:0"><span class="cc-n">1</span><div><b>The secret is also the question's pointer</b><span>blacking it out breaks the question; compression drops the answer</span></div></div><div class="card cc" style="--pc:#F2A007;--i:1"><span class="cc-n">2</span><div><b>Keep the record, rename the secret</b><span>one keyed map, used in the log and in the question</span></div></div><div class="card cc" style="--pc:#0E9F9A;--i:2"><span class="cc-n">3</span><div><b>Same quality, no leaks</b><span>F1 0.494 vs 0.483 at half the length · 0% vs 98.1% leaks</span></div></div></div>
+</section>
+
+<section class="page" id="thanks">
+  <div class="cover thanks-p">
+    <h1 class="cover-t">Thank you</h1>
+    <div class="cover-s">Questions welcome</div>
+    <a class="gh" href="https://github.com/firesaku/PrivTrim-IoT" target="_blank" rel="noopener">github.com/firesaku/PrivTrim-IoT</a>
+  </div>
+</section>
+
+<section class="page" id="refs">
+  <div class="page-head"><div><div class="kick p0">References</div><h2>References</h2></div></div>
+  <ol class="refs"><li><span class="rn">[1]</span><span>Y. Wen and S. Zeng, “Keeping the referent in the DARK: Anchor-preserving prompt compression for privacy-aware inference on IoT logs,” COSC 723 Project Report, Khalifa Univ., Abu Dhabi, UAE, Dec. 2026. [Online]. Available: <a href="https://github.com/firesaku/PrivTrim-IoT" target="_blank" rel="noopener">https://github.com/firesaku/PrivTrim-IoT</a></span></li><li><span class="rn">[2]</span><span>Y. Shan, Z. Liu, S. Li, B. Qian, J. Yao, Y. Guo, and H. Wang, “PEC-Home: Interpretation of progressively elliptical commands in smart homes,” in Findings Assoc. Comput. Linguistics: ACL 2026, 2026, arXiv:2606.18636.</span></li><li><span class="rn">[3]</span><span>G. Seo, J. Yang, J. Pyo, N. Kim, J. Lee, and Y. Jo, “SimuHome: A temporal- and environment-aware benchmark for smart home LLM agents,” in Proc. Int. Conf. Learn. Represent. (ICLR), 2026, arXiv:2509.24282.</span></li><li><span class="rn">[4]</span><span>Q. Zou, Z. Yan, Z. Xu, K. Gao, J. Xiao, and Y. Jiang, “SmartBench: Evaluating LLMs in smart homes with anomalous device states and behavioral contexts,” arXiv:2603.06636, 2026.</span></li><li><span class="rn">[5]</span><span>Y. Shao, T. Li, W. Shi, Y. Liu, and D. Yang, “PrivacyLens: Evaluating privacy norm awareness of language models in action,” in Proc. Adv. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track, 2024, arXiv:2409.00138.</span></li><li><span class="rn">[6]</span><span>Y. Xiao, Y. Li, H. Wang, Y. Tang, and Z. Z. Wang, “ToolMem: Enhancing multimodal agents with learnable tool capability memory,” arXiv:2510.06664, 2025.</span></li><li><span class="rn">[7]</span><span>Z. Pan et al., “LLMLingua-2: Data distillation for efficient and faithful task-agnostic prompt compression,” in Findings Assoc. Comput. Linguistics: ACL 2024, 2024.</span></li><li><span class="rn">[8]</span><span>H. Jiang, Q. Wu, X. Luo, D. Zhang, C.-Y. Lin, and Y. Yang, “LongLLMLingua: Accelerating and enhancing LLMs in long context scenarios via prompt compression,” in Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL), 2024.</span></li><li><span class="rn">[9]</span><span>Y. Li, B. Dong, F. Guerin, and C. Lin, “Compressing context to enhance inference efficiency of large language models,” in Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP), 2023.</span></li><li><span class="rn">[10]</span><span>B. Liskavets, M. Ushakov, S. Roy, M. Klibanov, A. Etemad, and S. Luke, “Prompt compression with context-aware sentence encoding for fast and improved LLM inference,” in Proc. AAAI Conf. Artif. Intell., 2025.</span></li><li><span class="rn">[11]</span><span>N. Chirkova, T. Formal, V. Nikoulina, and S. Clinchant, “Provence: Efficient and robust context pruning for retrieval-augmented generation,” in Proc. Int. Conf. Learn. Represent. (ICLR), 2025.</span></li><li><span class="rn">[12]</span><span>Y. Wang et al., “QUITO-X: A new perspective on context compression from the information bottleneck theory,” in Findings Assoc. Comput. Linguistics: EMNLP 2025, 2025, pp. 6841–6856.</span></li><li><span class="rn">[13]</span><span>S. Chokshi, “Lexical prompt compression for large language models: A training-free, deterministic pipeline with empirical Pareto analysis across eleven task categories,” arXiv:2609.13154, 2026.</span></li><li><span class="rn">[14]</span><span>Qwen Team, “Qwen2.5 technical report,” arXiv:2412.15115, 2024.</span></li><li><span class="rn">[15]</span><span>A. Q. Jiang et al., “Mistral 7B,” arXiv:2310.06825, 2023.</span></li><li><span class="rn">[16]</span><span>Y. Bai et al., “LongBench: A bilingual, multitask benchmark for long context understanding,” in Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL), 2024.</span></li></ol>
+</section>
+
+<section class="page" id="credits">
+  <div class="page-head"><div><div class="kick p0">Image credits</div><h2>Image credits</h2></div></div>
+  <div class="card"><div class="credits" id="credits"></div></div>
+</section>
+
+<section class="page" id="demo">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>One question, four ways to send it</h2></div>
+    <div class="act"></div></div>
+  <div class="card">
+    <div class="demo-ctl">
+      <div class="seg" id="demoSeg" role="group" aria-label="Prompt construction">
+        <button data-m="orig" aria-pressed="true">Original</button><button data-m="mask" aria-pressed="false">Black out</button>
+        <button data-m="shorten" aria-pressed="false">Shorten</button><button data-m="dark" aria-pressed="false">DARK</button>
+      </div>
+      <button class="icon-btn accent" id="demoPlay">▶ Watch DARK work</button>
+      <div class="steps" id="demoSteps"></div>
+    </div>
+    <div class="demo">
+      <div>
+        <div class="qbox"><div id="demoQ"></div></div>
+        <div class="log" id="demoLog" aria-live="polite"></div>
+      </div>
+      <div class="verdict" id="demoVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="fixes">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>Three fixes, measured</h2></div>
+    <div class="act"><button class="icon-btn accent" id="revealAll">Reveal all</button><button class="icon-btn" id="hideAll">Hide</button></div></div>
+  <div class="vs3" id="fixCols"></div>
+  <div class="foot-note">Click a column to reveal · all 2,728 cases · half-length budget · bar = F1 · ring = cases that leak</div>
+</section>
+
+<section class="page" id="fit">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>What “fill” means: pack the budget</h2></div>
+    <div class="act"><button class="icon-btn accent" id="fitPlay">▶ Pack it</button></div></div>
+  <div class="grid">
+    <div class="card s6">
+      <div class="card-h"><h3>Step 4 · Act marks every line</h3></div>
+      <div class="fit-key"><span><span class="tag c-rename">R</span>rename</span><span><span class="tag c-delete">D</span>delete</span><span><span class="tag c-keep">K</span>keep</span><span><span class="tag c-fill">F</span>fill = harmless, not needed</span></div>
+      <div class="fitlist" id="fitList"></div>
+    </div>
+    <div class="card s6">
+      <div class="card-h"><h3>Step 5 · Fit packs the budget</h3></div>
+      <div class="slider-row"><label for="fitB" style="font-size:14px;font-weight:650">Budget</label><input type="range" id="fitB" min="20" max="80" step="5" value="50"><span class="readout" id="fitOut"></span></div>
+      <div class="fitbar" id="fitBar"></div>
+      <ol class="fit-steps" id="fitSteps">
+        <li><span class="n rec">1</span><span><b>Alan's record goes in first,</b> before anything else.</span></li>
+        <li><span class="n fill">2</span><span><b>Fill lines go in</b> one by one, until the budget is full.</span></li>
+        <li><span class="n out">3</span><span><b>The rest is left out.</b></span></li>
+      </ol>
+      <div class="fit-sum" id="fitSum" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Made-up example log · numbers on the right are tokens per line · the bar is the whole original log</div>
+</section>
+
+<section class="page" id="record">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>All three links must hold</h2></div></div>
+  <div class="grid">
+    <div class="card s3">
+      <div class="card-h"><h3>What is protected</h3></div>
+      <div class="opts" id="recOpts">
+        <button data-r="0" aria-pressed="false"><b>Nothing</b><span>rank lines only</span></button>
+        <button data-r="1" aria-pressed="false"><b>Name line</b><span>one line</span></button>
+        <button data-r="2" aria-pressed="true"><b>Whole record</b><span>DARK</span></button>
+      </div>
+    </div>
+    <div class="card s4"><div class="card-h"><h3>Inside one record</h3></div><div class="chart" data-chart="recdiag" style="height:270px"></div></div>
+    <div class="card s5" data-table="retain">
+      <div class="card-h"><h3>Answer record kept</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart-extra recbig"><div class="big" id="recPct">100%</div><div class="waffle w10" id="recWaffle"></div></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s12" data-table="ri">
+      <div class="card-h"><h3>All three links must hold</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="ri" style="height:250px"></div>
+      <div class="tbl-view"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="setup">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>How one test runs</h2></div></div>
+  <div class="grid">
+    <div class="card s12"><div class="flowbox" id="setupFlow"></div><div class="flowinfo" id="setupInfo"></div></div>
+    <div class="card s12" data-table="dataset">
+      <div class="card-h"><h3>Six log sources</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="dataset" style="height:250px"></div>
+      <div class="tbl-view"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="persrc">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>It holds across six log sources</h2></div></div>
+  <div class="grid">
+    <div class="card s7">
+      <div class="card-h"><h3>F1 by source · click a row</h3><div class="tb ramp"><span>0</span><i id="rampBar"></i><span>0.9</span></div></div>
+      <div id="heat" style="overflow-x:auto"></div>
+    </div>
+    <div class="card s5">
+      <div id="detail"></div>
+      <div class="legend" id="detailLegend"></div>
+      <div class="chart" data-chart="persource" style="height:260px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="budget">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>DARK leads at every budget</h2></div></div>
+  <div class="grid">
+    <div class="card s8" data-table="budget">
+      <div class="card-h"><div class="legend" id="budgetLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="budget" style="height:380px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s4 hero-card">
+      <div class="k">Keep this share of the log</div>
+      <input type="range" id="budP" min="0" max="4" step="1" value="3" aria-label="Budget">
+      <div class="big" id="budBig">50%</div>
+      <div class="muted num" id="budTok">3,869 tokens</div>
+      <div id="budBars" class="budbars"></div>
+      <div class="muted" style="font-size:12px">Main set · 112 cases</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="design">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>Both choices help — renaming helps more</h2></div></div>
+  <div class="card" data-table="factorial">
+    <div class="card-h"><div class="legend"><span><i class="sw" style="background:var(--dark)"></i>Rename</span><span><i class="sw" style="background:var(--g1)"></i>Delete</span></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+    <div class="chart" data-chart="factorial" style="height:400px"></div>
+    <div class="tbl-view"></div>
+  </div>
+</section>
+
+<section class="page" id="limits">
+  <div class="page-head"><div><div class="kick p0">Backup</div><h2>What else limits the claim</h2></div></div>
+  <div class="grid">
+    <div class="card s5" data-table="block">
+      <div class="card-h"><h3>Large records</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="block" style="height:320px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s7">
+      <div class="card-h"><h3>Tested vs not tested</h3><div class="legend" style="margin-left:auto"><span class="badge m">✓ measured</span><span class="badge u">— not measured</span></div></div>
+      <div class="tiles" id="scopeTiles"></div>
+      <div class="built">Built logs · one question at a time · no real customer data</div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · PLAY -->
+<!-- game home: not a page; each game moves into its talk page when opened -->
+<div id="play" hidden>
+  <div class="page-head"><div><div class="kick">Bonus · play</div><h2>Your turn: play the three roles</h2></div>
+    <div class="act"><div class="xp" id="xp"></div></div></div>
+  <div class="lvls" id="lvls" role="tablist" aria-label="Game levels">
+    <button class="lvl" role="tab" data-g="rule" aria-selected="true"><span class="lv-n">1</span><span class="lv-t"><b>Be the rule</b><span>Sort 12 log pieces before the prompt is sent</span></span><span class="lv-b" data-b="rule"></span></button>
+    <button class="lvl" role="tab" data-g="crack" aria-selected="false"><span class="lv-n">2</span><span class="lv-t"><b>Be the attacker</b><span>Undo the aliases — with and without a key</span></span><span class="lv-b" data-b="crack"></span></button>
+    <button class="lvl" role="tab" data-g="catch" aria-selected="false"><span class="lv-n">3</span><span class="lv-t"><b>Be the detector</b><span>Catch every secret before it reaches the chatbot</span></span><span class="lv-b" data-b="catch"></span></button>
+  </div>
+
+  <!-- level 1 -->
+  <div class="game" id="gRule">
+    <div class="grid">
+      <div class="card s7 g-main">
+        <div class="g-hud"><span>Piece <b id="r1n">0 / 12</b></span><span>Score <b id="r1s">0</b></span><span>Streak <b id="r1c">×0</b></span><span class="g-sp"></span><button class="icon-btn" id="r1auto" hidden>⏩ Let the rule finish</button><button class="icon-btn accent" id="r1go">▶ Start</button></div>
+        <div class="qbox r1q">Which device belongs to <span class="v secret" id="r1qa"></span>?</div>
+        <div class="r1card" id="r1card"></div>
+        <div class="r1clock"><i id="r1clock"></i></div>
+        <div class="r1mx" id="r1mx">
+          <div></div><div class="hd">Needed by the question</div><div class="hd">Not needed</div>
+          <div class="hd row">Sensitive</div>
+          <button class="r1b c-rename" data-op="rename"><kbd>1</kbd><span class="tag c-rename">R</span>Rename</button>
+          <button class="r1b c-delete" data-op="delete"><kbd>2</kbd><span class="tag c-delete">D</span>Delete</button>
+          <div class="hd row">Harmless</div>
+          <button class="r1b c-keep" data-op="keep"><kbd>3</kbd><span class="tag c-keep">K</span>Keep</button>
+          <button class="r1b c-fill" data-op="fill"><kbd>4</kbd><span class="tag c-fill">F</span>Fill if space</button>
+        </div>
+        <div class="r1fb" id="r1fb" aria-live="polite"></div>
+      </div>
+      <div class="card s5">
+        <div class="card-h"><h3>The prompt you are building</h3><span class="leakc" id="r1leak"></span></div>
+        <div class="log r1log" id="r1log"></div>
+        <div id="r1end"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 2 -->
+  <div class="game" id="gCrack" hidden>
+    <div class="grid">
+      <div class="card s8">
+        <div class="g-hud"><div class="seg" id="c2seg"><button data-k="0" aria-pressed="true">Round A · no key</button><button data-k="1" aria-pressed="false">Round B · secret key</button></div><span class="g-sp"></span>
+          <button class="icon-btn" id="c2sort" title="Pair each alias with the account at the same sorted position">🔧 Sorting attack</button><button class="icon-btn accent" id="c2lock">🔒 Lock in</button></div>
+        <div class="c2board" id="c2board"></div>
+        <div class="r1fb" id="c2fb" aria-live="polite"></div>
+      </div>
+      <div class="card s4">
+        <div class="card-h"><h3>Your mission</h3></div>
+        <div class="c2brief" id="c2brief"></div>
+        <div class="c2res" id="c2res"></div>
+        <button class="icon-btn" id="c2run" style="width:100%;margin-top:10px">▶ Run the sorting attack on 1,000 keys</button>
+        <div id="c2sim"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 3 -->
+  <div class="game" id="gCatch" hidden>
+    <div class="card">
+      <div class="g-hud"><span>Time <b id="c3t">45</b>s</span><span>Caught <b id="c3c">0</b></span><span>False alarms <b id="c3f">0</b></span><span class="vm">Leaked <b id="c3l">0</b></span><span class="g-sp"></span>
+        <span class="muted" style="font-size:12.5px">Click account numbers and names. Leave everything else.</span><button class="icon-btn accent" id="c3go">▶ Start</button></div>
+      <div class="belt" id="belt"><div class="belt-wall"><span>☁ Chatbot<br><small>outside</small></span></div><div class="belt-in">🏢 Inside the company</div><div class="belt-over" id="c3over"></div></div>
+      <div class="r1fb" id="c3fb" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<aside class="notes" id="notes" aria-label="Speaker notes"><h5 id="notesH">Speaker notes</h5><ol id="notesList"></ol></aside>
+
+<dialog id="vid"><button class="close" id="vidClose">Close ✕</button><video id="vidEl" controls preload="none"></video></dialog>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="credits.js"></script>
+<script src="app.js"></script>
+<script src="play.js"></script>
+<script src="deck_notes.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

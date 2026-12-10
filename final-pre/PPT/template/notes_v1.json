@@ -1,0 +1,132 @@
+[
+ {
+  "n": 1,
+  "title": "Keeping the Referent in the DARK",
+  "notes": "Good morning. I'm Yukun Wen, presenting with Shijie Zeng. The talk is about a small conflict that appears whenever someone pastes a device log into a language model and asks about one customer: the identifier we must hide is the same identifier the question needs. Four one-minute clips carry the story; I'll stop after each one to go deeper."
+ },
+ {
+  "n": 2,
+  "title": "Where these logs come from",
+  "notes": "Background. Consumer IoT deployments produce operational logs: speakers, cameras, doorbells, locks, thermostats, hubs, plugs and routers each report what they did, when, and for which account. These are real products of the kind that feed such logs. What matters is what every record carries: account handles, device serials and contact fields. The logs are long; one excerpt in our benchmark reaches 19,838 tokens. Our benchmark builds such logs from five public corpora: three smart-home benchmarks and two on language-model agents."
+ },
+ {
+  "n": 3,
+  "title": "How a log reaches a language model",
+  "notes": "How does such a log end up in a model prompt? Devices in the home report to the vendor's cloud, which aggregates events per account into an operational log. When something goes wrong, an operator or support engineer exports the log and asks a language model about one customer: which device is bound to this account? The model service sits outside the company. So the account the question names is itself the value that must not cross that boundary. Part 1 shows why the two standard fixes both fail here."
+ },
+ {
+  "n": 4,
+  "title": "Roadmap: four parts, one clip each",
+  "notes": "Each part opens with a one-minute clip from our explainer video, then two or three slides of detail. Problem, method, evidence, and where the method applies and where it does not."
+ },
+ {
+  "n": 5,
+  "title": "The problem",
+  "notes": "Part one: the problem."
+ },
+ {
+  "n": 6,
+  "title": "One string, two jobs",
+  "notes": "Play the clip (click the video). It shows the scene and the two standard fixes."
+ },
+ {
+  "n": 7,
+  "title": "Setting: dense logs, one question",
+  "notes": "The benchmark: 2,728 cases built from six public sources. Each prompt is a long device log, median about 7,000 tokens, with about thirteen protected values injected. The question names exactly one entity. Important: the answer sits in the queried entity's record in 100% of cases because the constructor builds it that way. That is a design condition of the benchmark, not a claim about logs in the wild."
+ },
+ {
+  "n": 8,
+  "title": "Threat model: who sees the prompt",
+  "notes": "Before the fixes, who are we protecting against. The operator holds the logs, the list of protected values and the alias key; all compression runs on its side. Only the prompt crosses the boundary: the rewritten question, the compressed log and a fixed system message. The adversary is whoever sees that prompt: the model provider, its logs or caches. That is the adversary our privacy claim is stated against. We also measure a rank attacker who knows which values are in a case; that comes back in part two. Out of scope: linking many prompts, inferring facts that were never written, and anyone holding the alias map. A value counts as leaked if it appears whole, as a fragment of six characters, eight for phones, or paraphrased, in the complete input or in the answer."
+ },
+ {
+  "n": 9,
+  "title": "Both fixes fail, for opposite reasons",
+  "notes": "Masking: delete or black out the account. Nothing leaks, but the question now points at nothing. Masking followed by LLMLingua-2 scores F1 0.1712. Compression: rank lines by redundancy and keep half. The answer line looks ordinary, so the record that carries it is dropped in 11 to 54 percent of cases, and the account itself survives: published compressors leak in 88.8 to 100 percent of cases. Neither warns you; every method still prints an answer."
+ },
+ {
+  "n": 10,
+  "title": "The method",
+  "notes": "Part two: the method."
+ },
+ {
+  "n": 11,
+  "title": "Protect the record; four operations",
+  "notes": "Play the clip. It covers the record observation and the two-by-two rule."
+ },
+ {
+  "n": 12,
+  "title": "Protect the record, not the line",
+  "notes": "The answer lives in the queried account's record, usually several lines below the account line. A redundancy-only order keeps that record 47.5% of the time. Protecting only the account line raises it to 57.6%. Protecting the whole record keeps it every time. On account questions the account and answer are always on different lines; on record-ID questions 43.6% are."
+ },
+ {
+  "n": 13,
+  "title": "DARK: four operations on two labels",
+  "notes": "Each unit of the log gets two yes/no labels: is it sensitive, and does the question need it? Relevance is read from the question alone, as the record block that mentions the queried entity. Sensitive and needed: alias it. Sensitive and not needed: delete. Needed and harmless: keep. Everything else refills the remaining budget. No training, no model call, and it never looks at the reference answer."
+ },
+ {
+  "n": 14,
+  "title": "One shared, keyed alias map",
+  "notes": "Two details make the renaming work. First, the question is rewritten with the same map, so the question and the log still name the same account. Second, aliases are assigned with a secret key. If they were assigned in sorted order, an attacker who sorts the aliases recovers every one: 100%. With the key, the rank attack recovers 19.1%, 864 of 4,512, about the same as guessing one in five."
+ },
+ {
+  "n": 15,
+  "title": "The evidence",
+  "notes": "Part three: the evidence."
+ },
+ {
+  "n": 16,
+  "title": "Same accuracy, nothing leaked",
+  "notes": "Play the clip. It covers the keyed map, the main scatter and the cost decomposition."
+ },
+ {
+  "n": 17,
+  "title": "Every arm on one chart: quality vs. leakage",
+  "notes": "Every arm from the external-baselines table on the same 2,728 cases with Qwen2.5-7B at a 50% budget. Top-left is where you want to be. DARK reaches F1 0.4937; Quito-X, the strongest compressor, 0.4831. The difference, +0.0107 with interval minus 0.0091 to plus 0.0304, is within the noise. But Quito-X leaves a protected value recoverable in 98.1% of cases, DARK in 0%. Every published compressor sits at 88.8 to 100%."
+ },
+ {
+  "n": 18,
+  "title": "What hiding costs; a direct leak test",
+  "notes": "Hiding the account does cost accuracy against sending it openly: minus 0.1144 F1 in total. Almost all of it, minus 0.0931, comes from the hiding itself; only minus 0.0213 comes from halving the log. And the zero leakage was tested directly: asked to find the protected values, a model recovers 36.4% of them from the original log and none from DARK's prompt, with a 95% upper bound of 0.1%."
+ },
+ {
+  "n": 19,
+  "title": "The utility result depends on the question",
+  "notes": "The aggregate hides which half is which. On the 1,228 questions that name an ordinary record identifier, DARK leads every compressor by 0.1196 to 0.4198 F1 and matches the uncompressed prompt at half its length. On the 1,500 that name a protected account, compressors score higher than DARK, but every one of them leaks on 89.5 to 100% of those cases. Aliasing alone does not rescue a compressor: Quito-X run on the aliased passage costs 0.0402 F1."
+ },
+ {
+  "n": 20,
+  "title": "Scope & limits",
+  "notes": "Part four: scope and limits."
+ },
+ {
+  "n": 21,
+  "title": "Where it applies",
+  "notes": "Play the clip. It covers where renaming matters, two failure modes, and the close."
+ },
+ {
+  "n": 22,
+  "title": "Renaming pays when several accounts share a prompt",
+  "notes": "When does renaming matter most? When several protected accounts end up in the same prompt. In the LongBench variants every prompt keeps three to five protected accounts. Both arms here hide every account in the question and in the log; the only difference is the replacement. A single placeholder collapses all the accounts into one token, and the reader can no longer tell which record is which. Renaming gives each account its own alias: plus 0.79 F1 on single-hop and plus 0.57 on two-hop. On the right, two failure modes: records longer than about twenty lines push the answer outside the kept window, F1 falls from 0.370 to 0.257 on account questions. And the zero depends on the detector: missing one value in a hundred leaks in 7.8% of cases, one in ten in 58.4%."
+ },
+ {
+  "n": 23,
+  "title": "Not tested yet, and what comes next",
+  "notes": "Be clear about scope. Everything was tested on constructed logs, one question at a time. We have not tested real personal data, multi-turn chats, answers outside the account's record, two entities sharing an ID, a disclosed alias map, or linking across prompts. Two directions follow from the evidence: make the kept region cover the answer instead of relying on the fallback window, and a guarantee that survives an adversary holding the alias map."
+ },
+ {
+  "n": 24,
+  "title": "Take-aways",
+  "notes": "Three things to remember. The identifier is both the obstacle and the pointer. Keep its record and rename it with one keyed map shared by question and log. And at half the length that gives the strongest compressor's accuracy with nothing recoverable, on these constructed logs."
+ },
+ {
+  "n": 25,
+  "title": "Thank you",
+  "notes": "Thank you. Code, prompts and per-case records: github.com/firesaku/PrivTrim-IoT. Questions."
+ },
+ {
+  "n": 26,
+  "title": "Image credits",
+  "notes": "Backup slide: full attribution for the photographs used on the background slides."
+ }
+]

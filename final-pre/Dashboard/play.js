@@ -41,42 +41,42 @@
   // ok = the op the DARK rule picks; sens = sensitive value; ans = the answer line
   const PIECES = [
     { t: ACC.A, sens: 1, rec: "A", ln: 1, ok: "rename" },
-    { t: "pair device=thermostat-T2 room=hall", rec: "A", ln: 2, ok: "keep" },
+    { t: "room: living room", rec: "A", ln: 2, ok: "keep" },
     { t: OWN.A, sens: 1, rec: "A", ln: 1, ok: "delete" },
     { t: ACC.B, sens: 1, rec: "B", ln: 5, ok: "delete" },
-    { t: "bind primary=camera-C4", rec: "A", ln: 4, ok: "keep", ans: 1 },
-    { t: "WARN token refresh retry=2", rec: "B", ln: 6, ok: "fill" },
+    { t: "device: porch camera", rec: "A", ln: 4, ok: "keep", ans: 1 },
+    { t: "warning: login retry", rec: "B", ln: 6, ok: "fill" },
     { t: OWN.B, sens: 1, rec: "B", ln: 5, ok: "delete" },
-    { t: "heartbeat ok rssi=-61", rec: "A", ln: 3, ok: "keep" },
-    { t: "ERROR cloud sync failed code=503", rec: "C", ln: 8, ok: "fill" },
+    { t: "status: online", rec: "A", ln: 3, ok: "keep" },
+    { t: "error: cloud sync failed", rec: "C", ln: 8, ok: "fill" },
     { t: ACC.C, sens: 1, rec: "C", ln: 7, ok: "delete" },
-    { t: "boot ok fw=4.2.1", rec: null, ln: 0, ok: "fill" },
+    { t: "hub: started", rec: null, ln: 0, ok: "fill" },
     { t: OWN.C, sens: 1, rec: "C", ln: 7, ok: "delete" },
   ];
   // the log, as segments: strings or piece indexes
   const R1LOG = [
-    ["08:13:58 ", 10],
-    ["08:14:07 session open account=", 0, " owner=", 2],
-    ["08:14:07 ", 1],
-    ["08:14:09 ", 7],
-    ["08:14:10 ", 4],
-    ["08:15:31 session open account=", 3, " owner=", 6],
-    ["08:15:33 ", 5],
-    ["08:17:02 session open account=", 9, " owner=", 11],
-    ["08:17:05 ", 8],
+    ["08:13 ", 10],
+    ["08:14 customer: ", 0, "  e-mail: ", 2],
+    ["08:14 ", 1],
+    ["08:14 ", 7],
+    ["08:14 ", 4],
+    ["08:15 customer: ", 3, "  e-mail: ", 6],
+    ["08:15 ", 5],
+    ["08:17 customer: ", 9, "  e-mail: ", 11],
+    ["08:17 ", 8],
   ];
   const SLOTS = 4; // half-length budget: room for 4 plain lines besides the record header
   const LIMIT = REDUCE ? 20 : 10; // seconds per piece
   const WHY = {
-    rename: "Sensitive, and the question points at it → <b>rename</b> it to ACCT_3. Question and log still match.",
+    rename: "Sensitive, and the question points at it → <b>rename</b> it to User A. Question and log still match.",
     delete: "Sensitive, but the question doesn't need it → <b>delete</b> it.",
-    keep: "Harmless, and inside the asked account's record → <b>keep</b>. The answer lives here.",
+    keep: "Harmless, and inside the asked person's record → <b>keep</b>. The answer lives here.",
     fill: "Harmless, but about another record → <b>fill</b> only if space is left.",
   };
   function consequence(p, op) {
-    if (p.sens && (op === "keep" || op === "fill" || op === "time")) return ["bad", `Leak! The real ${p.t.includes("-") ? "account" : "name"} <span class="v secret">${esc(p.t)}</span> goes to the chatbot.`];
+    if (p.sens && (op === "keep" || op === "fill" || op === "time")) return ["bad", `Leak! The real ${p.t.includes("@") ? "e-mail" : "name"} <span class="v secret">${esc(p.t)}</span> goes to the chatbot.`];
     if (op === "time") return ["bad", "Too slow — the line was sent as it is."];
-    if (p.ok === "rename" && op === "delete") return ["bad", "No leak — but the question now says “account [removed]”. Three records look the same, so it points nowhere."];
+    if (p.ok === "rename" && op === "delete") return ["bad", "No leak — but the question now says “Which device belongs to [removed]?”. Three records look the same, so it points nowhere."];
     if (p.ok === "delete" && op === "rename") return ["meh", "Safe, but wasted: the question never asks about it."];
     if (!p.sens && op === "rename") return ["bad", "Nothing secret here to rename."];
     if (p.ok === "keep" && op === "delete") return ["bad", p.ans ? "You cut the answer line!" : "You cut a line from the asked record."];
@@ -91,7 +91,7 @@
     const p = PIECES[pi], op = r1.ch[pi];
     if (op === undefined) return pi === PIECES.indexOf(PIECES[r1.i]) && r1.on ? `<span class="v cur">${esc(p.t)}</span>` : `<span class="v und">${esc(p.t)}</span>`;
     if (p.sens) {
-      if (op === "rename") return `<span class="v alias">ACCT_3</span>`;
+      if (op === "rename") return `<span class="v alias">User A</span>`;
       if (op === "delete") return `<span class="v removed">[removed]</span>`;
       return `<span class="v secret">${esc(p.t)}</span>`;
     }
@@ -146,7 +146,7 @@
       return;
     }
     const p = PIECES[r1.i];
-    const where = p.rec ? `In the record of account <span class="mono">${esc(RECNAME[p.rec])}</span>` : "Not in any account's record";
+    const where = p.rec ? `In ${esc(RECNAME[p.rec])}'s record` : "Not in anyone's record";
     $("#r1card").innerHTML = `<div class="r1piece" key="${r1.i}"><div class="r1where">${where}</div><div class="r1t mono">${esc(p.t)}</div></div>`;
   }
   function r1tick(now) {
@@ -247,7 +247,7 @@
       const usedBy = Object.keys(c2.pairs).find((a) => c2.pairs[a] === j);
       return `<button class="c2it acc${c2.sel?.side === "acc" && c2.sel.i === j ? " sel" : ""}${usedBy !== undefined ? " used" : ""}" data-side="acc" data-i="${j}" ${c2.locked ? "disabled" : ""}><span class="mono">${RANK_ACC[j]}</span><span class="c2pos">#${j + 1}</span></button>`;
     };
-    const aliRow = (a) => `<button class="c2it ali${c2.sel?.side === "ali" && c2.sel.i === a ? " sel" : ""}${c2.pairs[a] !== undefined ? " used" : ""}${+a === c2.clue ? " clue" : ""}" data-side="ali" data-i="${a}" ${c2.locked || +a === c2.clue ? "disabled" : ""}><span class="v alias">ACCT_${a + 1}</span>${+a === c2.clue ? '<span class="c2clue">intercepted</span>' : ""}</button>`;
+    const aliRow = (a) => `<button class="c2it ali${c2.sel?.side === "ali" && c2.sel.i === a ? " sel" : ""}${c2.pairs[a] !== undefined ? " used" : ""}${+a === c2.clue ? " clue" : ""}" data-side="ali" data-i="${a}" ${c2.locked || +a === c2.clue ? "disabled" : ""}><span class="v alias">User ${"ABCDE"[a]}</span>${+a === c2.clue ? '<span class="c2clue">intercepted</span>' : ""}</button>`;
     let lines = "";
     const y = (i) => PAD + i * ROW + ROW / 2 - 4;
     Object.entries(c2.pairs).forEach(([a, j]) => {
@@ -256,14 +256,14 @@
       lines += `<path class="c2ln ${cls}" d="M0,${y(j)} C60,${y(j)} 100,${y(a)} 160,${y(a)}"/>`;
     });
     if (c2.locked) for (let a = 0; a < 5; a++) if (c2.pairs[a] !== c2.perm[a]) lines += `<path class="c2ln truth" d="M0,${y(c2.perm[a])} C60,${y(c2.perm[a])} 100,${y(a)} 160,${y(a)}"/>`;
-    $("#c2board").innerHTML = `<div class="c2col"><div class="c2h">Real accounts <span class="muted">· your customer list, sorted</span></div>${[0, 1, 2, 3, 4].map(accRow).join("")}</div>
+    $("#c2board").innerHTML = `<div class="c2col"><div class="c2h">Real names <span class="muted">· your customer list, A → Z</span></div>${[0, 1, 2, 3, 4].map(accRow).join("")}</div>
       <svg class="c2svg" viewBox="0 0 160 ${H}" preserveAspectRatio="none" style="height:${H}px">${lines}</svg>
-      <div class="c2col"><div class="c2h">Aliases <span class="muted">· seen in the prompts</span></div>${[0, 1, 2, 3, 4].map(aliRow).join("")}</div>`;
+      <div class="c2col"><div class="c2h">Stand-ins <span class="muted">· seen in the prompts</span></div>${[0, 1, 2, 3, 4].map(aliRow).join("")}</div>`;
     $$("#c2board .c2it").forEach((b) => b.addEventListener("click", () => c2click(b.dataset.side, +b.dataset.i)));
     $$("#c2seg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.k === c2.keyed));
     $("#c2brief").innerHTML = c2.keyed
-      ? `<p><b>Round B.</b> Now DARK draws aliases with a <b>secret key</b> the attacker doesn't have. Same clue, same customer list.</p><p class="muted">Pair every alias with an account, or try the sorting attack again. Then lock in.</p>`
-      : `<p><b>Round A.</b> You stole the prompts. You know the customer list, and you <b>intercepted one pair</b> (dashed).</p><p class="muted">Without a key, alias numbers are handed out in a fixed order. Click an alias, then an account, to pair them — or press 🔧 Sorting attack. Then lock in.</p>`;
+      ? `<p><b>Round B.</b> Now DARK draws aliases with a <b>secret key</b> the attacker doesn't have. Same clue, same customer list.</p><p class="muted">Pair every stand-in with a name, or try the sorting attack again. Then lock in.</p>`
+      : `<p><b>Round A.</b> You stole the prompts. You know the customer list, and you <b>intercepted one pair</b> (dashed).</p><p class="muted">Without a key, alias numbers are handed out in a fixed order. Click a stand-in, then a name, to pair them — or press 🔧 Sorting attack. Then lock in.</p>`;
     $("#c2lock").disabled = c2.locked || Object.keys(c2.pairs).length < 5;
     $("#c2sort").disabled = c2.locked;
     c2renderRes();
@@ -281,7 +281,7 @@
     if (!c2.sel || c2.sel.side === side) { c2.sel = { side, i }; c2render(); return; }
     const a = side === "ali" ? i : c2.sel.i, j = side === "acc" ? i : c2.sel.i;
     Object.keys(c2.pairs).forEach((k) => { if (c2.pairs[k] === j && +k !== c2.clue) delete c2.pairs[k]; });
-    if (j === c2.pairs[c2.clue] && a !== c2.clue) { c2.sel = null; $("#c2fb").innerHTML = `<div class="gfb meh"><span class="gfb-i">~</span><span>That account is already taken by the intercepted pair.</span></div>`; c2render(); return; }
+    if (j === c2.pairs[c2.clue] && a !== c2.clue) { c2.sel = null; $("#c2fb").innerHTML = `<div class="gfb meh"><span class="gfb-i">~</span><span>That name is already taken by the intercepted pair.</span></div>`; c2render(); return; }
     c2.pairs[a] = j; c2.sel = null;
     c2render();
   }
@@ -291,7 +291,7 @@
     // keep the intercepted pair: if sorting collides with it, swap
     const cj = c2.pairs[c2.clue];
     if (cj !== c2.clue) { const other = Object.keys(c2.pairs).find((k) => +k !== c2.clue && c2.pairs[k] === cj); if (other !== undefined) c2.pairs[other] = c2.clue; }
-    $("#c2fb").innerHTML = `<div class="gfb meh"><span class="gfb-i">🔧</span><span>Sorting attack: the smallest account gets ACCT_1, the next ACCT_2, and so on.</span></div>`;
+    $("#c2fb").innerHTML = `<div class="gfb meh"><span class="gfb-i">🔧</span><span>Sorting attack: Alan gets User A, Bob gets User B, and so on.</span></div>`;
     c2render();
   }
   function c2lock() {
@@ -304,7 +304,7 @@
     if (c2.keyed) best.crack.b = true;
     save(); renderXP();
     const msg = !c2.keyed
-      ? hits === 4 ? `<b>All 4 recovered.</b> No key means the alias order follows the account order — one clue and a sort undo everything. That is the <b>100%</b> in the paper.` : `${hits} of 4 recovered. Hint: the intercepted pair sits at the same position on both sides. Try 🔧 Sorting attack.`
+      ? hits === 4 ? `<b>All 4 recovered.</b> No key means the letters follow the alphabetical order of the names — one clue and a sort undo everything. That is the <b>100%</b> in the paper.` : `${hits} of 4 recovered. Hint: the intercepted pair sits at the same position on both sides. Try 🔧 Sorting attack.`
       : `${hits} of 4 recovered${hits <= 1 ? " — about what guessing gives" : " — lucky this time"}. With a secret key the clue tells you nothing about the others. Run 1,000 keys to see the average.`;
     $("#c2fb").innerHTML = `<div class="gfb ${!c2.keyed ? (hits === 4 ? "bad" : "meh") : hits <= 1 ? "good" : "meh"}"><span class="gfb-i">${!c2.keyed ? "🔓" : "🔐"}</span><span>${msg}</span><button class="mini-btn" id="c2next">${c2.keyed ? "↻ New key" : "Round B →"}</button></div>`;
     $("#c2next").addEventListener("click", () => { if (!c2.keyed) c2.keyed = 1; c2newRound(); });
@@ -401,7 +401,7 @@
     if (!c3.on || line.crossed || b.classList.contains("done")) return;
     if (b.classList.contains("sec")) {
       b.classList.add("done");
-      b.textContent = b.dataset.k === "acc" ? `ACCT_${++c3.alias}` : "[removed]";
+      b.textContent = b.dataset.k === "acc" ? `User ${String.fromCharCode(64 + ++c3.alias)}` : "[removed]";
       b.classList.add(b.dataset.k === "acc" ? "ok-a" : "ok-d");
       c3.caught++; line.secrets--;
       pop(b, "+10", "good");

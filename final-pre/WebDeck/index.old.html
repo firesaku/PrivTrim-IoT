@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARK · Keeping the Referent in the DARK — talk dashboard</title>
+<meta name="claude:search" content="An interactive talk dashboard for a research presentation on privacy-aware compression of smart-home device logs before they are sent to a chatbot. Viewers step through 22 pages with arrow keys, toggle examples, play animated step-by-step demos, drag sliders and play short quiz games. Light cards, blue and orange charts, a slide-deck style with a side navigation rail.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- shared chart paint: gradients, patterns and filters used by every chart -->
+<svg class="fx-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-dark-hi"/><stop offset="1" class="st-dark"/></linearGradient>
+    <linearGradient id="gLeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-leak-hi"/><stop offset="1" class="st-leak"/></linearGradient>
+    <linearGradient id="gInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-ink-hi"/><stop offset="1" class="st-ink"/></linearGradient>
+    <linearGradient id="gG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-g1-hi"/><stop offset="1" class="st-g1"/></linearGradient>
+    <linearGradient id="hDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-dark-lo"/><stop offset="1" class="st-dark"/></linearGradient>
+    <linearGradient id="hLeak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-leak-lo"/><stop offset="1" class="st-leak"/></linearGradient>
+    <linearGradient id="hG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-g1-lo"/><stop offset="1" class="st-g1"/></linearGradient>
+    <linearGradient id="hInk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-ink-lo"/><stop offset="1" class="st-ink"/></linearGradient>
+    <linearGradient id="aDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-dark a-hi"/><stop offset="1" class="st-dark a-lo"/></linearGradient>
+    <linearGradient id="aLeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-leak a-hi"/><stop offset="1" class="st-leak a-lo"/></linearGradient>
+    <linearGradient id="zLeak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-leak a-lo"/><stop offset="1" class="st-leak a-zone"/></linearGradient>
+    <radialGradient id="haloDark"><stop offset="0" class="st-dark a-halo"/><stop offset="1" class="st-dark a-lo"/></radialGradient>
+    <radialGradient id="haloLeak"><stop offset="0" class="st-leak a-halo"/><stop offset="1" class="st-leak a-lo"/></radialGradient>
+    <pattern id="hatchLeak" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" class="pt-leak-bg"/><line x1="0" y1="0" x2="0" y2="6" class="pt-leak-ln"/>
+    </pattern>
+    <filter id="lift" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0b1530" flood-opacity=".25"/></filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5,1.5L8.5,5L1.5,8.5" class="mk-ink"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <img class="logo-c" src="assets/ku_logo.png" alt="Khalifa University">
+    <img class="logo-w" src="assets/ku_logo_white.png" alt="Khalifa University">
+    <div class="ttl"><h1>Keeping the Referent in the <b>DARK</b></h1></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="pageBar"></i></div>
+  <div class="tools">
+    <span class="pg" id="pgNum">1 / 20</span>
+    <button class="icon-btn" id="btnNotes" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+    <button class="icon-btn" id="btnTheme" aria-pressed="false" title="Dark mode (D)">◐</button>
+    <button class="icon-btn" id="btnFull" title="Full screen (F)">⛶</button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Talk sections">
+  <div id="navList"></div>
+  <div class="keys"><kbd>←</kbd><kbd>→</kbd> page · <kbd>N</kbd> notes<br><kbd>G</kbd> play the game on this page<br><kbd>V</kbd> video · <kbd>D</kbd> dark · <kbd>F</kbd> full screen</div>
+</nav>
+
+<main id="main">
+
+<!-- 1 · TITLE -->
+<section class="page" id="title">
+  <div class="cover">
+    <img class="cover-logo logo-c" src="assets/ku_logo.png" alt="Khalifa University">
+    <img class="cover-logo logo-w" src="assets/ku_logo_white.png" alt="Khalifa University">
+    <h1 class="cover-t">Keeping the Referent in the <b>DARK</b></h1>
+    <div class="cover-s">Anchor-preserving token compression for privacy-aware inference on IoT logs</div>
+    <div class="cover-a">Yukun Wen · Shijie Zeng</div>
+    <div class="hero-kpis">
+      <div class="hk"><div class="v blue" data-from="98.1" data-to="0" data-fmt="pct1">0.0%</div><div class="k">secrets leaked</div><div class="s">best compressor: 98.1%</div></div>
+      <div class="hk"><div class="v" data-from="0" data-to="0.0107" data-fmt="sg4">+0.0107</div><div class="k">F1 vs best compressor</div><div class="s">within the noise</div></div>
+      <div class="hk"><div class="v blue" data-from="47.5" data-to="100" data-fmt="pct0">100%</div><div class="k">answer record kept</div><div class="s">ranking only: 47.5%</div></div>
+      <div class="hk"><div class="v" data-from="0" data-to="2728" data-fmt="int">2,728</div><div class="k">test cases</div><div class="s">6 IoT log sources</div></div>
+    </div>
+    <div class="cover-btns"><button class="icon-btn big" id="startTalk">▶ Start the talk</button></div>
+  </div>
+</section>
+
+<!-- 2 · DEVICES -->
+<section class="page" id="devices">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>Every device log names its customer</h2></div></div>
+  <div class="grid">
+    <div class="card s5">
+      <div class="card-h"><h3>Click a device</h3></div>
+      <div class="devgrid" id="devGrid"></div>
+    </div>
+    <div class="card s7">
+      <div class="card-h"><h3>Where its log goes</h3></div>
+      <div class="pipe" id="pipe">
+        <div class="stg" data-s="0"><img id="pipeDev" src="assets/crop_thermostat.jpg" alt=""><span>Home</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="1"><img src="assets/crop_cloud.jpg" alt=""><span>Vendor cloud</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="2"><div class="screen" id="pipeScreen"></div><span>Ops log</span></div><i class="arr"><b></b></i>
+        <div class="stg" data-s="3"><img src="assets/crop_operator.jpg" alt=""><span>Engineer</span></div><i class="arr out"><b></b></i>
+        <div class="stg out" data-s="4"><div class="chatbox"><div class="bub" id="pipeQ">Which device …?</div></div><span>LLM · outside</span></div>
+      </div>
+      <div class="logline" id="logLine" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Photos: Wikimedia Commons (CC BY / BY-SA / CC0) — credits on the last page</div>
+</section>
+
+<!-- 3 · THREAT -->
+<section class="page" id="threat">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>The chatbot sits outside the company</h2></div>
+    <div class="act"><div class="seg" id="threatSeg"><button data-t="0" aria-pressed="true">Without DARK</button><button data-t="1" aria-pressed="false">With DARK</button></div></div></div>
+  <div class="grid">
+    <div class="card s12">
+      <div class="chart" data-chart="threat" style="height:330px"></div>
+    </div>
+    <div class="card s12 standin" id="standin">
+      <div class="si-swap" aria-hidden="true"><span class="v secret si-real">Alan</span><span class="si-arr">→</span><span class="v alias si-ali">User A</span></div>
+      <div><b>What is “User A”?</b> A stand-in name. DARK swaps the real name out <i>before</i> the prompt leaves, so the chatbot only ever sees User A. The map back to Alan never leaves the company.</div>
+    </div>
+    <button class="card s3 atk" data-go="extract"><span class="atk-i">👁</span><span><b>Prompt reader</b><span class="muted">Reads every prompt and looks for secrets, even with a model's help</span><em class="atk-tag main">our main attacker →</em></span></button>
+    <button class="card s3 atk" data-go="alias"><span class="atk-i">⇅</span><span><b>Rank attacker</b><span class="muted">Knows the real names and tries to work out who each stand-in is</span><em class="atk-tag test">tested on page 11 →</em></span></button>
+    <div class="card s3 atk off"><span class="atk-i">🔗</span><span><b>Linker</b><span class="muted">Collects many prompts and links the ones about the same person</span><em class="atk-tag">out of scope</em></span></div>
+    <div class="card s3 atk off"><span class="atk-i">🗝</span><span><b>Map thief</b><span class="muted">Steals the Alan → User A map from inside the company</span><em class="atk-tag">out of scope</em></span></div>
+  </div>
+</section>
+
+<!-- 3b · TWO JOBS -->
+<section class="page" id="jobs">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>One value, two jobs</h2></div>
+    <div class="act"><div class="seg" id="jobSeg"><button data-j="0" aria-pressed="true">Send it as is</button><button data-j="1" aria-pressed="false">Black it out</button><button data-j="2" aria-pressed="false">DARK: rename it</button></div>
+      <button class="icon-btn accent" id="jobPlay">▶ Play all three</button></div></div>
+  <div class="grid">
+    <div class="card s7"><div class="chart" data-chart="jobs" style="height:360px"></div></div>
+    <div class="card s5 jobs">
+      <div class="job" id="job1"><span class="job-i">🔒</span><div><b>Job 1 · a secret</b><span>“Alan” must not leave the company</span></div><span class="job-st"></span></div>
+      <div class="job" id="job2"><span class="job-i">📍</span><div><b>Job 2 · a pointer</b><span>the question needs it to find Alan's record</span></div><span class="job-st"></span></div>
+      <div class="job-out" id="jobOut" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Made-up example. In our test set the secrets are account IDs, e-mails and phone numbers; the problem is the same.</div>
+</section>
+
+<!-- 4 · DEMO -->
+<section class="page" id="demo">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>One question, four ways to send it</h2></div>
+    <div class="act"><button class="icon-btn clip-btn" data-clip="clip1_problem">▶ Video · 1 min</button></div></div>
+  <div class="card">
+    <div class="demo-ctl">
+      <div class="seg" id="demoSeg" role="group" aria-label="Prompt construction">
+        <button data-m="orig" aria-pressed="true">Original</button><button data-m="mask" aria-pressed="false">Black out</button>
+        <button data-m="shorten" aria-pressed="false">Shorten</button><button data-m="dark" aria-pressed="false">DARK</button>
+      </div>
+      <button class="icon-btn accent" id="demoPlay">▶ Watch DARK work</button>
+      <div class="steps" id="demoSteps"></div>
+    </div>
+    <div class="demo">
+      <div>
+        <div class="qbox"><div id="demoQ"></div></div>
+        <div class="log" id="demoLog" aria-live="polite"></div>
+      </div>
+      <div class="verdict" id="demoVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · FIXES -->
+<section class="page" id="fixes">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>Each standard fix loses something</h2></div>
+    <div class="act"><button class="icon-btn accent" id="revealAll">Reveal all</button><button class="icon-btn" id="hideAll">Hide</button></div></div>
+  <div class="vs3" id="fixCols"></div>
+  <div class="foot-note">Click a column to reveal · all 2,728 cases · half-length budget · bar = F1 · ring = cases that leak</div>
+</section>
+
+<!-- 6 · PRIOR -->
+<section class="page" id="prior">
+  <div class="page-head"><div><div class="kick">Problem</div><h2>Prior work keeps one half, never both</h2></div></div>
+  <div class="grid">
+    <div class="card s8"><div class="chart" data-chart="prior" style="height:540px"></div></div>
+    <div class="card s4" id="priorCard"></div>
+  </div>
+</section>
+
+<!-- 7 · RULE -->
+<section class="page" id="rule">
+  <div class="page-head"><div><div class="kick">Method</div><h2>Two questions per piece of the log</h2></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="rule" title="Play this step live with the room (G)">🎮 Try it live</button><button class="icon-btn accent" id="rulePlay">▶ Play</button><button class="icon-btn clip-btn" data-clip="clip2_method">▶ Video · 1 min</button></div></div>
+  <div class="card">
+    <div class="rule">
+      <div class="mx" id="matrix">
+        <div></div><div class="hd">Needed</div><div class="hd">Not needed</div>
+        <div class="hd row">Sensitive</div>
+        <button class="cell c-rename" data-c="rename" aria-pressed="false"><span class="op"><span class="tag c-rename">R</span>Rename</span><span class="ex"><span class="v secret">Alan</span> → <span class="v alias">User A</span><small>the person we ask about</small></span></button>
+        <button class="cell c-delete" data-c="delete" aria-pressed="false"><span class="op"><span class="tag c-delete">D</span>Delete</span><span class="ex"><span class="v secret">Bob</span> → <span class="v removed">[removed]</span><small>another person, not asked about</small></span></button>
+        <div class="hd row">Harmless</div>
+        <button class="cell c-keep" data-c="keep" aria-pressed="false"><span class="op"><span class="tag c-keep">K</span>Keep</span><span class="ex">device: porch camera<small>Alan's whole record: the answer lives here</small></span></button>
+        <button class="cell c-fill" data-c="fill" aria-pressed="false"><span class="op"><span class="tag c-fill">F</span>Fill</span><span class="ex">status: online<small>harmless, not needed: only if space is left</small></span></button>
+        <div></div><div class="mx-note" style="grid-column:span 2">No training · no extra model · <button class="link-btn" data-goto="fit">How “fill” works →</button></div>
+      </div>
+      <div>
+        <div class="qbox"><div id="ruleQ"></div></div>
+        <div class="log" id="ruleLog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7b · FIT -->
+<section class="page" id="fit">
+  <div class="page-head"><div><div class="kick">Method</div><h2>What “fill” means: pack the budget</h2></div>
+    <div class="act"><button class="icon-btn accent" id="fitPlay">▶ Pack it</button></div></div>
+  <div class="grid">
+    <div class="card s6">
+      <div class="card-h"><h3>Step 4 · Act marks every line</h3></div>
+      <div class="fit-key"><span><span class="tag c-rename">R</span>rename</span><span><span class="tag c-delete">D</span>delete</span><span><span class="tag c-keep">K</span>keep</span><span><span class="tag c-fill">F</span>fill = harmless, not needed</span></div>
+      <div class="fitlist" id="fitList"></div>
+    </div>
+    <div class="card s6">
+      <div class="card-h"><h3>Step 5 · Fit packs the budget</h3></div>
+      <div class="slider-row"><label for="fitB" style="font-size:14px;font-weight:650">Budget</label><input type="range" id="fitB" min="20" max="80" step="5" value="50"><span class="readout" id="fitOut"></span></div>
+      <div class="fitbar" id="fitBar"></div>
+      <ol class="fit-steps" id="fitSteps">
+        <li><span class="n rec">1</span><span><b>Alan's record goes in first,</b> before anything else.</span></li>
+        <li><span class="n fill">2</span><span><b>Fill lines go in</b> one by one, until the budget is full.</span></li>
+        <li><span class="n out">3</span><span><b>The rest is left out.</b></span></li>
+      </ol>
+      <div class="fit-sum" id="fitSum" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="foot-note">Made-up example log · numbers on the right are tokens per line · the bar is the whole original log</div>
+</section>
+
+<!-- 8 · RECORD -->
+<section class="page" id="record">
+  <div class="page-head"><div><div class="kick">Method</div><h2>Protect the whole record, not one line</h2></div></div>
+  <div class="grid">
+    <div class="card s3">
+      <div class="card-h"><h3>What is protected</h3></div>
+      <div class="opts" id="recOpts">
+        <button data-r="0" aria-pressed="false"><b>Nothing</b><span>rank lines only</span></button>
+        <button data-r="1" aria-pressed="false"><b>Name line</b><span>one line</span></button>
+        <button data-r="2" aria-pressed="true"><b>Whole record</b><span>DARK</span></button>
+      </div>
+    </div>
+    <div class="card s4"><div class="card-h"><h3>Inside one record</h3></div><div class="chart" data-chart="recdiag" style="height:270px"></div></div>
+    <div class="card s5" data-table="retain">
+      <div class="card-h"><h3>Answer record kept</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart-extra recbig"><div class="big" id="recPct">100%</div><div class="waffle w10" id="recWaffle"></div></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s12" data-table="ri">
+      <div class="card-h"><h3>All three links must hold</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="ri" style="height:250px"></div>
+      <div class="tbl-view"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · ALIAS -->
+<section class="page" id="alias">
+  <div class="page-head"><div><div class="kick">Method</div><h2>Aliases need a secret key</h2></div>
+    <div class="act">
+      <div class="seg" id="rankSeg"><button data-k="0" aria-pressed="true">No key</button><button data-k="1" aria-pressed="false">Secret key</button></div>
+      <button class="icon-btn" id="rankNew">↻ New key</button>
+      <button class="icon-btn accent" id="rankRun">▶ Run 1,000 keys</button>
+      <button class="icon-btn live-btn" data-live="crack" title="Play this step live with the room (G)">🎮 Try it live</button>
+    </div></div>
+  <div class="grid">
+    <div class="card s12 mapflow" id="mapFlow"></div>
+    <div class="card s8"><div class="chart" data-chart="bipartite" style="height:330px"></div></div>
+    <div class="card s4 hero-card">
+      <div class="k">Names recovered by sorting</div>
+      <div class="big" id="rankBig">100%</div>
+      <div class="chart" data-chart="rank" style="height:90px"></div>
+      <div class="meas"><span>Measured, no key</span><b class="vm">100.0%</b><span>Measured, secret key</span><b class="blue">19.1%</b><span>Pure guessing</span><b>20%</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SETUP -->
+<section class="page" id="setup">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>How we test</h2></div></div>
+  <div class="grid">
+    <div class="card s12"><div class="flowbox" id="setupFlow"></div><div class="flowinfo" id="setupInfo"></div></div>
+    <div class="card s12" data-table="dataset">
+      <div class="card-h"><h3>Six log sources</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="dataset" style="height:250px"></div>
+      <div class="tbl-view"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · FRONTIER -->
+<section class="page" id="frontier">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>Same quality as the best compressor — no leak</h2></div>
+    <div class="act"><button class="icon-btn clip-btn" data-clip="clip3_evidence">▶ Video · 1 min</button></div></div>
+  <div class="filters" role="group" aria-label="Chart controls">
+    <div class="seg" id="buildSeg">
+      <button data-b="1" aria-pressed="false">1 · Send all</button><button data-b="2" aria-pressed="false">2 · Compressors</button>
+      <button data-b="3" aria-pressed="false">3 · Masking</button><button data-b="4" aria-pressed="true">4 · DARK</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" id="qtSeg">
+      <button data-q="all" aria-pressed="true">All</button><button data-q="multi" aria-pressed="false">Names an account</button><button data-q="needle" aria-pressed="false">Names a record ID</button>
+    </div>
+    <span class="sep"></span>
+    <button class="chip" data-f="native" aria-pressed="false"><span class="box"></span>Own-length runs</button>
+    <button class="chip" data-f="abl" aria-pressed="false"><span class="box"></span>Ablations</button>
+  </div>
+  <div class="grid">
+    <div class="card s8" data-table="frontier">
+      <div class="card-h"><div class="legend" id="frontierLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="frontier" style="height:430px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s4"><div class="card-h"><h3>DARK vs Quito-X</h3></div><div id="duel"></div></div>
+  </div>
+</section>
+
+<!-- 12 · PER SOURCE -->
+<section class="page" id="persrc">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>It holds across six log sources</h2></div></div>
+  <div class="grid">
+    <div class="card s7">
+      <div class="card-h"><h3>F1 by source · click a row</h3><div class="tb ramp"><span>0</span><i id="rampBar"></i><span>0.9</span></div></div>
+      <div id="heat" style="overflow-x:auto"></div>
+    </div>
+    <div class="card s5">
+      <div id="detail"></div>
+      <div class="legend" id="detailLegend"></div>
+      <div class="chart" data-chart="persource" style="height:260px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · COST -->
+<section class="page" id="cost">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>The cost is hiding, not shortening</h2></div>
+    <div class="act"><div class="seg" id="readerSeg"><button data-r="0" aria-pressed="true">Qwen2.5-7B</button><button data-r="1" aria-pressed="false">Granite-3.1-8B</button></div></div></div>
+  <div class="grid">
+    <div class="card s8" data-table="waterfall">
+      <div class="card-h"><h3>From sending everything to DARK</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="waterfall" style="height:400px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s4 hero-card">
+      <div class="k">F1 lost vs sending everything</div>
+      <div class="big" id="costBig">−0.1144</div>
+      <div class="muted num" id="costCi">95% CI [−0.1319, −0.0971]</div>
+      <div class="chart" data-chart="reader" style="height:190px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · EXTRACT -->
+<section class="page" id="extract">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>An extraction attack finds nothing</h2></div>
+    <div class="act"><button class="icon-btn accent" id="atkRun">▶ Run the attack</button></div></div>
+  <div class="grid">
+    <div class="card s6 waf-card"><h3>Original log</h3><div class="waffle w10 big-w" id="wafA"></div><div class="big vm" id="wafAn">?</div><div class="muted">&nbsp;</div></div>
+    <div class="card s6 waf-card"><h3>DARK prompt</h3><div class="waffle w10 big-w" id="wafB"></div><div class="big blue" id="wafBn">?</div><div class="muted">95% upper bound 0.1%</div></div>
+  </div>
+  <div class="foot-note">Each square = 1% of protected values · a model is asked to recover the hidden accounts</div>
+</section>
+
+<!-- 15 · BUDGET -->
+<section class="page" id="budget">
+  <div class="page-head"><div><div class="kick">Evidence</div><h2>DARK leads at every budget</h2></div></div>
+  <div class="grid">
+    <div class="card s8" data-table="budget">
+      <div class="card-h"><div class="legend" id="budgetLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="budget" style="height:380px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s4 hero-card">
+      <div class="k">Keep this share of the log</div>
+      <input type="range" id="budP" min="0" max="4" step="1" value="3" aria-label="Budget">
+      <div class="big" id="budBig">50%</div>
+      <div class="muted num" id="budTok">3,869 tokens</div>
+      <div id="budBars" class="budbars"></div>
+      <div class="muted" style="font-size:12px">Main set · 112 cases</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · WHEN -->
+<section class="page" id="when">
+  <div class="page-head"><div><div class="kick">Scope</div><h2>Renaming pays off when the question names a secret</h2></div>
+    <div class="act">
+      <div class="seg" id="whenSeg"><button data-w="split" aria-pressed="true">By question type</button><button data-w="rename" aria-pressed="false">Rename vs delete</button></div>
+      <button class="icon-btn clip-btn" data-clip="clip4_scope">▶ Video · 1 min</button>
+    </div></div>
+  <div class="card" data-table="split" id="whenCard">
+    <div class="card-h"><div class="legend" id="whenLegend"></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+    <div class="chart" data-chart="split" style="height:450px"></div>
+    <div class="chart" data-chart="rename" style="height:450px" hidden></div>
+    <div class="tbl-view"></div>
+  </div>
+</section>
+
+<!-- 17 · DESIGN -->
+<section class="page" id="design">
+  <div class="page-head"><div><div class="kick">Scope</div><h2>Both choices help — renaming helps more</h2></div></div>
+  <div class="card" data-table="factorial">
+    <div class="card-h"><div class="legend"><span><i class="sw" style="background:var(--dark)"></i>Rename</span><span><i class="sw" style="background:var(--g1)"></i>Delete</span></div><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+    <div class="chart" data-chart="factorial" style="height:400px"></div>
+    <div class="tbl-view"></div>
+  </div>
+</section>
+
+<!-- 18 · RECALL -->
+<section class="page" id="recall">
+  <div class="page-head"><div><div class="kick">Scope</div><h2>Zero leak needs perfect detection</h2></div>
+    <div class="act"><button class="icon-btn live-btn" data-live="catch" title="Play this step live with the room (G)">🎮 Try it live</button></div></div>
+  <div class="grid">
+    <div class="card s8" data-table="recall">
+      <div class="slider-row">
+        <label for="recallP" style="font-size:14px;font-weight:650">Detector misses</label>
+        <input type="range" id="recallP" min="0" max="10" step="0.5" value="1">
+        <span class="readout" id="recallOut"></span>
+        <div class="tb" style="margin-left:auto"><button class="mini-btn tbl-btn">Table</button></div>
+      </div>
+      <div class="chart" data-chart="recall" style="height:360px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s4 hero-card">
+      <div class="k">Cases that leak, out of 100</div>
+      <div class="waffle w10" id="waffle"></div>
+      <div class="big vm" id="recallBig">8</div>
+      <div class="muted">F1 stays 0.49–0.51 — the score won't warn you</div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · LIMITS -->
+<section class="page" id="limits">
+  <div class="page-head"><div><div class="kick">Scope</div><h2>What else limits the claim</h2></div></div>
+  <div class="grid">
+    <div class="card s5" data-table="block">
+      <div class="card-h"><h3>Large records</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
+      <div class="chart" data-chart="block" style="height:320px"></div>
+      <div class="tbl-view"></div>
+    </div>
+    <div class="card s7">
+      <div class="card-h"><h3>Tested vs not tested</h3><div class="legend" style="margin-left:auto"><span class="badge m">✓ measured</span><span class="badge u">— not measured</span></div></div>
+      <div class="tiles" id="scopeTiles"></div>
+      <div class="built">Built logs · one question at a time · no real customer data</div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · WRAP -->
+<section class="page" id="wrap">
+  <div class="page-head"><div><div class="kick">Take-aways</div><h2>The account was the obstacle — and the pointer</h2></div></div>
+  <div class="grid">
+    <div class="card s4 tk3"><div class="big blue">0.0%</div><h4>Rename, don't delete</h4><div class="muted">leak · same F1 as the best compressor</div></div>
+    <div class="card s4 tk3"><div class="big blue">100%</div><h4>Keep the whole record</h4><div class="muted">answer record kept</div></div>
+    <div class="card s4 tk3"><div class="big vm">3</div><h4>Know the limits</h4><div class="muted">detection · large records · built logs</div></div>
+    <div class="card s8">
+      <div class="res">
+        <a href="../../paper/main.pdf" target="_blank" rel="noopener"><b>📄 Paper</b><span>PDF</span></a>
+        <a href="../Video/out/master.mp4" target="_blank" rel="noopener"><b>🎬 Video</b><span>4:27 explainer</span></a>
+        <a href="../../demo/index.html" target="_blank" rel="noopener"><b>🧪 Demo</b><span>try the rule</span></a>
+      </div>
+    </div>
+    <div class="card s4 hero-card thanks"><div class="big blue">Thank you</div><div class="muted">Questions?</div></div>
+    <div class="card s12"><div class="credits" id="credits"></div></div>
+  </div>
+</section>
+
+<!-- 21 · PLAY -->
+<!-- game home: not a page; each game moves into its talk page when opened -->
+<div id="play" hidden>
+  <div class="page-head"><div><div class="kick">Bonus · play</div><h2>Your turn: play the three roles</h2></div>
+    <div class="act"><div class="xp" id="xp"></div></div></div>
+  <div class="lvls" id="lvls" role="tablist" aria-label="Game levels">
+    <button class="lvl" role="tab" data-g="rule" aria-selected="true"><span class="lv-n">1</span><span class="lv-t"><b>Be the rule</b><span>Sort 12 log pieces before the prompt is sent</span></span><span class="lv-b" data-b="rule"></span></button>
+    <button class="lvl" role="tab" data-g="crack" aria-selected="false"><span class="lv-n">2</span><span class="lv-t"><b>Be the attacker</b><span>Undo the aliases — with and without a key</span></span><span class="lv-b" data-b="crack"></span></button>
+    <button class="lvl" role="tab" data-g="catch" aria-selected="false"><span class="lv-n">3</span><span class="lv-t"><b>Be the detector</b><span>Catch every secret before it reaches the chatbot</span></span><span class="lv-b" data-b="catch"></span></button>
+  </div>
+
+  <!-- level 1 -->
+  <div class="game" id="gRule">
+    <div class="grid">
+      <div class="card s7 g-main">
+        <div class="g-hud"><span>Piece <b id="r1n">0 / 12</b></span><span>Score <b id="r1s">0</b></span><span>Streak <b id="r1c">×0</b></span><span class="g-sp"></span><button class="icon-btn" id="r1auto" hidden>⏩ Let the rule finish</button><button class="icon-btn accent" id="r1go">▶ Start</button></div>
+        <div class="qbox r1q">Which device is the primary for account <span class="v secret" id="r1qa"></span>?</div>
+        <div class="r1card" id="r1card"></div>
+        <div class="r1clock"><i id="r1clock"></i></div>
+        <div class="r1mx" id="r1mx">
+          <div></div><div class="hd">Needed by the question</div><div class="hd">Not needed</div>
+          <div class="hd row">Sensitive</div>
+          <button class="r1b c-rename" data-op="rename"><kbd>1</kbd><span class="tag c-rename">R</span>Rename</button>
+          <button class="r1b c-delete" data-op="delete"><kbd>2</kbd><span class="tag c-delete">D</span>Delete</button>
+          <div class="hd row">Harmless</div>
+          <button class="r1b c-keep" data-op="keep"><kbd>3</kbd><span class="tag c-keep">K</span>Keep</button>
+          <button class="r1b c-fill" data-op="fill"><kbd>4</kbd><span class="tag c-fill">F</span>Fill if space</button>
+        </div>
+        <div class="r1fb" id="r1fb" aria-live="polite"></div>
+      </div>
+      <div class="card s5">
+        <div class="card-h"><h3>The prompt you are building</h3><span class="leakc" id="r1leak"></span></div>
+        <div class="log r1log" id="r1log"></div>
+        <div id="r1end"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 2 -->
+  <div class="game" id="gCrack" hidden>
+    <div class="grid">
+      <div class="card s8">
+        <div class="g-hud"><div class="seg" id="c2seg"><button data-k="0" aria-pressed="true">Round A · no key</button><button data-k="1" aria-pressed="false">Round B · secret key</button></div><span class="g-sp"></span>
+          <button class="icon-btn" id="c2sort" title="Pair each alias with the account at the same sorted position">🔧 Sorting attack</button><button class="icon-btn accent" id="c2lock">🔒 Lock in</button></div>
+        <div class="c2board" id="c2board"></div>
+        <div class="r1fb" id="c2fb" aria-live="polite"></div>
+      </div>
+      <div class="card s4">
+        <div class="card-h"><h3>Your mission</h3></div>
+        <div class="c2brief" id="c2brief"></div>
+        <div class="c2res" id="c2res"></div>
+        <button class="icon-btn" id="c2run" style="width:100%;margin-top:10px">▶ Run the sorting attack on 1,000 keys</button>
+        <div id="c2sim"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- level 3 -->
+  <div class="game" id="gCatch" hidden>
+    <div class="card">
+      <div class="g-hud"><span>Time <b id="c3t">45</b>s</span><span>Caught <b id="c3c">0</b></span><span>False alarms <b id="c3f">0</b></span><span class="vm">Leaked <b id="c3l">0</b></span><span class="g-sp"></span>
+        <span class="muted" style="font-size:12.5px">Click account numbers and names. Leave everything else.</span><button class="icon-btn accent" id="c3go">▶ Start</button></div>
+      <div class="belt" id="belt"><div class="belt-wall"><span>☁ Chatbot<br><small>outside</small></span></div><div class="belt-in">🏢 Inside the company</div><div class="belt-over" id="c3over"></div></div>
+      <div class="r1fb" id="c3fb" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<aside class="notes" id="notes" aria-label="Speaker notes"><h5 id="notesH">Speaker notes</h5><ol id="notesList"></ol></aside>
+
+<dialog id="vid"><button class="close" id="vidClose">Close ✕</button><video id="vidEl" controls preload="none"></video></dialog>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="credits.js"></script>
+<script src="app.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

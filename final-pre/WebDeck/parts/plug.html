@@ -1,0 +1,20 @@
+    <div class="card s12 plug" data-scene="1">
+      <div class="pl-h"><b>Example 1 · home router: where DARK plugs in</b><span class="muted">the router is the local processor; it only builds the prompt and sends it to the LLM</span></div>
+      <div class="pl-steps">
+        <div class="pl-s"><span class="pl-n">1</span><b>Router collects the log</b><span>the home's devices report to the router; the home assistant asks “Which device belongs to <span class="v secret">Alan</span>?”</span></div>
+        <div class="pl-s on"><span class="pl-n">2</span><b>DARK runs on the router</b><span>the same five steps; swaps <span class="v secret">Alan</span> → <span class="v alias">User A</span> and <span class="v secret">Bob</span> → <span class="v alias">User B</span>; the map + key stay at home</span></div>
+        <div class="pl-s"><span class="pl-n">3</span><b>Only the short prompt leaves the home</b><span>“Which device belongs to <span class="v alias">User A</span>?” + half the log</span></div>
+        <div class="pl-s"><span class="pl-n">4</span><b>LLM answers</b><span>porch camera, back to the router. The LLM provider never sees the family's names.</span></div>
+      </div>
+      <div class="pl-tag no">— Same rule, but not tested in this work: our test set models the company setting</div>
+    </div>
+    <div class="card s12 plug" data-scene="0" hidden>
+      <div class="pl-h"><b>Example 2 · company support: where DARK plugs in</b><span class="muted">a filter between the engineer's chat tool and the LLM: no change to the LLM, no training</span></div>
+      <div class="pl-steps">
+        <div class="pl-s"><span class="pl-n">1</span><b>Engineer asks</b><span>a support engineer pastes the operation log and asks “Which device belongs to <span class="v secret">Alan</span>?”</span></div>
+        <div class="pl-s on"><span class="pl-n">2</span><b>DARK runs, inside the company</b><span>split · find · label · act · fit; swaps <span class="v secret">Alan</span> → <span class="v alias">User A</span> and keeps the map + key</span></div>
+        <div class="pl-s"><span class="pl-n">3</span><b>Only the short prompt leaves</b><span>“Which device belongs to <span class="v alias">User A</span>?” + half the log. User A is a stand-in name.</span></div>
+        <div class="pl-s"><span class="pl-n">4</span><b>LLM answers</b><span>porch camera, back to the engineer. The LLM provider never sees Alan.</span></div>
+      </div>
+      <div class="pl-tag ok">✓ This is the setting we tested: 2,728 cases</div>
+    </div>

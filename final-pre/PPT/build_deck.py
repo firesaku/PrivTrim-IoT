@@ -525,13 +525,10 @@ section("Part 4 · Scope & limits", "When renaming matters, what breaks it, and 
 video_slide("Where it applies", "clip4_scope", "1:03", "Question types, large records, detector misses",
             "[15:40–16:45] Play the clip. It covers where renaming matters, two failure modes, and the close.")
 
-s = title_only("Renaming pays only for account questions", (
-    "[16:45–17:55] Rename versus delete, by question type. When the question names the protected account, renaming "
-    "is worth plus 0.3273 F1. When it names an ordinary record ID, the difference is minus 0.0010, inside the "
-    "noise; with no entity, plus 0.0013, not significant. Two failure modes: records longer than about twenty lines "
-    "push the answer outside the kept window, F1 falls from 0.370 to 0.257 on account questions. And the zero "
-    "depends on the detector: missing one value in a hundred leaks in 7.8% of cases, one in ten in 58.4%."))
-figure(s, "fig6_rename_vs_delete", X0, 1.95, 6.0, 4.75, "Bar chart: F1 gain of renaming over deleting, by question type, with 95% CIs")
+# when renaming pays (shared with patch_rename_slide.py)
+import rename_slide
+s = title_only(rename_slide.TITLE, rename_slide.NOTES)
+rename_slide.draw_left(s)
 rx = X0 + 6.4
 w = XW - 6.4
 card(s, rx, 2.1, w, 2.15, name="Large records")
@@ -542,7 +539,7 @@ card(s, rx, 4.45, w, 2.2, name="Detector recall")
 text(s, rx + 0.3, 4.6, w - 0.6, 0.4, "Detector misses (n = 500)", size=16, bold=True, color=BLUE)
 text(s, rx + 0.3, 5.05, w - 0.6, 1.5, [[("1 in 100 missed → ", {}), ("7.8%", {"bold": True, "color": BLUE}), (" of cases leak", {})],
                                       [("1 in 10 missed → ", {}), ("58.4%", {"bold": True, "color": BLUE}), (" of cases leak", {})]], size=15)
-source(s, "Source: Wen & Zeng, Table tab_ablation_alias; Table tab_split; Sec. analysis; Sec. discussion (results/diag/recall.json).")
+source(s, rename_slide.SOURCE)
 
 s = title_only("Not tested yet, and what comes next", (
     "[17:55–18:55] Be clear about scope. Everything was tested on constructed logs, one question at a time. We have "

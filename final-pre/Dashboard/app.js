@@ -1,4 +1,4 @@
-// DARK talk dashboard v2: 20 visual pages for a 25-minute talk. No dependencies.
+// DARK talk dashboard v3: 22 visual pages for a 25-minute talk. No dependencies.
 "use strict";
 
 /* ================================================================== helpers */
@@ -170,10 +170,10 @@ function forest(el, rows, o, t = 1) {
 const state = {
   page: 0, qt: "all", build: 4, show: { native: false, abl: false }, sel: "Quito-X",
   demo: "orig", step: 5, cell: "rename", heatSort: { col: 7, dir: -1 }, rec: 2, reader: 0,
-  budget: 3, when: "split", threat: 0, prior: "DARK", dev: "thermostat",
+  budget: 3, when: "split", threat: 0, prior: "DARK", dev: "thermostat", job: 0,
 };
 const armById = Object.fromEntries(ARMS.map((a) => [a.id, a]));
-const timers = { dev: [], demo: 0, rule: 0, atk: 0 };
+const timers = { dev: [], demo: 0, rule: 0, atk: 0, job: 0 };
 
 /* ================================================================== 1 · title count-up */
 function countUp() {
@@ -188,17 +188,18 @@ function countUp() {
 }
 
 /* ================================================================== 2 · devices + pipeline */
-const ACC = { A: "4417-2290-8831", B: "5530-1184-2076", C: "6021-7745-3390" };
-const OWN = { A: "M. Haddad", B: "R. Lindqvist", C: "S. Okafor" };
+// Made-up example people (the real test set uses synthetic account IDs, e-mails and phone numbers).
+const ACC = { A: "Alan", B: "Bob", C: "Carol" };
+const OWN = { A: "alan@example.com", B: "bob@example.com", C: "carol@example.com" };
 const DEVICES = [
-  ["speaker", "Smart speaker", '08:02:11 speaker-S1 voice "play news" '],
-  ["camera", "Camera", "08:03:40 camera-C4 motion zone=porch "],
-  ["doorbell", "Video doorbell", "08:05:02 doorbell-D5 ring visitor=unknown "],
-  ["lock", "Smart lock", "08:06:19 lock-L9 unlock method=keypad "],
-  ["thermostat", "Thermostat", "08:07:55 thermostat-T2 set 21.5C presence=home "],
-  ["lights", "Hub & lights", "08:09:12 hub-7 scene=evening bulbs=2 "],
-  ["plug", "Smart plug", "08:10:30 plug-P3 power=on watts=41 "],
-  ["router", "Wi-Fi router", "08:11:48 router-R1 dhcp new-client "],
+  ["speaker", "Smart speaker", "08:02 speaker: played the news · "],
+  ["camera", "Camera", "08:03 camera: motion on the porch · "],
+  ["doorbell", "Video doorbell", "08:05 doorbell: someone rang · "],
+  ["lock", "Smart lock", "08:06 lock: unlocked with the keypad · "],
+  ["thermostat", "Thermostat", "08:07 thermostat: set to 21.5 °C · "],
+  ["lights", "Hub & lights", "08:09 lights: evening scene on · "],
+  ["plug", "Smart plug", "08:10 plug: power on, 41 W · "],
+  ["router", "Wi-Fi router", "08:11 router: a new device joined · "],
 ];
 function renderDevices() {
   $("#devGrid").innerHTML = DEVICES.map(([k, n]) =>
@@ -213,9 +214,9 @@ function playDevice(k) {
   $("#pipeDev").src = `assets/crop_${k}.jpg`;
   const stg = $$("#pipe .stg"), arr = $$("#pipe .arr");
   stg.forEach((s) => s.classList.remove("lit")); arr.forEach((a) => a.classList.remove("go"));
-  const line = d[2], acct = "account=" + ACC.A, full = line + acct;
-  $("#pipeScreen").innerHTML = `08:01:02 hub-7 heartbeat\n08:01:40 router dhcp renew\n${esc(line.slice(0, 24))}…\n<span class="s">${acct}</span>`;
-  $("#pipeQ").innerHTML = `Which device is the primary for <span class="s">account ${ACC.A}</span>?`;
+  const line = d[2], acct = "customer: " + ACC.A, full = line + acct;
+  $("#pipeScreen").innerHTML = `08:01 hub: online\n08:01 router: renewed\n${esc(line.slice(0, 22))}…\n<span class="s">${acct}</span>`;
+  $("#pipeQ").innerHTML = `Which device belongs to <span class="s">${ACC.A}</span>?`;
   const ll = $("#logLine");
   let i = 0;
   stg[0].classList.add("lit");
@@ -247,7 +248,7 @@ CHARTS.threat = {
     T(svg, bx + 18, by + 28, "Inside the company", "lbl-b t-dark", { style: "font-size:16px" });
     const ox = bx + bw + 40, ow = w - ox - 10;
     S("rect", { x: ox, y: by, width: ow, height: bh, rx: 18, style: "fill:var(--leak-soft)" }, svg);
-    T(svg, ox + 18, by + 28, "Outside", "lbl-b t-leak", { style: "font-size:16px" });
+    T(svg, ox + ow - 16, by + bh - 14, "Outside", "lbl-b t-leak", { style: "font-size:16px", "text-anchor": "end" });
     const nodes = [["thermostat", "Home devices"], ["cloud", "Vendor cloud"], [null, "Ops log"], ["operator", "Engineer"]];
     const nw = Math.min(130, (bw - 60) / 4 - 30), nh = nw * 0.75, ny = by + bh / 2 - nh / 2 - 4;
     const cx = (i) => bx + 30 + i * ((bw - 60 - nw) / 3);
@@ -274,46 +275,48 @@ CHARTS.threat = {
       if (!REDUCE) S("animateMotion", { dur: "2.4s", repeatCount: "indefinite", begin: `${-k * 0.8}s`, path: pathD }, c);
       else { c.setAttribute("cx", x0 + ((x1 - x0) * (k + 1)) / 4); c.setAttribute("cy", yy); }
     }
-    const chip = dark ? "account ACCT_3" : `account ${ACC.A}`;
+    const chip = dark ? "User A" : ACC.A;
     const cw = chip.length * 8.4 + 22, chx = clamp((x0 + x1) / 2 - cw / 2, 10, w - cw - 10), chy = ny - 44;
     S("rect", { x: chx, y: chy, width: cw, height: 32, rx: 8, class: dark ? "f-dark" : "f-leak" }, svg);
     T(svg, chx + cw / 2, chy + 21, chip, "lbl-b", { "text-anchor": "middle", style: "fill:#fff;font-family:var(--mono);font-size:14px" });
-    T(svg, chx + cw / 2, chy - 9, dark ? "only the alias leaves" : "the real account leaves", dark ? "lbl-b t-dark" : "lbl-b t-leak", { "text-anchor": "middle" });
+    T(svg, chx + cw / 2, chy - 9, dark ? "only User A leaves" : "Alan leaves", dark ? "lbl-b t-dark" : "lbl-b t-leak", { "text-anchor": "middle" });
     if (dark) {
       const kx = cx(2), ky = by + bh - 46;
       S("rect", { x: kx, y: ky, width: nw * 2, height: 32, rx: 8, class: "f-card s-dark", "stroke-width": 1.5 }, svg);
-      T(svg, kx + nw, ky + 21, "🔑 alias map stays inside", "lbl", { "text-anchor": "middle", style: "font-weight:650" });
+      T(svg, kx + nw, ky + 21, "🔑 map Alan → User A stays inside", "lbl", { "text-anchor": "middle", style: "font-weight:650" });
     }
   },
 };
 
 /* ================================================================== 4 · demo */
 const LOG = [
-  { rec: null, s: ["08:13:58 boot ok fw=4.2.1"] },
-  { rec: "A", s: ["08:14:07 session open account=", { a: "A" }, " owner=", { o: "A" }] },
-  { rec: "A", s: ["08:14:07 pair device=thermostat-T2 room=hall"] },
-  { rec: "A", s: ["08:14:08 pair device=lock-L9 room=front-door"] },
-  { rec: "A", s: ["08:14:09 heartbeat ok rssi=-61"] },
-  { rec: "A", ans: true, s: ["08:14:10 bind primary=camera-C4"] },
-  { rec: "B", s: ["08:15:31 session open account=", { a: "B" }, " owner=", { o: "B" }] },
-  { rec: "B", s: ["08:15:31 pair device=plug-P3 room=kitchen"] },
-  { rec: "B", s: ["08:15:33 WARN token refresh retry=2"] },
-  { rec: "B", s: ["08:15:34 bind primary=speaker-S1"] },
-  { rec: "C", s: ["08:17:02 session open account=", { a: "C" }, " owner=", { o: "C" }] },
-  { rec: "C", s: ["08:17:02 pair device=doorbell-D5 room=porch"] },
-  { rec: "C", s: ["08:17:05 ERROR cloud sync failed code=503"] },
-  { rec: "C", s: ["08:17:06 bind primary=lock-L2"] },
-  { rec: null, s: ["08:17:30 heartbeat ok rssi=-58"] },
-  { rec: null, s: ["08:18:00 heartbeat ok rssi=-60"] },
+  { rec: null, s: ["08:13 hub: started"] },
+  { rec: "A", s: ["08:14 customer: ", { a: "A" }, "  e-mail: ", { o: "A" }] },
+  { rec: "A", s: ["08:14 room: living room"] },
+  { rec: "A", s: ["08:14 plan: basic"] },
+  { rec: "A", s: ["08:14 status: online"] },
+  { rec: "A", ans: true, s: ["08:14 device: porch camera"] },
+  { rec: "B", s: ["08:15 customer: ", { a: "B" }, "  e-mail: ", { o: "B" }] },
+  { rec: "B", s: ["08:15 room: hallway"] },
+  { rec: "B", s: ["08:15 warning: login retry"] },
+  { rec: "B", s: ["08:15 device: hall lamp"] },
+  { rec: "C", s: ["08:17 customer: ", { a: "C" }, "  e-mail: ", { o: "C" }] },
+  { rec: "C", s: ["08:17 room: office"] },
+  { rec: "C", s: ["08:17 error: cloud sync failed"] },
+  { rec: "C", s: ["08:17 device: desk plug"] },
+  { rec: null, s: ["08:17 hub: online"] },
+  { rec: null, s: ["08:18 hub: online"] },
 ];
-const KEEP = { shorten: new Set([0, 1, 2, 6, 8, 10, 12]), dark: new Set([1, 2, 3, 4, 5, 6, 8, 12]) };
-const STEPS = ["Find secrets", "Rename the asked account", "Delete other secrets", "Keep its record", "Fill to 50%"];
+// shorten = keep lines that "look important" (errors, warnings, customers) until half the length; dark = filled in by pack(50) below
+const SHORT_ORDER = [12, 8, 1, 6, 10, 0, 2, 7, 11, 3, 14, 15, 9, 13, 4, 5];
+const KEEP = { shorten: new Set(), dark: new Set() };
+const STEPS = ["Find secrets", "Rename Alan", "Delete other secrets", "Keep Alan's record", "Fill to 50%"];
 
 function segHTML(seg, mode, step = 5) {
   const isA = seg.a === "A", raw = seg.a ? ACC[seg.a] : OWN[seg.o];
   if (mode === "orig" || mode === "shorten") return `<span class="v secret">${raw}</span>`;
   if (mode === "mask") return `<span class="v masked">${"█".repeat(raw.length > 10 ? 9 : 6)}</span>`;
-  if (isA && step >= 2) return `<span class="v alias" data-c="rename">ACCT_3</span>`;
+  if (isA && step >= 2) return `<span class="v alias" data-c="rename">User A</span>`;
   if (!isA && step >= 3) return `<span class="v removed" data-c="delete">[removed]</span>`;
   return `<span class="v secret${step === 1 ? " found" : ""}">${raw}</span>`;
 }
@@ -327,6 +330,7 @@ function lineTokens(line, mode, step = 5) {
   }, 0);
 }
 const TOTAL_TOK = LOG.reduce((n, l) => n + lineTokens(l, "orig"), 0);
+{ let used = 0; const B = TOTAL_TOK * 0.5; SHORT_ORDER.forEach((i) => { const t = lineTokens(LOG[i], "orig"); if (used + t <= B) { KEEP.shorten.add(i); used += t; } }); }
 const keepSet = (mode, step) => (mode === "shorten" ? KEEP.shorten : mode === "dark" && step >= 5 ? KEEP.dark : null);
 function lineCells(i) {
   const l = LOG[i], cells = new Set();
@@ -357,10 +361,10 @@ function renderLog(box, mode, opts = {}) {
   if (opts.cell === "rename" || opts.cell === "delete") $$(".v", box).forEach((v) => { if (v.dataset.c === opts.cell) v.style.outline = "2px solid var(--ink)"; });
 }
 function questionHTML(mode, step = 5) {
-  const v = mode === "dark" && step >= 2 ? `<span class="v alias">ACCT_3</span>` : segHTML({ a: "A" }, mode, mode === "dark" ? Math.min(step, 1) : 5);
-  return `Which device is the primary for account ${v}?`;
+  const v = mode === "dark" && step >= 2 ? `<span class="v alias">User A</span>` : segHTML({ a: "A" }, mode, mode === "dark" ? Math.min(step, 1) : 5);
+  return `Which device belongs to ${v}?`;
 }
-const REPLY = { orig: ["camera-C4", true, "right — but the account left"], mask: ["speaker-S1", false, "a guess between 3 records"], shorten: ["thermostat-T2", false, "the answer line was cut"], dark: ["camera-C4", true, "right — nothing sensitive left"] };
+const REPLY = { orig: ["porch camera", true, "right — but Alan's name left"], mask: ["hall lamp", false, "a guess between 3 records"], shorten: ["living room", false, "the device line was cut"], dark: ["porch camera", true, "right — nothing sensitive left"] };
 function verdictFor(mode, step) {
   if (mode === "orig") return [0, 1, 1, 0];
   if (mode === "mask") return [1, 0, 1, 0];
@@ -391,6 +395,148 @@ function playDemo() {
   state.demo = "dark"; state.step = 0; renderDemo();
   $("#demoPlay").textContent = "❚❚ Pause";
   timers.demo = setInterval(() => { state.step++; renderDemo(); if (state.step >= 5) stopDemo(); }, REDUCE ? 400 : 1500);
+}
+
+/* ================================================================== 3b · one value, two jobs */
+const JOBREC = [["A", "porch camera"], ["B", "hall lamp"], ["C", "desk plug"]];
+const JOBMODE = [
+  { tok: (k) => ACC[k], cls: "leak", leaves: "the real name leaves", reply: ["porch camera", true], jobs: [0, 1], st: ["✕ leaks", "✓ finds record 1"], out: ["Keep it", "the question works, but the secret leaks."] },
+  { tok: () => "█████", cls: "mask", leaves: "nothing secret leaves", reply: ["hall lamp?", false], jobs: [1, 0], st: ["✓ stays inside", "✕ points nowhere"], out: ["Hide it", "nothing leaks, but the question breaks."] },
+  { tok: (k) => "User " + k, cls: "alias", leaves: "only the stand-in leaves", reply: ["porch camera", true], jobs: [1, 1], st: ["✓ stays inside", "✓ finds record 1"], out: ["Rename it", "both jobs are done."] },
+];
+function svgChip(p, x, y, str, kind, fs = 14) {
+  const ww = kind === "mask" ? fs * 3.4 : str.length * fs * 0.6 + 20, hh = fs + 12;
+  const fill = { leak: "f-leak", alias: "f-dark", mask: "f-ink" }[kind] || "f-card";
+  S("rect", { x, y: y - hh / 2, width: ww, height: hh, rx: hh / 2, class: fill }, p);
+  if (kind !== "mask") T(p, x + ww / 2, y + fs * 0.36, str, "lbl-b", { "text-anchor": "middle", style: `fill:#fff;font-size:${fs}px` });
+  return ww;
+}
+CHARTS.jobs = {
+  draw(el) {
+    const { svg, w, h } = frame(el), M = JOBMODE[state.job], mask = state.job === 1;
+    const iw = Math.round(w * 0.66), ox = iw + 22, ow = w - ox, cx = ox + ow / 2;
+    S("rect", { x: 1, y: 26, width: iw - 2, height: h - 28, rx: 14, fill: "none", class: "s-dark", "stroke-width": 1.5, "stroke-dasharray": "6 5" }, svg);
+    T(svg, 12, 16, "Inside the company", "lbl-b t-dark");
+    S("rect", { x: ox, y: 26, width: ow, height: h - 28, rx: 14, style: "fill:var(--leak-soft)" }, svg);
+    T(svg, cx, 16, "Chatbot · outside", "lbl-b t-leak", { "text-anchor": "middle" });
+    // the question
+    const qx = 16, qy = 76, qw = iw - 32;
+    S("rect", { x: qx, y: qy - 24, width: qw, height: 48, rx: 24, class: "f-card s-g3", "stroke-width": 1.4 }, svg);
+    const qt = T(svg, qx + 18, qy + 6, "Which device belongs to", "lbl", { style: "font-size:16px" });
+    const tx = qx + 18 + qt.getComputedTextLength() + 8, cw = svgChip(svg, tx, qy, M.tok("A"), M.cls, 15);
+    T(svg, tx + cw + 5, qy + 6, "?", "lbl", { style: "font-size:16px" });
+    // three records
+    const rw = (iw - 32 - 24) / 3, ry = 168, rh = 132;
+    JOBREC.forEach(([k, dev], i) => {
+      const rx = 16 + i * (rw + 12), hit = !mask && k === "A";
+      S("rect", { x: rx, y: ry, width: rw, height: rh, rx: 12, class: hit ? "s-dark" : "f-card s-g3", "stroke-width": hit ? 3 : 1.2, style: hit ? "fill:var(--dark-soft)" : null }, svg);
+      T(svg, rx + 12, ry + 22, "record " + (i + 1), "lbl-s", { style: "font-weight:700" });
+      T(svg, rx + 12, ry + 50, "customer", "lbl-s");
+      svgChip(svg, rx + 12, ry + 72, M.tok(k), M.cls, 12);
+      T(svg, rx + 12, ry + 112, dev, "lbl", { style: `font-weight:${k === "A" ? 800 : 600};${k === "A" ? "fill:var(--good)" : ""}` });
+    });
+    // pointer arrows
+    const sx = tx + cw / 2, sy = qy + 20;
+    (mask ? [0, 1, 2] : [0]).forEach((i) => {
+      const ex = 16 + i * (rw + 12) + rw / 2, ey = ry - 6, my = (sy + ey) / 2;
+      const p = S("path", { d: `M${sx},${sy} C${sx},${my} ${ex},${my} ${ex},${ey}`, fill: "none", class: mask ? "s-leak" : "s-dark", "stroke-width": 2.6, "stroke-dasharray": "7 6", "stroke-linecap": "round" }, svg);
+      if (!REDUCE) S("animate", { attributeName: "stroke-dashoffset", from: 26, to: 0, dur: "0.8s", repeatCount: "indefinite" }, p);
+      S("circle", { cx: ex, cy: ey, r: 4, class: mask ? "f-leak" : "f-dark" }, svg);
+      if (mask) T(svg, ex + 10, ey - 6, "?", "lbl-b t-leak", { style: "font-size:18px" });
+    });
+    if (!mask) T(svg, iw - 14, (sy + ry) / 2 + 6, "points at record 1", "lbl-b t-dark", { "text-anchor": "end" });
+    T(svg, 16, h - 14, mask ? "Which record? All three look the same, so the pointer is lost." : state.job === 0 ? "The real name points at record 1 …" : "User A points at record 1, and is not a real name.", "lbl-s", { style: "font-weight:650" });
+    // what leaves, and the reply
+    const pd = `M${qx + qw - 4},${qy} L${cx - 30},${92}`;
+    S("path", { d: pd, fill: "none", class: mask ? "s-g2" : state.job === 0 ? "s-leak" : "s-dark", "stroke-width": 2 }, svg);
+    for (let k = 0; k < 3; k++) {
+      const c = S("circle", { r: 6, class: { leak: "f-leak", mask: "f-ink", alias: "f-dark" }[M.cls] }, svg);
+      if (!REDUCE) S("animateMotion", { dur: "1.8s", repeatCount: "indefinite", begin: `${-k * 0.6}s`, path: pd }, c);
+      else { c.setAttribute("cx", cx - 40); c.setAttribute("cy", 90); }
+    }
+    S("circle", { cx, cy: 92, r: 30, class: "f-leak" }, svg);
+    T(svg, cx, 99, "LLM", "lbl-b", { "text-anchor": "middle", style: "fill:#fff;font-size:18px" });
+    T(svg, cx, 152, "it sees", "lbl-s", { "text-anchor": "middle" });
+    const tw = M.cls === "mask" ? 15 * 3.4 : M.tok("A").length * 15 * 0.6 + 20;
+    svgChip(svg, cx - tw / 2, 176, M.tok("A"), M.cls, 15);
+    T(svg, cx, 226, "it answers", "lbl-s", { "text-anchor": "middle" });
+    T(svg, cx, 252, M.reply[0] + (M.reply[1] ? "  ✓" : "  ✕"), "lbl-b", { "text-anchor": "middle", style: `font-size:17px;fill:${M.reply[1] ? "var(--good)" : "var(--bad)"}` });
+    T(svg, cx, h - 14, M.leaves, state.job === 0 ? "lbl-b t-leak" : "lbl-b t-dark", { "text-anchor": "middle" });
+  },
+};
+function renderJobs(flash = true) {
+  const M = JOBMODE[state.job];
+  $$("#jobSeg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.j === state.job));
+  ["#job1", "#job2"].forEach((id, k) => {
+    const el = $(id), ok = M.jobs[k];
+    el.className = "job " + (ok ? "ok" : "no");
+    $(".job-st", el).textContent = M.st[k];
+    if (flash && !REDUCE) { void el.offsetWidth; el.classList.add("flip"); }
+  });
+  const o = $("#jobOut");
+  o.className = "job-out " + (state.job === 2 ? "ok" : "no");
+  o.innerHTML = `<b>${M.out[0]}:</b> ${M.out[1]}`;
+  if (flash && !REDUCE) { void o.offsetWidth; o.classList.add("jpop"); }
+  draw("jobs");
+}
+function stopJobs() { clearInterval(timers.job); timers.job = 0; const b = $("#jobPlay"); if (b) b.textContent = "▶ Play all three"; }
+function playJobs() {
+  if (timers.job) { stopJobs(); return; }
+  state.job = 0; renderJobs();
+  $("#jobPlay").textContent = "❚❚ Pause";
+  timers.job = setInterval(() => { state.job++; renderJobs(); if (state.job >= 2) stopJobs(); }, REDUCE ? 900 : 2600);
+}
+
+/* ================================================================== 7b · fit: what "fill" means */
+function lineOps(i) {
+  const l = LOG[i], segs = l.s.filter((g) => typeof g !== "string"), ops = [];
+  if (segs.some((g) => g.a === "A")) ops.push("rename");
+  if (segs.some((g) => g.a !== "A")) ops.push("delete");
+  ops.push(l.rec === "A" ? "keep" : "fill");
+  return ops;
+}
+const OPL = { rename: "R", delete: "D", keep: "K", fill: "F" };
+function pack(b) {
+  const budget = Math.round((TOTAL_TOK * b) / 100), toks = LOG.map((l) => lineTokens(l, "dark", 3));
+  const rec = [], fill = [], out = [];
+  let used = 0;
+  // the prompt never exceeds the budget: a record longer than the budget is cut, so its last lines (often the answer) are lost
+  LOG.forEach((l, i) => { if (l.rec !== "A") return; if (used + toks[i] <= budget) { rec.push(i); used += toks[i]; } else out.push(i); });
+  const over = out.length > 0, ansCut = out.some((i) => LOG[i].ans);
+  if (!over) LOG.forEach((l, i) => { if (l.rec === "A") return; if (used + toks[i] <= budget) { fill.push(i); used += toks[i]; } else out.push(i); });
+  else LOG.forEach((l, i) => { if (l.rec !== "A") out.push(i); });
+  return { budget, toks, rec, fill, out, used, over, ansCut };
+}
+{ const P = pack(50); KEEP.dark = new Set([...P.rec, ...P.fill]); }
+const fitT = [];
+function renderFit(animate = false) {
+  fitT.forEach(clearTimeout); fitT.length = 0;
+  const b = +$("#fitB").value, P = pack(b), W = (n) => (n / TOTAL_TOK) * 100;
+  $("#fitOut").innerHTML = `<b>${b}%</b> of the log = ${P.budget} tokens`;
+  $("#fitList").innerHTML = LOG.map((l, i) => {
+    const body = l.s.map((seg) => (typeof seg === "string" ? esc(seg) : segHTML(seg, "dark", 3))).join("");
+    const tags = lineOps(i).map((o) => `<span class="tag c-${o}" title="${o}">${OPL[o]}</span>`).join("");
+    return `<div class="fl" data-i="${i}"><span class="fl-t">${tags}</span><span class="fl-b">${body}</span><span class="fl-n">${P.toks[i]}</span></div>`;
+  }).join("");
+  $("#fitBar").innerHTML = `<div class="fb-zone" style="width:${b}%"><span>budget ${b}%</span></div>` +
+    [...P.rec, ...P.fill].map((i) => `<i class="fb-blk ${LOG[i].rec === "A" ? "rec" : "fill"}" data-i="${i}" style="width:${W(P.toks[i])}%" title="line ${i + 1}: ${P.toks[i]} tokens"></i>`).join("");
+  const steps = $$("#fitSteps li"), row = (i) => $(`#fitList .fl[data-i="${i}"]`), blk = (i) => $(`#fitBar .fb-blk[data-i="${i}"]`);
+  const put = (i, cls) => { row(i).classList.add("in", cls); blk(i)?.classList.add("on"); };
+  const sum = () => {
+    $("#fitSum").innerHTML = `<b>${P.rec.length}</b> record lines + <b>${P.fill.length}</b> fill lines = <b>${P.used}</b> of ${P.budget} tokens · <b>${P.out.length}</b> lines left out` +
+      (P.over ? `<div class="fit-warn">⚠ Alan's record alone is longer than this budget, so it is cut${P.ansCut ? " — and the answer line goes with it" : ""}. That is the large-record limit on page 21.</div>` : "");
+  };
+  steps.forEach((s) => s.classList.remove("on"));
+  $("#fitSum").innerHTML = "";
+  if (!animate || REDUCE) { P.rec.forEach((i) => put(i, "rec")); P.fill.forEach((i) => put(i, "fill")); P.out.forEach((i) => row(i).classList.add("out")); steps.forEach((s) => s.classList.add("on")); sum(); return; }
+  let t = 250;
+  fitT.push(setTimeout(() => steps[0].classList.add("on"), t));
+  P.rec.forEach((i) => fitT.push(setTimeout(() => put(i, "rec"), (t += 320))));
+  fitT.push(setTimeout(() => steps[1].classList.add("on"), (t += 400)));
+  P.fill.forEach((i) => fitT.push(setTimeout(() => put(i, "fill"), (t += 420))));
+  fitT.push(setTimeout(() => steps[2].classList.add("on"), (t += 450)));
+  P.out.forEach((i) => fitT.push(setTimeout(() => row(i).classList.add("out"), (t += 140))));
+  fitT.push(setTimeout(sum, t + 250));
 }
 
 /* ================================================================== 5 · fixes */
@@ -481,7 +627,7 @@ function toggleRulePlay() {
 }
 
 /* ================================================================== 8 · record */
-const REC_LINES = [["session open account=ACCT_3", "anchor"], ["pair device=thermostat-T2", ""], ["pair device=lock-L9", ""], ["heartbeat ok rssi=-61", ""], ["bind primary=camera-C4", "answer"], ["heartbeat ok rssi=-60", ""]];
+const REC_LINES = [["customer: User A", "anchor"], ["room: living room", ""], ["plan: basic", ""], ["status: online", ""], ["device: porch camera", "answer"], ["e-mail: [removed]", ""]];
 CHARTS.recdiag = {
   draw(el) {
     const { svg, w, h } = frame(el);
@@ -491,9 +637,9 @@ CHARTS.recdiag = {
       S("rect", { x: 30, y, width: w - 34, height: lh - 6, rx: 7, style: `fill:${prot ? "var(--dark-soft)" : risk ? "var(--leak-soft)" : "var(--bg)"}`, class: prot ? "s-dark" : risk ? "s-leak" : "s-g3", "stroke-width": prot || risk ? 1.8 : 1, "stroke-dasharray": risk ? "5 4" : null }, svg);
       T(svg, 42, y + lh / 2 + 1, txt, "lbl", { style: `font-family:var(--mono);font-size:12px;${role === "answer" ? "font-weight:800" : ""}` });
       if (prot || risk) T(svg, 14, y + lh / 2 + 2, prot ? "🔒" : "⚠", "lbl", { "text-anchor": "middle" });
-      if (role) T(svg, w - 12, y + lh / 2 + 1, role === "anchor" ? "account" : risk ? "may be cut" : "answer", risk ? "lbl-s t-leak" : "lbl-s", { "text-anchor": "end", style: "font-weight:700" });
+      if (role) T(svg, w - 12, y + lh / 2 + 1, role === "anchor" ? "name" : risk ? "may be cut" : "answer", risk ? "lbl-s t-leak" : "lbl-s", { "text-anchor": "end", style: "font-weight:700" });
     });
-    T(svg, w / 2, h - 4, r === 2 ? "whole record protected" : r === 1 ? "only the account line protected" : "nothing protected", r === 2 ? "lbl-s t-dark" : "lbl-s", { "text-anchor": "middle", style: "font-weight:700" });
+    T(svg, w / 2, h - 4, r === 2 ? "whole record protected" : r === 1 ? "only the name line protected" : "nothing protected", r === 2 ? "lbl-s t-dark" : "lbl-s", { "text-anchor": "middle", style: "font-weight:700" });
   },
 };
 let recAnim = 0;
@@ -542,17 +688,18 @@ CHARTS.ri = {
 };
 
 /* ================================================================== 9 · alias */
-const RANK_ACC = ["1093-4471-2210", "2280-0915-6634", "4417-2290-8831", "5530-1184-2076", "6021-7745-3390"];
-const rank = { keyed: false, perm: [0, 1, 2, 3, 4], trials: 1, hits: 5, anim: 0 };
+const RANK_ACC = ["Alan", "Bob", "Carol", "Dana", "Evan"], LET = "ABCDE";
+const rank = { keyed: false, perm: [0, 1, 2, 3, 4], trials: 1, hits: 5, anim: 0, key: "" };
+const hexKey = () => Array.from({ length: 8 }, () => "0123456789abcdef"[Math.floor(Math.random() * 16)]).join("");
 function shuffle() { const p = [0, 1, 2, 3, 4]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
-function rankTrial() { rank.perm = rank.keyed ? shuffle() : [0, 1, 2, 3, 4]; rank.trials++; rank.hits += rank.perm.filter((p, i) => p === i).length; }
+function rankTrial() { rank.perm = rank.keyed ? shuffle() : [0, 1, 2, 3, 4]; rank.key = rank.keyed ? hexKey() : ""; rank.trials++; rank.hits += rank.perm.filter((p, i) => p === i).length; }
 CHARTS.bipartite = {
   grow: true, dur: 650,
   draw(el, t = 1) {
     const { svg, w, h } = frame(el);
     const lx = 40, rx = w - 10, top = 56, rh = (h - top - 34) / 5, bw = 190, aw = 120;
-    T(svg, lx, 22, "Real accounts (sorted)", "lbl-b");
-    T(svg, rx, 22, "Aliases (sorted)", "lbl-b", { "text-anchor": "end" });
+    T(svg, lx, 22, "Real names, A → Z", "lbl-b");
+    T(svg, rx, 22, "Stand-ins, A → E", "lbl-b", { "text-anchor": "end" });
     T(svg, (lx + bw + rx - aw) / 2, 22, rank.keyed ? "secret key: lines cross" : "no key: lines run straight", rank.keyed ? "lbl-b t-dark" : "lbl-b t-leak", { "text-anchor": "middle", style: "font-size:15px" });
     const ys = (i) => top + rh * i + rh / 2;
     RANK_ACC.forEach((a, i) => {
@@ -562,13 +709,13 @@ CHARTS.bipartite = {
       if (ok) S("path", { d: cd, class: "s-leak glow", "stroke-width": 12, "stroke-dasharray": len, "stroke-dashoffset": len * (1 - t) }, svg);
       S("path", { d: cd, fill: "none", class: ok ? "s-leak" : "s-g2", "stroke-width": ok ? 3.5 : 2, "stroke-linecap": "round", "stroke-dasharray": len, "stroke-dashoffset": len * (1 - t) }, svg);
       S("rect", { x: lx, y: y0 - 18, width: bw, height: 36, rx: 10, class: "f-card s-g3 lift", "stroke-width": 1.2 }, svg);
-      T(svg, lx + bw / 2, y0 + 5, a, "lbl", { "text-anchor": "middle", style: "font-family:var(--mono);font-size:13.5px" });
+      T(svg, lx + bw / 2, y0 + 5, a, "lbl", { "text-anchor": "middle", style: "font-size:15px;font-weight:650" });
       if (t > 0.9) T(svg, lx - 10, y0 + 6, ok ? "✓" : "✕", "lbl-b", { "text-anchor": "end", style: `fill:${ok ? "var(--bad)" : "var(--muted)"};font-size:18px` });
     });
     for (let j = 0; j < 5; j++) {
       const y = ys(j);
       S("rect", { x: rx - aw, y: y - 18, width: aw, height: 36, rx: 10, class: "f-dark grad lift" }, svg);
-      T(svg, rx - aw / 2, y + 5, "ACCT_" + (j + 1), "lbl-b", { "text-anchor": "middle", style: "fill:#fff;font-family:var(--mono)" });
+      T(svg, rx - aw / 2, y + 5, "User " + LET[j], "lbl-b", { "text-anchor": "middle", style: "fill:#fff" });
     }
     T(svg, lx - 18, h - 6, "✓ = the attacker gets it right by matching row to row", "lbl-s");
   },
@@ -585,7 +732,23 @@ CHARTS.rank = {
     T(svg, x(20), y0 + bh + 20, "guessing 20%", "lbl-s", { "text-anchor": "middle" });
   },
 };
+function renderMapFlow() {
+  const k = LET[rank.perm[0]];
+  $("#mapFlow").innerHTML = `
+  <div class="mf-st"><div class="mf-h">1 · Names in this log</div><div class="mf-chips">${RANK_ACC.map((n) => `<span class="v secret">${n}</span>`).join("")}</div></div>
+  <span class="mf-ar" aria-hidden="true">→</span>
+  <div class="mf-st"><div class="mf-h">2 · Hand out letters</div>${rank.keyed
+    ? `<div class="mf-key on">🔑 secret key <code>${rank.key}</code></div><div class="muted">the key shuffles the order</div>`
+    : `<div class="mf-key">no key</div><div class="muted">alphabetical: A, B, C …</div>`}</div>
+  <span class="mf-ar" aria-hidden="true">→</span>
+  <div class="mf-st wide"><div class="mf-h">3 · The map (new for every prompt)</div><div class="mf-map">${RANK_ACC.map((n, i) =>
+    `<span class="mf-p" style="--d:${i * 80}ms"><span class="v secret">${n}</span>→<span class="v alias">User ${LET[rank.perm[i]]}</span></span>`).join("")}</div></div>
+  <span class="mf-ar" aria-hidden="true">→</span>
+  <div class="mf-st"><div class="mf-h">4 · Same map in question and log</div><div class="mf-q">Which device belongs to <span class="v alias">User ${k}</span>?</div>
+    <div class="mf-q">log: customer <span class="v alias">User ${k}</span></div><div class="mf-lock">🔒 map + key stay in the company</div></div>`;
+}
 function renderRank(anim = false) {
+  if (anim) renderMapFlow();
   const mean = rank.trials ? (rank.hits / (rank.trials * 5)) * 100 : 0;
   $("#rankBig").textContent = pct(mean);
   $("#rankBig").className = "big " + (rank.keyed ? "blue" : "vm");
@@ -599,7 +762,7 @@ function runRank() {
   const step = () => {
     for (let k = 0; k < 20 && rank.trials < 1000; k++) rankTrial();
     renderRank(false);
-    if (rank.trials < 1000) rank.anim = requestAnimationFrame(step); else draw("bipartite", true);
+    if (rank.trials < 1000) rank.anim = requestAnimationFrame(step); else { draw("bipartite", true); renderMapFlow(); }
   };
   step();
 }
@@ -1184,6 +1347,8 @@ function renderNav() {
 const ON_ENTER = {
   title: countUp,
   devices: () => playDevice(state.dev),
+  jobs: () => { state.job = 0; renderJobs(false); },
+  fit: () => renderFit(true),
   demo: () => { state.demo = "orig"; renderDemo(); },
   fixes: () => FIX.forEach((_, i) => revealFix(i, false)),
   prior: () => renderPrior(),
@@ -1214,7 +1379,7 @@ function go(i) {
   $("#notesList").innerHTML = (NOTES[id] || []).map((n) => `<li>${esc(n)}</li>`).join("");
   hideTip();
   if (timers.rule) toggleRulePlay();
-  stopDemo();
+  stopDemo(); stopJobs(); fitT.forEach(clearTimeout);
   requestAnimationFrame(() => { drawPage($("#" + id), true); ON_ENTER[id]?.(); });
 }
 function toggleNotes() { const on = $("#notes").classList.toggle("on"); $("#btnNotes").setAttribute("aria-pressed", on); setTimeout(() => drawPage($(".page.on")), 280); }
@@ -1231,11 +1396,16 @@ function closeClip() { $("#vidEl").pause(); $("#vid").close(); }
 function init() {
   try { const t = localStorage.getItem("dark-dash-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* ignore */ }
   $("#btnTheme").setAttribute("aria-pressed", isDark());
-  renderNav(); renderDevices(); renderDemo(); renderFixes(); renderPrior(); renderRule(); renderSetup(); renderHeat(); renderDetail(); renderScope(); renderCredits(); initWaffles();
+  renderNav(); renderDevices(); renderDemo(); renderFixes(); renderPrior(); renderRule(); renderFit(false); renderMapFlow(); renderSetup(); renderHeat(); renderDetail(); renderScope(); renderCredits(); initWaffles();
 
   $("#startTalk").addEventListener("click", () => go(1));
   $$("#threatSeg button").forEach((b) => b.addEventListener("click", () => { state.threat = +b.dataset.t; $$("#threatSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw("threat"); }));
-  $$(".atk").forEach((c) => c.addEventListener("click", () => go(SECTIONS.findIndex((s) => s.id === c.dataset.go))));
+  $$(".atk[data-go]").forEach((c) => c.addEventListener("click", () => go(SECTIONS.findIndex((s) => s.id === c.dataset.go))));
+  $$("[data-goto]").forEach((c) => c.addEventListener("click", () => go(SECTIONS.findIndex((s) => s.id === c.dataset.goto))));
+  $$("#jobSeg button").forEach((b) => b.addEventListener("click", () => { stopJobs(); state.job = +b.dataset.j; renderJobs(); }));
+  $("#jobPlay").addEventListener("click", playJobs);
+  $("#fitB").addEventListener("input", () => renderFit(false));
+  $("#fitPlay").addEventListener("click", () => renderFit(true));
   $$("#demoSeg button").forEach((b) => b.addEventListener("click", () => { stopDemo(); state.demo = b.dataset.m; state.step = 5; renderDemo(); }));
   $("#demoPlay").addEventListener("click", playDemo);
   $("#revealAll").addEventListener("click", () => FIX.forEach((_, i) => setTimeout(() => revealFix(i, true), i * 350)));
@@ -1260,6 +1430,8 @@ function init() {
     if (on) $(".tbl-view", card).innerHTML = CHARTS[card.dataset.table].table(); else drawPage(card);
   }));
   $$(".clip-btn").forEach((b) => b.addEventListener("click", () => openClip(b.dataset.clip)));
+  // the online copy ships without the video clips: hide their buttons when the files are missing
+  fetch("media/clip1_problem_poster.png", { method: "HEAD" }).then((r) => { if (!r.ok) throw 0; }).catch(() => { $$(".clip-btn").forEach((b) => (b.hidden = true)); SECTIONS.forEach((x) => delete x.clip); });
   $("#vidClose").addEventListener("click", closeClip);
   $("#vid").addEventListener("close", () => $("#vidEl").pause());
   $("#btnNotes").addEventListener("click", toggleNotes);
