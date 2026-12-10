@@ -228,7 +228,7 @@ function playDevice(k) {
   };
   type();
   const gap = REDUCE ? 0 : 450;
-  for (let s = 0; s < 4; s++) {
+  for (let s = 0; s < arr.length; s++) {
     timers.dev.push(setTimeout(() => arr[s].classList.add("go"), gap * (s + 1) - (REDUCE ? 0 : 200)));
     timers.dev.push(setTimeout(() => stg[s + 1].classList.add("lit"), gap * (s + 1) + (REDUCE ? 0 : 250)));
   }

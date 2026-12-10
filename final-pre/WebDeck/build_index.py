@@ -84,23 +84,27 @@ out.append(page('sources', H('Introduction', 'Where these logs come from') + f''
 s = secs['devices']
 s = retitle(s, 'Introduction', 'How a log reaches a chatbot', 0)
 s = rep(s, '<h3>Click a device</h3>', '<h3>Pick a device</h3>')
-for a_, b_ in [('<span>Home</span>', '<span>Home devices</span>'), ('<span>Vendor cloud</span>', '<span>Cloud server</span>'), ('<span>Ops log</span>', '<span>Operation logs</span>'), ('<span>LLM · outside</span>', '<span>LLM · outside</span>')]:
-    s = rep(s, a_, b_)
-s = rep(s, '<h3>Where its log goes</h3>', '<h3>Where its log goes · inside the company, then outside</h3>')
+# the router example: home devices -> router (local processor) -> LLM outside the home
+s = re.sub(r'(      <div class="pipe" id="pipe">\n).*?(      </div>\n      <div class="logline")', lambda m: m.group(1) +
+           '        <div class="stg" data-s="0"><img id="pipeDev" src="assets/crop_thermostat.jpg" alt=""><span>Home devices</span></div><i class="arr"><b></b></i>\n'
+           '        <div class="stg" data-s="1"><img src="assets/crop_router.jpg" alt=""><div class="screen" id="pipeScreen" hidden></div><span>Router (local processor)</span></div><i class="arr out"><b></b></i>\n'
+           '        <div class="stg out" data-s="2"><div class="chatbox"><div class="bub" id="pipeQ">Which device …?</div></div><span>LLM · outside the home</span></div>\n'
+           + m.group(2), s, count=1, flags=re.S)
+s = rep(s, '<h3>Where its log goes</h3>', '<h3>Where its log goes · inside the home, then outside</h3>')
 s = re.sub(r'  <div class="foot-note">.*?</div>\n', '''    <div class="card s12 need">
       <div class="qbubble">Which device belongs to <span class="v secret">Alan</span>?</div>
       <div class="need-ic" aria-hidden="true">🛡</div>
       <div class="need-t">The question needs the name, <b>but the name must not leave.</b></div>
     </div>
 ''', s, count=1)
-s = rep(s, '</div>\n</section>', '</div>\n' + cap(2, 'How a device log reaches an outside chatbot; an illustration of the setting in [1]. Photos: Wikimedia Commons.') + '</section>')
+s = rep(s, '</div>\n</section>', '</div>\n' + cap(2, 'How a device log reaches an outside LLM, shown for a home router, the local processor that only builds and sends the prompt; an illustration. Photos: Wikimedia Commons.') + '</section>')
 out.append(s + '\n\n')
 
-# 4 · roadmap
+# 4 · structure of the talk
 rm = [(1, 'The problem', 'The secret is also the pointer', 'sec1'), (2, 'The method', 'Keep the record, rename the secret', 'sec2'),
       (3, 'The evidence', 'Same accuracy, no leaks', 'sec3'), (4, 'Scope &amp; limits', 'What can break it', 'sec4')]
 cards = ''.join(f'<button class="card rm" data-goto="{g}" style="--pc:{PART[n][0]};--i:{n}"><span class="rm-n">0{n}</span><span class="rm-t"><b>{t}</b><span>{sub}</span></span><span class="rm-go">→</span></button>' for n, t, sub, g in rm)
-out.append(page('roadmap', H('Introduction', 'Roadmap') + f'  <div class="rmap">{cards}</div>\n'))
+out.append(page('roadmap', H('Introduction', 'Structure') + f'  <div class="rmap">{cards}</div>\n'))
 
 
 def divider(n, sub, alt):

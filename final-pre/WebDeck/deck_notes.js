@@ -13,8 +13,9 @@ const PPT_NOTES = {
  ],
  "devices": [
   "⏱ 1:10–1:50",
-  "How does such a log end up in a chatbot? The devices report to the vendor's cloud, the cloud collects the events into a log, and when something breaks, an engineer pastes the log into a chatbot and asks about one customer: which device belongs to the customer Alan?",
-  "The chatbot runs outside the company. So the name in the question is exactly the value that must not leave."
+  "How does such a log end up in a chatbot? Take a home.",
+  "The devices report to the home router, the local processor. The router keeps the log, and when something goes wrong it builds a question with the log and sends it to a language model outside the home: which device belongs to Alan?",
+  "The model runs outside. So the name in the question is exactly the value that must not leave."
  ],
  "roadmap": [
   "⏱ 1:50–2:10",
@@ -42,12 +43,12 @@ const PPT_NOTES = {
  ],
  "threat": [
   "⏱ 4:25–5:40",
-  "Before the method: who are we protecting against? The company, the operator, is trusted.",
-  "It has the raw logs, the list of secret values and our renaming map with its key. Only the prompt leaves the company: the question, the shortened log and a fixed instruction.",
-  "The chatbot provider is not trusted. It can read and store every prompt.",
-  "Think of a hosted model such as Qwen2.5-7B or Mistral-7B, the two models we use in our tests. Our privacy claim is about this prompt reader.",
-  "In the prompt, Alan never appears: he is replaced by a stand-in name, User A. We also test a smarter attacker, the rank attacker, who knows the real names and tries to work out which stand-in is which; that comes in part two.",
-  "Two attackers are out of scope: a linker, who collects many prompts and links the ones about the same person, and a map thief, who steals the Alan to User A map from inside the company."
+  "Who sees the prompt, and where does DARK sit? Two examples.",
+  "First, a home router. The home's devices report to the router, the local processor, which only builds the prompt and sends it to a language model outside the home.",
+  "DARK runs on the router, right before the prompt is sent: Alan becomes User A, only User A leaves the home, and the map and the key stay at home. Same rule, but we did not test this setting.",
+  "Second, company support, the setting we tested on 2,728 cases. The devices report to the cloud server, the events go into the operation logs, and an engineer asks the model about one customer.",
+  "DARK sits between the engineer and the model, inside the company. In both cases the model provider is not trusted: it can read and store every prompt.",
+  "Think of a hosted Qwen2.5-7B or Mistral-7B, the two models in our tests."
  ],
  "sec2": [
   "⏱ 5:40–5:50",
@@ -108,7 +109,7 @@ const PPT_NOTES = {
   "Here is every method on one chart. Up means better answers, left means fewer leaks, so top left is where you want to be.",
   "DARK reaches F1 0.494. The strongest published method, Quito-X, reaches 0.483.",
   "The difference is within the noise. But Quito-X leaves a secret value in the prompt in 98.1 percent of cases, and DARK in none.",
-  "All published methods sit on the right, at 92.6 to 100 percent."
+  "All published methods sit on the right, at 92.6 to 100 percent. And the prompts have the same length: DARK uses 48.9 percent of the log, Quito-X 50.0 percent."
  ],
  "cost": [
   "⏱ 15:20–16:30",

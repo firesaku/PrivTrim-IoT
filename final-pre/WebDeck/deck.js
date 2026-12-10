@@ -7,7 +7,7 @@
   SECTIONS.length = 0;
   SECTIONS.push(
     P("title", "Title", ""),
-    P("sources", "Where logs come from", "Introduction"), P("devices", "Log to chatbot", "Introduction"), P("roadmap", "Roadmap", "Introduction"),
+    P("sources", "Where logs come from", "Introduction"), P("devices", "Log to chatbot", "Introduction"), P("roadmap", "Structure", "Introduction"),
     P("sec1", "01 · The problem", "The problem"), P("jobs", "One value, two jobs", "The problem"), P("fixes2", "Both usual fixes fail", "The problem"), P("threat", "Threat model", "The problem"),
     P("sec2", "02 · The method", "The method"), P("record2", "Keep the whole record", "The method"), P("rule", "Two questions per line", "The method"),
     P("steps", "Step by step", "The method"), P("alias", "The map and the key", "The method"), P("renamewhy", "Why rename", "The method"),

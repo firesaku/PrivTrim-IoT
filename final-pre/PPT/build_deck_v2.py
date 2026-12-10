@@ -465,40 +465,36 @@ fig(s, "Smart-home devices and the private values their logs hold (photos: Wikim
     f"Our test logs {cite('own')} come from PEC-Home {cite('pechome')}, SimuHome {cite('simuhome')}, "
     f"SmartBench {cite('smartbench')}, PrivacyLens {cite('privacylens')} and ToolMem {cite('toolmem')}.")
 
-# 3 · How a log reaches a language model
+# 3 · How a log reaches a language model: the home-router example (home devices -> router -> LLM)
 s = title_only("How a log reaches a chatbot", (
-    "How does such a log end up in a chatbot? The devices report to the vendor's cloud, the cloud collects the events "
-    "into a log, and when something breaks, an engineer pastes the log into a chatbot and asks about one customer: "
-    "which device belongs to the customer Alan? The chatbot runs outside the company. So the name in the question is "
-    "exactly the value that must not leave."), 40)
-nw, ng = 1.78, 0.5
-ny, nph = 2.45, 1.55
-steps = [("thermostat", "Home devices"), ("cloud", "Cloud server"), ("LOG", "Operation logs"), ("operator", "Engineer"), ("CHAT", "LLM")]
+    "How does such a log end up in a chatbot? Take a home. The devices report to the home router, the local processor. "
+    "The router keeps the log, and when something goes wrong it builds a question with the log and sends it to a "
+    "language model outside the home: which device belongs to Alan? The model runs outside. So the name in the question "
+    "is exactly the value that must not leave."), 40)
+nw, ng = 2.55, 1.35
+ny, nph = 2.4, 1.75
+steps = [("thermostat", "Home devices"), ("router", "Router (local processor)"), ("CHAT", "LLM")]
 for i, (slug, name) in enumerate(steps):
-    x = X0 + i * (nw + ng)
-    if slug == "LOG":
-        rect(s, x, ny, nw, nph, fill=WHITE, line=MIST, lw=1.5, name="Log screen")
-        for k, (t_, c_, b_) in enumerate([("customer: Alan", CORAL, True), ("plan: basic", INK, False), ("device: porch camera", INK, False),
-                                          ("customer: Bob", CORAL, True), ("device: hall lamp", INK, False)]):
-            txt(s, x + 0.12, ny + 0.12 + k * 0.27, nw - 0.2, 0.27, t_, size=10, bold=b_, color=c_)
-    elif slug == "CHAT":
+    x = X0 + 0.2 + i * (nw + ng)
+    if slug == "CHAT":
         rect(s, x, ny, nw, nph, fill=T_CORAL, name="LLM panel")
-        icon(s, "bot", x + nw / 2 - 0.5, ny + 0.3, 1.0, CORAL)
+        icon(s, "bot", x + nw / 2 - 0.55, ny + 0.32, 1.1, CORAL)
     else:
         photo(s, slug, x, ny, nw, nph, f"Photo: {name.lower()}")
-    txt(s, x, ny + nph + 0.12, nw, 0.35, name, size=15, bold=True, color=CORAL if slug == "CHAT" else NAVY, align=PP_ALIGN.CENTER)
-    if i < 4:
-        arrow(s, x + nw + 0.08, ny + nph / 2, x + nw + ng - 0.08, ny + nph / 2, color=CORAL if i == 3 else BLUE, w=3)
-rect(s, X0 - 0.15, ny - 0.2, 4 * nw + 3 * ng + 0.3, nph + 0.85, line=BLUE, lw=1.5, dash=MSO_LINE_DASH_STYLE.DASH, name="Company boundary")
-txt(s, X0 - 0.15, ny - 0.55, 4, 0.3, "Inside the company", size=13, bold=True, color=BLUE)
-txt(s, X0 + 4 * (nw + ng) - 0.1, ny - 0.55, nw + 0.3, 0.3, "Outside", size=13, bold=True, color=CORAL, align=PP_ALIGN.CENTER)
-bubble(s, X0, 5.3, 6.6, [("Which device belongs to ", None), ("Alan", "real"), ("?", None)], name="Engineer question")
+    txt(s, x - 0.3, ny + nph + 0.12, nw + 0.6, 0.35, name, size=15, bold=True, color=CORAL if slug == "CHAT" else NAVY, align=PP_ALIGN.CENTER)
+    if i < 2:
+        arrow(s, x + nw + 0.12, ny + nph / 2, x + nw + ng - 0.12, ny + nph / 2, color=CORAL if i == 1 else BLUE, w=3)
+rect(s, X0, ny - 0.2, 2 * nw + ng + 0.4, nph + 0.85, line=BLUE, lw=1.5, dash=MSO_LINE_DASH_STYLE.DASH, name="Home boundary")
+txt(s, X0, ny - 0.55, 4, 0.3, "Inside the home", size=13, bold=True, color=BLUE)
+txt(s, X0 + 0.2 + 2 * (nw + ng) - 0.15, ny - 0.55, nw + 0.3, 0.3, "Outside", size=13, bold=True, color=CORAL, align=PP_ALIGN.CENTER)
+bubble(s, X0, 5.3, 6.6, [("Which device belongs to ", None), ("Alan", "real"), ("?", None)], name="Router question")
 icon(s, "alert", X0 + 6.95, 5.25, 0.85, CORAL)
 txt(s, X0 + 8.0, 5.2, XW - 8.0, 1.0, [[("The question needs the name, ", {}), ("but the name must not leave.", {"bold": True, "color": CORAL})]], size=17, anchor=MSO_ANCHOR.MIDDLE)
-fig(s, f"How a device log reaches an outside chatbot; an illustration of the setting in {cite('own')}. Photos: Wikimedia Commons.")
+fig(s, "How a device log reaches an outside LLM, shown for a home router, the local processor that only builds and sends the prompt; "
+       "an illustration. Photos: Wikimedia Commons.")
 
-# 4 · Roadmap
-s = title_only("Roadmap", "The talk has four parts: the problem, our method, the evidence, and what can still break it.", 20)
+# 4 · Structure
+s = title_only("Structure", "The talk has four parts: the problem, our method, the evidence, and what can still break it.", 20)
 cw, cg = (XW - 3 * 0.3) / 4, 0.3
 for n in (1, 2, 3, 4):
     col, tint, name = SECTION[n]
