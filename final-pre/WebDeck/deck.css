@@ -331,3 +331,11 @@ body { font-size: 16px; }
 .qt-len { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-top: 4px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--ink) 20%, transparent); font-size: 14.5px; }
 .qt-len > span:first-child { font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--muted); }
 @media (max-width: 1000px) { .lnbars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* title page: authors with student IDs, course, instructor */
+.cover-who { display: flex; gap: 46px; justify-content: center; margin-top: 10px; }
+.cover-who > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cover-who b { font-size: 20px; }
+.cover-who span { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.cover-c { font-size: 16px; color: var(--ink2); margin-top: 6px; }
+.cover-i { font-size: 16px; color: var(--ink2); }

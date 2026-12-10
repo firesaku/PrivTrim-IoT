@@ -387,8 +387,20 @@ s.placeholders[1].text_frame.paragraphs[0].line_spacing = 1.0
 for r in s.placeholders[1].text_frame.paragraphs[0].runs:
     r.font.size = Pt(24)
 sub = s.placeholders[1]
-sub.left, sub.top, sub.width, sub.height = Inches(1.67), Inches(5.05), Inches(10.0), Inches(1.1)
-s.placeholders[10].text = "Yukun Wen · Shijie Zeng   |   Khalifa University"
+tt = s.shapes.title
+tt.left, tt.top, tt.width, tt.height = Inches(0.67), Inches(2.35), Inches(12.0), Inches(1.0)
+for r in tt.text_frame.paragraphs[0].runs:
+    r.font.size = Pt(46)
+sub.left, sub.top, sub.width, sub.height = Inches(0.67), Inches(3.5), Inches(12.0), Inches(0.6)
+for r in sub.text_frame.paragraphs[0].runs:
+    r.font.size = Pt(19)
+s.placeholders[10].text = "Khalifa University"
+for k, (who, sid) in enumerate((("Yukun Wen", "100069961"), ("Shijie Zeng", "100065732"))):
+    x = SW / 2 - 3.1 + k * 3.3
+    txt(s, x, 4.6, 2.9, 0.42, who, size=20, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
+    txt(s, x, 5.02, 2.9, 0.34, sid, size=14, color=GREY, align=PP_ALIGN.CENTER)
+txt(s, 1.17, 5.62, 11.0, 0.36, "Course Project for COSC-723-Cyber Sec in Intrnt of ThinApp", size=15, color=INK, align=PP_ALIGN.CENTER)
+txt(s, 1.17, 6.0, 11.0, 0.36, "Instructor: Davor Svetinovic", size=15, color=INK, align=PP_ALIGN.CENTER)
 notes(s, "Good morning. I'm Yukun Wen, presenting with Shijie Zeng. Our project is about a simple problem: an engineer "
          "pastes a device log into a chatbot and asks about one customer. The customer's account number must stay secret, "
          "but the question needs it.")
