@@ -138,6 +138,7 @@ const COST = {
   ],
   readers: [
     { reader: "Qwen2.5-7B-Instruct",     n: 2728, full: 0.6081, darkF1: 0.4937, v: -0.1144, lo: -0.1317, hi: -0.0972 },
+    { reader: "Granite-3.1-8B-Instruct", n: 2728, full: 0.5764, darkF1: 0.4647, v: -0.1118, lo: -0.1298, hi: -0.0941 },
   ],
   diff: { v: 0.0026, lo: -0.0197, hi: 0.0249 },
 };
@@ -395,7 +396,7 @@ const NOTES = {
     "We start with an IoT log. The median length is about 7,000 tokens.",
     "Then we have a question. It names one account, or one record ID.",
     "Then every method shortens the log to the same budget: half the length.",
-    "Then a language model reads the short log and answers. We use Qwen 2.5 7B. We also check with a second model, Mistral 7B.",
+    "Then a language model reads the short log and answers. We use Qwen 2.5 7B. We also check with a second model, Granite 3.1 8B.",
     "Finally we score two things. F1 tells us how good the answer is. Leak tells us if any protected value can still be recovered from the prompt.",
     "Below are the six log sources. In total, 2,728 test cases. Some sources have short logs, around 2,000 tokens. One has logs over 18,000 tokens.",
   ],
@@ -425,6 +426,8 @@ const NOTES = {
     "Hiding the account costs 0.09. That is most of it.",
     "Making the log half as long costs only 0.02.",
     "So the price is privacy, not compression.",
+    "Let me switch to the second model, Granite. The total cost is almost the same: 0.11.",
+    "The difference between the two costs is close to zero.",
   ],
   extract: [
     "We also attacked the prompts directly.",

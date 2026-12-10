@@ -305,7 +305,7 @@ s = rep(s, '</div>\n</section>', '''    <div class="card s12 lenc">
 out.append(s + '\n\n')
 
 # 19 · what hiding costs, and a direct leak test (old cost + extract)
-out.append(page('cost', H('The evidence', 'What hiding costs, and a direct leak test', '<div class="seg" id="readerSeg"><button data-r="0" aria-pressed="true">Reader: Qwen2.5-7B</button></div>', 3) + '''  <div class="grid">
+out.append(page('cost', H('The evidence', 'What hiding costs, and a direct leak test', '<div class="seg" id="readerSeg"><button data-r="0" aria-pressed="true">Qwen2.5-7B</button><button data-r="1" aria-pressed="false">Granite-3.1-8B</button></div>', 3) + '''  <div class="grid">
     <div class="card s7" data-table="waterfall">
       <div class="card-h"><h3>Where the F1 goes</h3><div class="tb"><button class="mini-btn tbl-btn">Table</button></div></div>
       <div class="cost-tot">F1 lost against sending everything: <b id="costBig">−0.1144</b> <span class="muted num" id="costCi">95% CI [−0.1319, −0.0971]</span></div>

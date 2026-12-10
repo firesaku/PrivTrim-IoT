@@ -789,7 +789,7 @@ const FLOW = [
   ["📄", "IoT log", "7,005", "median tokens", "Each test case starts from one long device log. The median length is 7,005 tokens."],
   ["❓", "Question", "1 name", "account or record ID", "The question names one account (1,500 cases) or one record ID (1,228 cases)."],
   ["✂", "Shorten", "50%", "of the log kept", "Every method must fit the same budget: half of the original length."],
-  ["🤖", "Reader", "2 LLMs", "Qwen · Mistral", "Qwen2.5-7B-Instruct answers. Mistral-7B-Instruct-v0.3 is a second check."],
+  ["🤖", "Reader", "2 LLMs", "Qwen · Granite", "Qwen2.5-7B-Instruct answers. Granite-3.1-8B-Instruct is a second check."],
   ["✅", "Score", "F1 + leak", "two numbers", "F1 scores the answer. Leak means a protected value can be recovered from the prompt."],
 ];
 function renderSetup(sel = 0) {
@@ -999,6 +999,7 @@ function renderHeat() {
 /* ================================================================== 13 · cost */
 const WF = [
   { reader: "Qwen2.5-7B", full: 0.6081, steps: [["Hide the account", -0.0931, -0.1085, -0.0780], ["Halve the length", -0.0213, -0.0394, -0.0031]], dark: 0.4937, tot: [-0.1144, -0.1319, -0.0971] },
+  { reader: "Granite-3.1-8B", full: 0.5764, steps: [["Hide + halve", -0.1118, -0.1298, -0.0941]], dark: 0.4647, tot: [-0.1118, -0.1298, -0.0941] },
 ];
 CHARTS.waterfall = {
   grow: true,
