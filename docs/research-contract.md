@@ -4,8 +4,8 @@
 Team: Shijie Zeng (system, deterministic mechanism) and Yukun Wen (attacks, benchmark,
 evaluation, reproducibility).
 
-> The signed one-page contract uploaded to Blackboard is the binding version. Add it next to this
-> file as `docs/research-contract.pdf`; it is not in the repository yet. This page restates it
+> This page is the final approved research contract, as submitted with the final deliverable;
+> [`research-contract.pdf`](research-contract.pdf) is the same text as a PDF. It states the contract
 > together with the conditions attached at approval, and maps each condition to the evidence in
 > [`requirements-checklist.md`](requirements-checklist.md).
 
