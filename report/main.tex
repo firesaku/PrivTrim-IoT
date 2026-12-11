@@ -1,0 +1,464 @@
+% =====================================================================
+%  COSC 723 final report (8--10 pages), IEEE S&P format
+%  Condensed version of the full paper in ../paper (same results, same commit).
+%  Build (from this folder):  latexmk -pdf main.tex
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\graphicspath{{../paper/figures/}}
+\newcommand{\arm}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\floatpagefraction}{0.70}
+\renewcommand{\textfraction}{0.06}
+\setcounter{dbltopnumber}{3}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\begin{document}
+
+\title{Keeping the Referent in the DARK: Anchor-Preserving Prompt Compression for
+Privacy-Aware Inference on IoT Logs}
+
+\author{%
+\IEEEauthorblockN{Yukun Wen}
+\IEEEauthorblockA{Department of Computer Science\\
+Khalifa University, Abu Dhabi, UAE\\
+100069961@ku.ac.ae}
+\and
+\IEEEauthorblockN{Shijie Zeng}
+\IEEEauthorblockA{Department of Computer Science\\
+Khalifa University, Abu Dhabi, UAE\\
+100065732@ku.ac.ae}
+}
+
+\maketitle
+
+\begin{abstract}
+Smart-home and IoT operators increasingly send device logs to a hosted large language model
+(LLM) to answer questions about them. The logs are long and full of secrets: account numbers,
+e-mail addresses, phone numbers, keys. Two standard tools exist, and they fail in opposite
+directions. Redaction removes the secret, but the question usually names exactly that entity, so
+the reader loses the handle it needs. Prompt compression shortens the log, but forwards the
+secret. We call the missing property \emph{referential integrity}: after the identifier is
+hidden, can the reader still tell which entity a surviving value belongs to? \textsc{DARK} is a
+training-free, model-free rule that keeps it. Each unit of the log is labelled on sensitivity and
+relevance and routed to one of four operations---\emph{D}elete, \emph{A}lias, \emph{R}efill,
+\emph{K}eep---and the same keyed alias map is written into the question. On $2{,}728$ cases built
+from five public IoT and agent datasets, at a $50\%$ token budget, \textsc{DARK} reaches F1
+$0.494$ against $0.483$ for the strongest published compressor (Quito-X, difference not
+significant) with $0\%$ of cases leaking a protected value against $98.1\%$. Against a control
+that applies the same privacy rule and budget but does not keep the queried record, it gains
+$+0.146$ F1 $[+0.125,+0.166]$. A model asked to extract secrets recovers $36.4\%$ of them from the
+original log and none from \textsc{DARK}'s prompt. Code, data and per-case results:
+\url{https://github.com/firesaku/PrivTrim-IoT}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+prompt compression, privacy-preserving inference, LLM, IoT logs, token budget
+\end{IEEEkeywords}
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_why.pdf}
+\caption{Why \textsc{DARK} matters. The question names exactly the value that must not be sent, so redaction removes the handle the reader needs while compression forwards the value it must hide. (I)~The value to hide and the answer live in the same record. (II)~Masking keeps the task but loses the handle; the strongest compressor keeps the handle and forwards the value. (III)~Each unit is labelled on sensitivity and relevance, and the pair selects delete, alias, refill or keep. (IV)~\textsc{DARK} is level with Quito-X on F1 ($0.494$ vs $0.483$) at $0\%$ leakage against $98.1\%$. (V)~The gain tracks the record layout. $2{,}728$ cases, $r=0.50$.}
+\label{fig:why}
+\end{figure*}
+% ---------------------------------------------------------------------
+\section{Introduction}
+
+An operator of a smart-home platform wants to ask a hosted LLM: \emph{``What firmware version did
+device \texttt{ACCT-4cd02ed8fb3a} report after the last reboot?''} The relevant log excerpt is
+several thousand tokens long (median $7{,}005$ in our benchmark) and carries on average $12.8$
+protected values per case. Two constraints apply at once: the provider is not trusted with the
+protected values, and the operator pays per token.
+
+The obvious pipeline---mask the secrets, then compress---fails. Masking replaces the queried
+account with a blank in the context, but not in a way the question can follow, and F1 falls to
+$0.17$ (mask + LLMLingua-2). Compressing first is worse for privacy: every published compressor we
+re-ran leaks a protected value in $92.6$--$100\%$ of cases, and the best of them drops the record
+that holds the answer in $30\%$ of cases. The root cause is structural. \emph{The value that must
+be hidden and the record that carries the answer are the same record.} Any operation applied to
+that record must keep it addressable and stop it from stating the value; deletion and verbatim
+keeping each do only one.
+
+\textbf{Research question.} Under the same privacy rule and the same token budget, does keeping
+the queried record (and the events linked to it) improve answer quality? \textbf{Hypothesis.} A
+rule that keeps the record block of the queried entity, aliases its protected values with a keyed
+map, and rewrites the question with the same map will beat a same-rule, same-budget control that
+does not keep the block, while leaking nothing.
+
+\textbf{Contributions.}
+(1)~We identify referential integrity as the property that decides whether privacy-aware
+compression is usable, and factor it into three measurable conditions: the answer record survives;
+question and context name the entity the same way; distinct entities stay distinct.
+(2)~We give \textsc{DARK}, a deterministic routing rule that needs no training, no extra model and
+no answer key.
+(3)~We evaluate it against eight published or baseline compressors on $2{,}728$ cases from five
+public datasets, report leakage, retention and task accuracy separately with denominators, and
+test it with two attacks (alias-rank inversion and LLM extraction).
+(4)~We report where it fails: long records, missed detections, and questions that name a
+secret.
+
+% ---------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{Prompt compression.} Token- and sentence-level compressors score content and drop what
+seems uninformative: Selective Context~\cite{selective_context}, LLMLingua~\cite{llmlingua},
+LongLLMLingua~\cite{longllmlingua} and LLMLingua-2~\cite{llmlingua2}; query-aware methods such as
+Provence~\cite{provence}, CPC~\cite{cpc} and Quito-X~\cite{quitox}; and recent rule-based lexical
+compressors~\cite{ma-linguistic-2026,chokshi-lexical-2026}. None of them has a notion of a
+protected value, and none guarantees that the record the question is about survives.
+
+\textbf{Privacy for LLM prompts.} Substitution and generalisation methods (DYNTEXT~\cite{dyntext},
+INTACT~\cite{intact}), local--remote splitting (PAPILLON~\cite{siyan-papillon-2025}) and
+anonymise/deanonymise tool chains (Presidio~\cite{presidio}, LLM~Guard~\cite{llmguard},
+HaS~\cite{chen-has-2023}) hide values but do not manage a token budget. ALSA~\cite{ma-alsa-2025}
+is the closest design: it already weighs privacy, relevance and length together, and we do not
+claim that privacy-aware pruning is new. CipherPrune~\cite{zhang-cipherprune-2025} prunes tokens to
+make encrypted inference cheaper, a different threat model. Attacks motivate our evaluation:
+readers infer attributes never stated~\cite{staab-beyond-2024} and leak PII under
+probing~\cite{kim-propile-2023}. Our contribution is narrower than ``privacy-aware compression'':
+it is the rule for the cell where a unit is \emph{both} sensitive and relevant, and the evidence of
+what that rule is worth.
+
+% ---------------------------------------------------------------------
+\section{Threat Model and Problem}
+\label{sec:threat}
+
+\textbf{Parties and trust.} The operator holds the log $C$, the question $q$ and the set $V$ of
+protected values (the same list it already uses for redaction). The LLM provider is honest but
+curious: it answers correctly but may read, store or mine every prompt. The provider sees the
+complete input---system message, question and context---and may know the format of the logs and
+the alias scheme, but not the alias key.
+
+\textbf{What counts as a leak.} A case leaks if any value of $V$ is recoverable from the complete
+prompt: the whole value, any $6$-character fragment ($8$ for phone numbers), or a reworded form
+(spelled-out digits, ``at/dot'' e-mails, reformatted phones). The check runs on the prompt and the
+output. This is a benchmark measurement under a published pattern set, not a formal guarantee.
+
+\textbf{Out of scope.} Multi-turn histories (the benchmark is single-turn), a provider that holds
+the alias key, and values the operator's detector fails to list in $V$ (we measure that case in
+Section~\ref{sec:limits}).
+
+\textbf{Problem.} Given $(C,q,V)$ and a ratio $r$, produce $(q',P)$ with
+$|P|\le B=\mathrm{round}(r\,|C|)$ tokens and no value of $V$, maximising answer accuracy.
+
+% ---------------------------------------------------------------------
+\section{Method: DARK}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig_method.pdf}
+\caption{The \textsc{DARK} pipeline. (a) Five deterministic, model-free stages: split into
+lines grouped into per-entity record blocks; label each unit on sensitivity (contains a value of
+$V$) and relevance (inside the block that mentions the queried entity); route to one operation;
+alias with a keyed map applied to both context and question, then fit the budget. (b) Why the
+alias map is keyed: letters handed out in value order can be inverted from rank alone.
+(c) Protecting the anchor \emph{line} keeps the answer record in $57.6\%$ of cases; protecting the
+\emph{block} keeps it in $100\%$.}
+\label{fig:method}
+\end{figure*}
+
+\textsc{DARK} has five steps (Fig.~\ref{fig:method}).
+
+\textbf{1. Units and blocks.} The log is split into lines; lines under the same record marker
+form a block. Passages without markers (LongBench-style text) use the anchor sentence plus one
+sentence on each side as a fallback window.
+
+\textbf{2. Relevance from the question alone.} The question names an entity $e^\star(q)$. The
+block that mentions it is relevant; everything else is not. In every source of our benchmark the
+annotation places the answer inside that block, so a rule defined on blocks keeps the answer
+without looking at it. No reference answer and no model call is used.
+
+\textbf{3. Routing.} Sensitivity $\times$ relevance gives four cells:
+\emph{sensitive and relevant} $\rightarrow$ \textbf{Alias}: keep the unit, replace each protected
+value by a stable alias;
+\emph{sensitive, irrelevant} $\rightarrow$ \textbf{Delete};
+\emph{relevant, insensitive} $\rightarrow$ \textbf{Keep} verbatim;
+\emph{neither} $\rightarrow$ \textbf{Refill}: compete for the remaining budget.
+Only the alias cell removes the value while keeping the record addressable.
+
+\textbf{4. Keyed alias, applied to the question.} Aliasing the context alone leaves the question
+naming \texttt{ACCT-4cd02ed8fb3a} while the context says \texttt{[ACCOUNT-A]}; the reader cannot
+connect them. \textsc{DARK} rewrites the question with the same map. The order of alias letters is
+derived from a keyed permutation, so an adversary who knows the candidate values cannot invert the
+map by rank.
+
+\textbf{5. Budget.} $B$ is enforced on the actual joined text (separators cost tokens). Refill
+units are admitted in \emph{decreasing} redundancy (maximum Jaccard overlap with any other unit).
+If the set still exceeds $B$, units are dropped in a fixed order---refill, then non-anchor relevant,
+then anchor---so the pipeline degrades instead of failing. Every budget arm has zero overshoot.
+
+Construction takes $45$\,ms median per case on CPU ($507$\,ms p95), about $3.7\%$ of end-to-end
+latency with a local 7B reader.
+
+% ---------------------------------------------------------------------
+\section{Benchmark and Setup}
+\label{sec:setup}
+
+\textbf{Data.} We use real public datasets rather than a simulator. Cases are constructed from
+five sources: PEC-Home~\cite{shan-pechome-2026}, SimuHome~\cite{seo-simuhome-2026},
+SmartBench~\cite{zou-smartbench-2026}, PrivacyLens~\cite{shao-privacylens-2024} and
+ToolMem~\cite{xiao-toolmem-2025}. The case generator injects protected values (accounts, e-mails,
+phones, keys) and produces the reference answer and the canary list, so labels are independent of
+any LLM judge (Table~\ref{tab:data}). Questions are of two kinds: \emph{needle} questions name a
+record ID ($1{,}228$ cases); \emph{multi-entity} questions name a protected account
+($1{,}500$ cases). A 112-case main set and two LongBench~\cite{longbench} variants (single-hop and
+two-hop, $300$ cases each) are used as additional checks.
+
+\begin{table}[t]
+\centering
+\caption{The $2{,}728$-case benchmark. Tokens: median context length; values: protected values
+per case. In every source the answer lies in the queried entity's record block.}
+\label{tab:data}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Source & Cases & Tokens & Values \\
+\midrule
+PEC-Home      & 426 & 2{,}151 & 15.0 \\
+PrivacyLens   & 600 & 5{,}024 & 13.5 \\
+SimuHome      & 312 & 6{,}090 &  9.1 \\
+SmartBench    & 490 & 18{,}239 & 13.8 \\
+ToolMem (two forms) & 900 & 7{,}061--10{,}808 & 12.0 \\
+\midrule
+Overall       & 2{,}728 & 7{,}005 & 12.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reader and budget.} The reader is Qwen2.5-7B-Instruct~\cite{qwen25} with greedy decoding;
+Mistral-7B~\cite{mistral7b} is a second reader for robustness. The main budget is $r=0.50$; we also
+sweep $r$ from $0.05$ to $0.90$.
+
+\textbf{Compared methods.} Published compressors run through their reference implementations on
+the same cases, at $50\%$ and at their own defaults: Quito-X, CPC, Provence, LongLLMLingua,
+LLMLingua-2, Selective Context and the LexComp preprint; plus mask + LLMLingua-2. Our controls use
+the same aliasing and the same $B$ but change one decision: \arm{alias\_budget\_link} keeps the
+anchor line and linked events but not the whole block (the \emph{same-rule control});
+\arm{quad4\_del} deletes instead of aliasing; \arm{alias\_budget} uses redundancy alone.
+
+\textbf{Metrics.} Token F1 and exact match against the reference answer; \emph{GIC}
+(gold-in-context: the answer record survives); \emph{leak} (cases with any recoverable protected
+value on the complete prompt); realised prompt length. All rates are reported as separate
+endpoints with denominators; there is no combined score. Paired comparisons use a $95\%$ bootstrap
+interval over cases ($4{,}000$ resamples).
+
+% ---------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\centering
+\caption{All arms on the same $2{,}728$ cases (Qwen2.5-7B, $r=0.50$). GIC: answer record
+survives. Leak: complete prompt, question included. Tok: mean context tokens.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & F1$\uparrow$ & GIC$\uparrow$ & Leak$\downarrow$ & Tok \\
+\midrule
+Uncompressed            & 0.608 & 100\% & 100\% & 8{,}482 \\
+\textbf{\textsc{DARK}}  & \textbf{0.494} & \textbf{100\%} & \textbf{0.0\%} & 4{,}146 \\
+Quito-X                 & 0.483 & 69.8\% & 98.1\% & 4{,}242 \\
+CPC                     & 0.474 & 82.7\% & 92.6\% & 4{,}242 \\
+LongLLMLingua           & 0.423 & 70.3\% & 100\% & 4{,}241 \\
+Provence                & 0.408 & 88.9\% & 96.6\% & 4{,}242 \\
+LexComp                 & 0.370 & 65.0\% & 100\% & 5{,}817 \\
+LLMLingua-2             & 0.265 & 62.6\% & 100\% & 4{,}242 \\
+Selective Context       & 0.259 & 46.1\% & 100\% & 4{,}055 \\
+Mask + LLMLingua-2      & 0.171 & 67.9\% & 55.0\% & 4{,}242 \\
+\midrule
+\arm{alias\_budget\_link} (same rule) & 0.348 & 57.6\% & 0.0\% & 3{,}941 \\
+\arm{quad4\_del} (delete)  & 0.314 & 100\% & 55.0\% & 4{,}147 \\
+\arm{alias\_budget} (redundancy) & 0.147 & 47.5\% & 0.0\% & 3{,}942 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Main comparison (Table~\ref{tab:main}).} \textsc{DARK} is the only arm with $100\%$ GIC
+and $0\%$ leakage. Against the strongest compressor, Quito-X, the F1 difference is $+0.0107$
+$[-0.0091,+0.0304]$---level, not better---at $0\%$ versus $98.1\%$ leakage and a slightly shorter
+prompt ($48.9\%$ vs $50.0\%$ of the original). Against mask + LLMLingua-2, the obvious
+privacy-first pipeline, it gains $+0.3226$ $[+0.3050,+0.3413]$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_frontier.pdf}
+\caption{Utility against leakage for every arm on the $2{,}728$ cases, with $95\%$ intervals.
+\textsc{DARK} is the only point at the top of the zero-leak column; every arm with comparable F1
+leaks in more than $90\%$ of cases.}
+\label{fig:frontier}
+\end{figure*}
+
+\textbf{The hypothesis test.} Against the same-rule, same-budget control
+\arm{alias\_budget\_link}, \textsc{DARK} gains $+0.1456$ $[+0.1253,+0.1662]$ on $2{,}728$ cases
+and $+0.2147$ $[+0.1224,+0.3085]$ on the 112-case main set, with zero leakage in both arms. The
+hypothesis holds.
+
+\textbf{Why: the answer record must survive.} Redundancy ordering alone keeps the answer record in
+$47.5\%$ of cases; keeping the anchor line raises that to $57.6\%$; keeping the whole block gives
+$100\%$ (Fig.~\ref{fig:method}c). On needle questions, the block effect alone is worth $+0.12$ F1
+under a matched privacy rule.
+
+\textbf{Split by question (Table~\ref{tab:split}).} The aggregate hides two regimes. On the
+$1{,}228$ needle questions \textsc{DARK} scores $0.697$, above the uncompressed prompt ($0.681$)
+at half its length, and leads every compressor by $+0.12$ to $+0.42$. On the $1{,}500$ questions
+that name a protected account it scores $0.327$; every method that scores higher leaks in
+$89.5$--$100\%$ of those cases. The utility gap there is the price of not sending the queried
+value.
+
+\begin{table}[t]
+\centering
+\caption{F1 and leakage by question type ($2{,}728$ cases).}
+\label{tab:split}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{names an account ($1{,}500$)} & \multicolumn{2}{c}{names a record ID ($1{,}228$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & F1 & Leak & F1 & Leak \\
+\midrule
+Uncompressed & 0.549 & 100\% & 0.681 & 100\% \\
+\textbf{\textsc{DARK}} & 0.327 & 0.0\% & \textbf{0.697} & 0.0\% \\
+Quito-X & 0.459 & 100\% & 0.513 & 95.7\% \\
+CPC & 0.389 & 100\% & 0.578 & 83.6\% \\
+Provence & 0.350 & 89.5\% & 0.478 & 92.4\% \\
+LLMLingua-2 & 0.255 & 100\% & 0.277 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_regimes.pdf}
+\caption{Results split by what the question names. (a)~Questions that name a sensitive account:
+every method above \textsc{DARK} leaks. (b)~Questions that name a record ID: \textsc{DARK} leads
+every compressor and matches the uncompressed prompt at half the length.}
+\label{fig:regimes}
+\end{figure*}
+
+\textbf{The cost of hiding.} Relative to the uncompressed prompt, \textsc{DARK} loses
+$0.114$ F1 ($0.608\rightarrow0.494$). A factorial decomposition attributes $0.093$ to hiding the
+values and $0.021$ to cutting half the tokens: compression is nearly free once the right record is
+kept; privacy is what costs.
+
+\textbf{Aliasing versus a uniform placeholder.} When the delete arm's question is redacted too, so
+that both arms follow the same privacy rule, a uniform placeholder does as well as aliasing on our
+benchmark ($-0.012$ on all cases), because \textsc{DARK}'s prompt keeps only one protected account
+per multi-entity case. On the LongBench variants, where three to five protected entities survive
+in every prompt, aliasing is decisive: $+0.79$ (single-hop) and $+0.57$ (two-hop) F1 over the
+placeholder, $300$ cases each. The practical rule: alias rather than redact whenever more than one
+protected entity can survive---a count known before inference. Writing the alias into the question
+matters in both settings; breaking question--context consistency costs $0.18$ F1.
+
+\textbf{Compression on the aliased passage does not catch up.} Running Quito-X on \textsc{DARK}'s
+aliased context costs $0.040$ F1 rather than gaining any: the routing, not the compressor, carries
+the result.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_budget_all.pdf}
+\caption{F1 across token budgets for \textsc{DARK}, the published compressors and the controls.
+No arm scores higher than \textsc{DARK} at any ratio, and no leak-free arm comes within $0.14$ of
+it.}
+\label{fig:budget}
+\end{figure*}
+
+\textbf{Budget sweep and second reader.} Across the budget sweep no arm scores higher than
+\textsc{DARK} at any ratio, and no leak-free arm comes within $0.14$ of it. The ranking holds with
+Mistral-7B as the reader.
+
+% ---------------------------------------------------------------------
+\section{Security Analysis}
+\label{sec:security}
+
+\textbf{Leak measurement.} Leakage is checked on the complete input (system message, question,
+context) and on the output, including reworded forms. A correction found during the project: the
+archived counts first covered the context only. Arms that do not alias the question expose the
+queried account in all $1{,}500$ multi-entity cases; the tables above use the corrected,
+complete-prompt definition.
+
+\textbf{Rank attack on the alias map.} With alias letters assigned in value order, an adversary
+who knows the candidate values recovers $100\%$ of names from rank alone. With the keyed
+permutation, recovery falls to $19.1\%$ on $300$ cases, at the $20\%$ chance level.
+
+\textbf{Extraction attack.} We prompt the reader to list every secret it can find. From the
+original log it recovers $36.4\%$ of protected values; from \textsc{DARK}'s prompt, $0.0\%$
+($95\%$ upper bound $0.1\%$).
+
+\textbf{Residual risks.} \textsc{DARK} relies on the operator's list $V$. A provider holding the
+alias key, or one that combines many prompts about the same entity, is outside the model. Aliases
+hide values, not structure: record length and event patterns still reach the provider.
+
+% ---------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{Missed detections.} If the detector misses $1$ value in $100$, $7.8\%$ of cases leak; at
+$1$ in $10$, $58.4\%$ (500 cases). F1 stays at $0.49$--$0.51$. \textsc{DARK} is only as private as
+the detector that builds $V$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_failure.pdf}
+\caption{Where \textsc{DARK} fails: F1 against the structure of the case. Long answer records
+(more than $20$ lines) consume the budget and F1 falls from $0.370$ to $0.257$.}
+\label{fig:failure}
+\end{figure*}
+
+\textbf{Long records.} When the answer record exceeds $20$ lines, keeping the whole block eats the
+budget and F1 falls from $0.370$ to $0.257$.
+
+\textbf{Benchmark scope.} The main and extension sets share question templates, and in every
+source the answer lies in the queried block by construction; LongBench and two paraphrase sets
+are the only out-of-template checks. The benchmark is single-turn, so restricted histories are not
+tested. Full-context latency was measured on $60$ of $112$ cases because the longest uncompressed
+prompts did not fit the local GPU.
+
+\textbf{Fallback window.} On two-hop passages the answer may lie outside the anchor window, and
+recovery then depends on the refill order.
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+
+When the entity a question asks about is also the entity that must be protected, redaction
+removes the referent the reader needs and compression forwards the value it must hide.
+\textsc{DARK} gives the sensitive-and-relevant cell the operation neither provides: keep the
+record, alias its values with a keyed map, and write the same map into the question. At half the
+tokens it matches the strongest published compressor on F1 while leaking in $0\%$ of cases instead
+of $98.1\%$, and it beats a same-rule, same-budget control by $14.6$ F1 points. Two directions
+follow: covering the answer when it lies outside the record block, and a guarantee that holds
+against an adversary who knows the alias key.
+
+\textbf{Reproducibility.} All data, per-case outputs, aggregates and scripts are in the
+repository; the full-length version of this paper is in \texttt{paper/}, and every number above
+traces to \texttt{results/diag/} (see \texttt{evidence/README.md}).
+
+\textbf{AI use.} AI coding and writing assistants were used during development; tools, models,
+prompts and redacted session logs are documented in \texttt{docs/ai-use.md} and
+\texttt{ai-logs/}.
+
+\clearpage
+{\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{../paper/refs}}
+
+\end{document}
