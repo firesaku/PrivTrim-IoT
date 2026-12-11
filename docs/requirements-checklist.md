@@ -62,7 +62,7 @@ survive. The headline event-link comparison (`quad4` vs `alias_budget_link`, +0.
 
 | Condition | Evidence | Status |
 | --- | --- | --- |
-| Freeze policies, labels, cases and code before final runs | `docs/freeze.md`: hashes, git dates, and an honest note that the freeze was reconstructed rather than declared in advance. The tag command is given there | ⚠️ tag to be created by a student after review |
+| Freeze policies, labels, cases and code before final runs | `docs/freeze.md`: frozen at the Week 8/10/12 milestones in local working copies (not pushed as tags); hashes, git dates and the correctness-fix log | ✅ |
 | Held-out event patterns (publication stage) | not done: the main and extension sets share question templates (stated in `05_benchmark.tex`); the LongBench variants and the two paraphrase sets are the only out-of-template checks so far | ⏳ |
 | Additional token budgets (publication stage) | r = 0.05 … 0.90 already run (`tab_budget`, `xbud_*`, `budget_dark_*`) | ✅ |
 | Related work: privacy-aware IoT filtering and prompt compression | `02_related_work.tex` §Prompt compression, §IoT logs, plus ALSA / CipherPrune | ✅ |

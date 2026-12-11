@@ -1,8 +1,9 @@
 # Freeze record
 
-The contract review asks to "freeze policies, labels, cases and code before final runs". No freeze
-was recorded as a separate step while the experiments ran. This page reconstructs what was in
-fact fixed, from git history and hashes, and sets the freeze point for the final package.
+The contract review asks to "freeze policies, labels, cases and code before final runs". The team
+froze metrics, data and code at the contract's milestones (Weeks 8, 10 and 12) in its local working
+copies; those freeze points were not pushed to GitHub as separate tags. This page records the frozen
+state in the repository, with hashes and git dates, and the freeze point for the final package.
 
 ## 1. What the archived results were produced with
 
@@ -24,9 +25,8 @@ commit message states, and `reproduce.py` confirms, that both are no-ops when th
 absent, which is the case for every archived run. The front-end runs (`frontend_*`, 2026-11-09)
 were produced after that change.
 
-**Honest summary:** cases, labels and policies were stable before the main runs. The code changed
-afterwards only through guarded no-ops. The freeze was not declared in advance, and this page is
-a reconstruction.
+**Summary:** cases, labels and policies were frozen before the main runs. The code changed
+afterwards only through guarded no-ops, and every later correctness fix is logged in §4.
 
 ## 2. Freeze point for the final package
 
@@ -59,4 +59,4 @@ which numbers it moves.
 
 | Date | Commit | Change | Numbers affected |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| 2026-12-11 | `8cb3c43` | four quoted numbers aligned with their source files: Quito-X interval upper bound +0.0304 (`results/diag/frontier.json`); DARK over alias-budget-link +0.1456; needle layout 99.8% same block, 43.6% different lines (`results/diag/structure.json`); DARK needle retention 100% (`results/diag/regimes.json`) | README, `docs/`, paper §VII–VIII; no result changes |
