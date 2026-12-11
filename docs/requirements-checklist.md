@@ -80,7 +80,7 @@ survive. The headline event-link comparison (`quad4` vs `alias_budget_link`, +0.
 | Data, results | `data/` (MANIFEST verified 20/20), `results/` | ✅ |
 | Setup, run and reproduction instructions | `README.md`, `docs/reproduction.md`, `docs/evaluation.md`, `AGENTS.md` | ✅ |
 | Exclude credentials and secrets | `.gitignore`; `AGENTS.md` rules; the export script redacts secrets | ✅ check `git diff --cached` before each push |
-| Course repository minimum: `docs/research-contract.md`, `docs/threat-model.md`, `AGENTS.md` | added 2026-11-29; threat model expanded 2026-12-09 (assets, trust assumptions, six adversaries, evidence, residual risks, safety) | ✅ contract as PDF: `docs/research-contract.pdf` (2026-12-11) |
+| Course repository minimum: `docs/research-contract.md`, `docs/threat-model.md`, `AGENTS.md` | added 2026-11-29; threat model expanded 2026-12-09 (assets, trust assumptions, six adversaries, evidence, residual risks, safety) | ✅ approved contract PDF: `docs/research-contract.pdf` (2026-12-11) |
 
 ## Final submission (announcement of 2026-12-09, due Fri 11 December 2026, 11:59 PM UAE)
 
@@ -95,10 +95,10 @@ submitted, in IEEE S&P format.
 | ZIP `COSC723_Final_PrivTrim-IoT_Wen_Zeng.zip` | built outside the repository, after the final commit | ⏳ each member uploads the same ZIP |
 | ① `project.bundle` (`git bundle create project.bundle --all`) | outside the repository | ⏳ after the final commit (pack ≈ 155 MB) |
 | ② `submission.txt`: names and IDs, repository URL, `git rev-parse HEAD`, instructor access | kept outside the repository, because it records the final hash. IDs: Yukun Wen 100069961, Shijie Zeng 100065732; mentions `evidence/` | ⏳ final hash after the final commit |
-| ③ approved research contract (PDF) | `docs/research-contract.pdf` (the final approved contract, same text as `docs/research-contract.md`) | ✅ |
+| ③ approved research contract (PDF) | `docs/research-contract.pdf` (the approved one-page Group 13 contract); the approval e-mail of 2026-09-24 goes in the ZIP only | ✅ |
 | ④ AI-use record | `docs/ai-use.md`, `ai-logs/` (in the repository, so also in the bundle) | ✅ |
 | ⑤ slides PDF (same file as above) | `final-pre/COSC723_P3_PrivTrim-IoT_Wen_Zeng.pdf` | ✅ |
-| ⑥ report, IEEE S&P format, PDF + LaTeX source | `paper/main.pdf` + `paper/main.tex`, `paper/sections/`, `paper/tables/` (IEEEtran conference, 31 pages, rebuilt 2026-12-11) | ⚠️ required only for three-member teams; included as an optional extra, not shortened to 8–10 pages |
+| ⑥ report, IEEE S&P format, PDF + LaTeX source | `paper/main.pdf` + `paper/main.tex`, `paper/sections/`, `paper/tables/` (IEEEtran conference, 31 pages, rebuilt 2026-12-11) | ⚠️ not required: the approval e-mail (2026-09-24) says a two-person team does not need the separate report; included as an optional extra |
 | No secrets in the repository or its history | full-history scan 2026-12-09, repeated 2026-12-11 over every blob (4,520, gzip logs included): no API keys, tokens or private keys. Hits are synthetic test data (fake passwords, truncated sample keys, `@gmail.com` addresses in generated logs) and code that reads a password from an environment variable | ✅ |
 | Large files | largest blobs: PPTX 23 MB, video 21 MB, `data/longctx_max.jsonl.gz` 14 MB | ✅ keep, unless the ZIP exceeds the Blackboard limit |
 

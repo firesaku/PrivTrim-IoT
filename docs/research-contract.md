@@ -4,9 +4,9 @@
 Team: Shijie Zeng (system, deterministic mechanism) and Yukun Wen (attacks, benchmark,
 evaluation, reproducibility).
 
-> This page is the final approved research contract, as submitted with the final deliverable;
-> [`research-contract.pdf`](research-contract.pdf) is the same text as a PDF. It states the contract
-> together with the conditions attached at approval, and maps each condition to the evidence in
+> The approved contract is [`research-contract.pdf`](research-contract.pdf) (Group 13, one page, as
+> uploaded to Blackboard). This page restates it together with the conditions attached at approval
+> on 2026-09-24, and maps each condition to the evidence in
 > [`requirements-checklist.md`](requirements-checklist.md).
 
 ## Research question (as narrowed at approval)
